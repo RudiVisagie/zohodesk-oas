@@ -1,0 +1,62 @@
+{
+  "openapi" : "3.1.0",
+  "info" : {
+    "title" : "DisplayEntity",
+    "version" : "1.0.0"
+  },
+  "paths" : {
+    "/api/v1/agents/{agentId}/{entityName}/{entityId}/display" : {
+      "post" : {
+        "tags" : [ "DisplayEntity" ],
+        "summary" : "",
+        "description" : "",
+        "operationId" : "displayEntity",
+        "parameters" : [ {
+          "name" : "agentId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : [ "string", "null", "integer" ],
+            "format" : "int64",
+            "description" : "",
+            "pattern" : "([0-9]+)"
+          }
+        }, {
+          "name" : "entityName",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : [ "string", "null" ],
+            "description" : "",
+            "enum" : [ "tickets", "contacts" ],
+            "maxLength" : 100,
+            "minLength" : 0,
+            "pattern" : "[a-z0-9]+"
+          }
+        }, {
+          "name" : "entityId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : [ "string", "null", "integer" ],
+            "format" : "int64",
+            "description" : "",
+            "pattern" : "([0-9]+)"
+          }
+        }, {
+          "$ref" : "./Common.json#/components/parameters/orgId"
+        } ],
+        "responses" : {
+          "422" : {
+            "$ref" : "./Common.json#/components/responses/invalidDataErrorResponse"
+          },
+          "200" : {
+            "$ref" : "./Common.json#/components/responses/emptyResponse"
+          }
+        },
+        "x-audience" : [ "external-public" ]
+      }
+    }
+  },
+  "x-entity" : "DisplayEntity"
+}

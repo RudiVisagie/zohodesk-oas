@@ -1,0 +1,250 @@
+{
+  "openapi" : "3.1.0",
+  "info" : {
+    "title" : "AutomationEngine",
+    "version" : "1.0.0"
+  },
+  "paths" : {
+    "/api/v1/automationEngine/engineSupportedActions" : {
+      "get" : {
+        "tags" : [ "AutomationEngine" ],
+        "summary" : "Get Supported Actions of an Engine",
+        "description" : "This API fetches the supported Actions of an AutomationEngine",
+        "operationId" : "getSupportedActionsEngine",
+        "parameters" : [ {
+          "name" : "engineSysName",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : [ "string", "null" ],
+            "maxLength" : 100,
+            "minLength" : 0
+          }
+        }, {
+          "name" : "engineId",
+          "in" : "query",
+          "required" : true,
+          "schema" : {
+            "type" : [ "string", "null", "integer" ],
+            "format" : "int32",
+            "pattern" : "([0-9]+)"
+          }
+        }, {
+          "$ref" : "./Common.json#/components/parameters/orgId"
+        } ],
+        "responses" : {
+          "200" : {
+            "$ref" : "#/components/responses/supportedActionsResponse"
+          }
+        },
+        "security" : [ {
+          "iam-oauth2-schema" : [ "Desk.settings.READ" ]
+        } ],
+        "x-audience" : [ "external-public" ]
+      }
+    }
+  },
+  "components" : {
+    "schemas" : {
+      "actionObject" : {
+        "type" : [ "null", "object" ],
+        "additionalProperties" : false,
+        "properties" : {
+          "async" : {
+            "type" : [ "boolean", "null" ]
+          },
+          "name" : {
+            "type" : [ "string", "null" ],
+            "maxLength" : 200,
+            "minLength" : 0
+          },
+          "reusable" : {
+            "type" : [ "boolean", "null" ]
+          }
+        },
+        "required" : [ "name", "reusable", "async" ]
+      },
+      "actions" : {
+        "type" : [ "null", "array" ],
+        "items" : {
+          "$ref" : "./AutomationEngine.json#/components/schemas/actionObject"
+        }
+      },
+      "eventsObject" : {
+        "type" : [ "null", "object" ],
+        "additionalProperties" : false,
+        "properties" : {
+          "name" : {
+            "type" : [ "string", "null" ],
+            "maxLength" : 100,
+            "minLength" : 0
+          },
+          "submodule" : {
+            "type" : [ "string", "null" ],
+            "maxLength" : 100,
+            "minLength" : 0
+          },
+          "actions" : {
+            "$ref" : "./AutomationEngine.json#/components/schemas/actions"
+          }
+        },
+        "required" : [ "submodule", "actions", "name" ]
+      },
+      "events" : {
+        "type" : [ "null", "array" ],
+        "items" : {
+          "$ref" : "./AutomationEngine.json#/components/schemas/eventsObject"
+        }
+      },
+      "modulesObject" : {
+        "type" : [ "null", "object" ],
+        "additionalProperties" : false,
+        "properties" : {
+          "name" : {
+            "type" : [ "string", "null" ],
+            "maxLength" : 100,
+            "minLength" : 0
+          },
+          "actions" : {
+            "$ref" : "./AutomationEngine.json#/components/schemas/actions"
+          },
+          "events" : {
+            "$ref" : "./AutomationEngine.json#/components/schemas/events"
+          }
+        },
+        "required" : [ "name", "actions", "events" ]
+      },
+      "modules" : {
+        "type" : [ "null", "array" ],
+        "items" : {
+          "$ref" : "./AutomationEngine.json#/components/schemas/modulesObject"
+        }
+      }
+    },
+    "responses" : {
+      "supportedActionsResponse" : {
+        "description" : "supportedActionsResponse template definitions",
+        "content" : {
+          "application/json" : {
+            "schema" : {
+              "type" : [ "null", "object" ],
+              "additionalProperties" : false,
+              "properties" : {
+                "engineName" : {
+                  "type" : [ "string", "null" ],
+                  "maxLength" : 100,
+                  "minLength" : 0
+                },
+                "actions" : {
+                  "$ref" : "./AutomationEngine.json#/components/schemas/actions"
+                },
+                "modules" : {
+                  "$ref" : "./AutomationEngine.json#/components/schemas/modules"
+                }
+              },
+              "required" : [ "engineName", "actions", "modules" ]
+            },
+            "examples" : {
+              "Valid responses Definitions" : {
+                "value" : {
+                  "engineName" : "WORKFLOWS",
+                  "actions" : [ {
+                    "async" : true,
+                    "name" : "StopEngine",
+                    "reusable" : true
+                  }, {
+                    "async" : true,
+                    "name" : "StartEngine",
+                    "reusable" : true
+                  } ],
+                  "modules" : [ {
+                    "name" : "TICKETS",
+                    "actions" : [ {
+                      "async" : true,
+                      "name" : "StopEngine",
+                      "reusable" : true
+                    }, {
+                      "async" : true,
+                      "name" : "StartEngine",
+                      "reusable" : true
+                    } ],
+                    "events" : [ {
+                      "name" : "CREATE",
+                      "submodule" : "",
+                      "actions" : [ {
+                        "async" : true,
+                        "name" : "LogCreate",
+                        "reusable" : true
+                      }, {
+                        "async" : true,
+                        "name" : "NotifyCreate",
+                        "reusable" : true
+                      } ]
+                    }, {
+                      "name" : "UPDATE",
+                      "submodule" : null,
+                      "actions" : [ {
+                        "async" : true,
+                        "name" : "NotifyUpdate",
+                        "reusable" : true
+                      }, {
+                        "async" : true,
+                        "name" : "LogUpdate",
+                        "reusable" : true
+                      } ]
+                    } ]
+                  }, {
+                    "name" : "CUSTOM_MODULE",
+                    "actions" : [ {
+                      "async" : true,
+                      "name" : "StartEngine",
+                      "reusable" : true
+                    }, {
+                      "async" : true,
+                      "name" : "StopEngine",
+                      "reusable" : true
+                    } ],
+                    "events" : [ {
+                      "name" : "CREATE",
+                      "submodule" : "",
+                      "actions" : [ {
+                        "async" : true,
+                        "name" : "LogCreate",
+                        "reusable" : true
+                      }, {
+                        "async" : true,
+                        "name" : "NotifyCreate",
+                        "reusable" : true
+                      } ]
+                    }, {
+                      "name" : "UPDATE",
+                      "submodule" : null,
+                      "actions" : [ {
+                        "async" : true,
+                        "name" : "LogUpdate",
+                        "reusable" : true
+                      }, {
+                        "async" : true,
+                        "name" : "NotifyUpdate",
+                        "reusable" : true
+                      } ]
+                    } ]
+                  } ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes" : {
+      "cookie-auth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
+      },
+      "iam-oauth2-schema" : {
+        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+      }
+    }
+  },
+  "x-entity" : "AutomationEngine"
+}

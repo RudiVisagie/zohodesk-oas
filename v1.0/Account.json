@@ -1872,35 +1872,6 @@
           }
         }
       },
-      "dissociateContactsWithAccount" : {
-        "content" : {
-          "application/json" : {
-            "schema" : {
-              "type" : [ "null", "object" ],
-              "additionalProperties" : false,
-              "properties" : {
-                "ids" : {
-                  "type" : [ "null", "array" ],
-                  "items" : {
-                    "type" : [ "string", "null", "integer" ],
-                    "format" : "int64",
-                    "pattern" : "([0-9]+)"
-                  },
-                  "uniqueItems" : false
-                }
-              },
-              "required" : [ "ids" ]
-            },
-            "examples" : {
-              "Valid requestBody Definitions" : {
-                "value" : {
-                  "ids" : [ "7000000027223", "7000000043968" ]
-                }
-              }
-            }
-          }
-        }
-      },
       "accountjson" : {
         "content" : {
           "application/json" : {
@@ -2006,35 +1977,6 @@
           }
         }
       },
-      "associateContactsWithAccount" : {
-        "content" : {
-          "application/json" : {
-            "schema" : {
-              "type" : [ "null", "object" ],
-              "additionalProperties" : false,
-              "properties" : {
-                "ids" : {
-                  "type" : [ "null", "array" ],
-                  "items" : {
-                    "type" : [ "string", "null", "integer" ],
-                    "format" : "int64",
-                    "pattern" : "([0-9]+)"
-                  },
-                  "uniqueItems" : false
-                }
-              },
-              "required" : [ "ids" ]
-            },
-            "examples" : {
-              "Valid requestBody Definitions" : {
-                "value" : {
-                  "ids" : [ "7000000027223", "7000000043968" ]
-                }
-              }
-            }
-          }
-        }
-      },
       "updateAccount_accountjson" : {
         "content" : {
           "application/json" : {
@@ -2131,35 +2073,6 @@
             "examples" : {
               "Valid requestBody Definitions" : {
                 "value" : null
-              }
-            }
-          }
-        }
-      },
-      "deleteAccountsRequest" : {
-        "content" : {
-          "application/json" : {
-            "schema" : {
-              "type" : [ "null", "object" ],
-              "additionalProperties" : false,
-              "properties" : {
-                "accountIds" : {
-                  "type" : [ "null", "array" ],
-                  "items" : {
-                    "type" : [ "string", "null", "integer" ],
-                    "format" : "int64",
-                    "pattern" : "([0-9]+)"
-                  },
-                  "uniqueItems" : false
-                }
-              },
-              "required" : [ "accountIds" ]
-            },
-            "examples" : {
-              "Valid requestBody Definitions" : {
-                "value" : {
-                  "accountIds" : [ "2000032003232" ]
-                }
               }
             }
           }
