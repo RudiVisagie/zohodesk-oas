@@ -85,18 +85,26 @@
         "parameters" : [ {
           "name" : "departmentId",
           "in" : "query",
+          "description" : "Department Id",
           "required" : true,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
+            "description" : "Department Id",
             "pattern" : "([0-9]+)"
           }
         }, {
           "name" : "status",
           "in" : "query",
+          "description" : "Active,Discontinued filter for support plans. Values allowed are @ACTIVE@ and @DISCONTINUED@",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Active,Discontinued filter for support plans. Values allowed are @ACTIVE@ and @DISCONTINUED@",
             "enum" : [ "ACTIVE", "DISCONTINUED" ],
             "maxLength" : 100,
             "minLength" : 0
@@ -193,7 +201,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "name", "id", "status" ]
+        "required" : [ "id", "name", "status" ]
       },
       "creditDetails" : {
         "type" : [ "null", "object" ],
@@ -241,7 +249,7 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "photoURL", "name", "id" ]
+        "required" : [ "id", "name", "photoURL" ]
       },
       "modifiedBy" : {
         "type" : [ "null", "object" ],
@@ -264,7 +272,7 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "photoURL", "name", "id" ]
+        "required" : [ "id", "name", "photoURL" ]
       },
       "createSupportPlanResponse" : {
         "type" : [ "null", "object" ],
@@ -321,7 +329,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "id", "name", "department", "sla", "status", "supportType", "creditDetails", "createdTime", "modifiedTime", "createdBy", "modifiedBy" ]
+        "required" : [ "createdBy", "createdTime", "creditDetails", "department", "id", "modifiedBy", "modifiedTime", "name", "sla", "status", "supportType" ]
       },
       "getAllSupportPlanArray" : {
         "type" : [ "null", "array" ],
@@ -420,7 +428,7 @@
                   "minLength" : 0
                 }
               },
-              "required" : [ "id", "name", "department", "sla", "status", "supportType", "creditDetails", "createdTime", "modifiedTime", "createdBy", "modifiedBy" ]
+              "required" : [ "createdBy", "createdTime", "creditDetails", "department", "id", "modifiedBy", "modifiedTime", "name", "sla", "status", "supportType" ]
             },
             "examples" : {
               "Valid responses Definitions" : {
@@ -564,6 +572,8 @@
         "name" : "supportPlanId",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -692,8 +702,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

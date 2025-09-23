@@ -106,7 +106,7 @@
                   "minLength" : 0
                 }
               },
-              "required" : [ "tickets", "contacts", "accounts", "products", "tasks", "calls", "events", "contracts" ]
+              "required" : [ "accounts", "calls", "contacts", "contracts", "events", "products", "tasks", "tickets" ]
             },
             "examples" : {
               "Valid responses Definitions" : {
@@ -206,11 +206,14 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "jwt-oauth" : {
         "$ref" : "./Common.json#/components/securitySchemes/jwt-oauth"
       },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

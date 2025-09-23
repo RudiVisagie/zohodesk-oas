@@ -4,7 +4,6 @@
     "title" : "Field",
     "version" : "1.0.0"
   },
-  "x-entity" : "Field",
   "paths" : {
     "/api/v1/organizationFields/{fieldId}" : {
       "get" : {
@@ -23,27 +22,7 @@
             "content" : {
               "application/json" : {
                 "schema" : {
-                  "discriminator" : {
-                    "propertyName" : "type",
-                    "mapping" : {
-                      "Text" : "#/components/schemas/getTextFieldResponse",
-                      "Number" : "#/components/schemas/getIntegerFieldResponse",
-                      "Percent" : "#/components/schemas/getPercentFieldResponse",
-                      "Decimal" : "#/components/schemas/getDecimalFieldResponse",
-                      "Currency" : "#/components/schemas/getCurrencyFieldResponse",
-                      "Date" : "#/components/schemas/getDateFieldResponse",
-                      "DateTime" : "#/components/schemas/getDateTimeFieldResponse",
-                      "Email" : "#/components/schemas/getEmailFieldResponse",
-                      "Phone" : "#/components/schemas/getPhoneFieldResponse",
-                      "Picklist" : "#/components/schemas/getPickListFieldResponse",
-                      "URL" : "#/components/schemas/getURLFieldResponse",
-                      "Textarea" : "#/components/schemas/getTextAreaFieldResponse",
-                      "Boolean" : "#/components/schemas/getBooleanFieldResponse",
-                      "Multiselect" : "#/components/schemas/getMultiPickListFieldResponse",
-                      "LargeText" : "#/components/schemas/getLargeTextFieldResponse"
-                    }
-                  },
-                  "oneOf" : [ {
+                  "anyOf" : [ {
                     "$ref" : "#/components/schemas/textFieldResponse"
                   }, {
                     "$ref" : "#/components/schemas/getTextFieldResponse"
@@ -111,7 +90,27 @@
                     "$ref" : "#/components/schemas/largeTextFieldResponse"
                   }, {
                     "$ref" : "#/components/schemas/getLargeTextFieldResponse"
-                  } ]
+                  } ],
+                  "discriminator" : {
+                    "propertyName" : "type",
+                    "mapping" : {
+                      "Text" : "#/components/schemas/getTextFieldResponse",
+                      "Number" : "#/components/schemas/getIntegerFieldResponse",
+                      "Percent" : "#/components/schemas/getPercentFieldResponse",
+                      "Decimal" : "#/components/schemas/getDecimalFieldResponse",
+                      "Currency" : "#/components/schemas/getCurrencyFieldResponse",
+                      "Date" : "#/components/schemas/getDateFieldResponse",
+                      "DateTime" : "#/components/schemas/getDateTimeFieldResponse",
+                      "Email" : "#/components/schemas/getEmailFieldResponse",
+                      "Phone" : "#/components/schemas/getPhoneFieldResponse",
+                      "Picklist" : "#/components/schemas/getPickListFieldResponse",
+                      "URL" : "#/components/schemas/getURLFieldResponse",
+                      "Textarea" : "#/components/schemas/getTextAreaFieldResponse",
+                      "Boolean" : "#/components/schemas/getBooleanFieldResponse",
+                      "Multiselect" : "#/components/schemas/getMultiPickListFieldResponse",
+                      "LargeText" : "#/components/schemas/getLargeTextFieldResponse"
+                    }
+                  }
                 }
               }
             }
@@ -148,7 +147,7 @@
                     "DateTime" : "#/components/schemas/dateTimeFieldJson",
                     "Email" : "#/components/schemas/emailFieldJson",
                     "Phone" : "#/components/schemas/phoneFieldJson",
-                    "Picklist" : "#/components/schemas/pickListFieldJson",
+                    "Picklist" : "#/components/schemas/pickListFieldRequestJson",
                     "URL" : "#/components/schemas/urlFieldJson",
                     "Textarea" : "#/components/schemas/textAreaFieldJson",
                     "Boolean" : "#/components/schemas/booleanFieldJson",
@@ -175,7 +174,7 @@
                 }, {
                   "$ref" : "#/components/schemas/phoneFieldJson"
                 }, {
-                  "$ref" : "#/components/schemas/pickListFieldJson"
+                  "$ref" : "#/components/schemas/pickListFieldRequestJson"
                 }, {
                   "$ref" : "#/components/schemas/urlFieldJson"
                 }, {
@@ -197,27 +196,7 @@
             "content" : {
               "application/json" : {
                 "schema" : {
-                  "discriminator" : {
-                    "propertyName" : "type",
-                    "mapping" : {
-                      "Text" : "#/components/schemas/editTextFieldResponse",
-                      "Number" : "#/components/schemas/editIntegerFieldResponse",
-                      "Percent" : "#/components/schemas/editPercentFieldResponse",
-                      "Decimal" : "#/components/schemas/editDecimalFieldResponse",
-                      "Currency" : "#/components/schemas/editCurrencyFieldResponse",
-                      "Date" : "#/components/schemas/editDateFieldResponse",
-                      "DateTime" : "#/components/schemas/editDateTimeFieldResponse",
-                      "Email" : "#/components/schemas/editEmailFieldResponse",
-                      "Phone" : "#/components/schemas/editPhoneFieldResponse",
-                      "Picklist" : "#/components/schemas/editPickListFieldResponse",
-                      "URL" : "#/components/schemas/editURLFieldResponse",
-                      "Textarea" : "#/components/schemas/editTextAreaFieldResponse",
-                      "Boolean" : "#/components/schemas/editBooleanFieldResponse",
-                      "Multiselect" : "#/components/schemas/editMultiPickListFieldResponse",
-                      "LargeText" : "#/components/schemas/editLargeTextFieldResponse"
-                    }
-                  },
-                  "oneOf" : [ {
+                  "anyOf" : [ {
                     "$ref" : "#/components/schemas/textFieldResponse"
                   }, {
                     "$ref" : "#/components/schemas/editTextFieldResponse"
@@ -285,7 +264,27 @@
                     "$ref" : "#/components/schemas/largeTextFieldResponse"
                   }, {
                     "$ref" : "#/components/schemas/editLargeTextFieldResponse"
-                  } ]
+                  } ],
+                  "discriminator" : {
+                    "propertyName" : "type",
+                    "mapping" : {
+                      "Text" : "#/components/schemas/editTextFieldResponse",
+                      "Number" : "#/components/schemas/editIntegerFieldResponse",
+                      "Percent" : "#/components/schemas/editPercentFieldResponse",
+                      "Decimal" : "#/components/schemas/editDecimalFieldResponse",
+                      "Currency" : "#/components/schemas/editCurrencyFieldResponse",
+                      "Date" : "#/components/schemas/editDateFieldResponse",
+                      "DateTime" : "#/components/schemas/editDateTimeFieldResponse",
+                      "Email" : "#/components/schemas/editEmailFieldResponse",
+                      "Phone" : "#/components/schemas/editPhoneFieldResponse",
+                      "Picklist" : "#/components/schemas/editPickListFieldResponse",
+                      "URL" : "#/components/schemas/editURLFieldResponse",
+                      "Textarea" : "#/components/schemas/editTextAreaFieldResponse",
+                      "Boolean" : "#/components/schemas/editBooleanFieldResponse",
+                      "Multiselect" : "#/components/schemas/editMultiPickListFieldResponse",
+                      "LargeText" : "#/components/schemas/editLargeTextFieldResponse"
+                    }
+                  }
                 }
               }
             }
@@ -371,9 +370,6 @@
         }, {
           "$ref" : "./Common.json#/components/parameters/orgId"
         } ],
-        "security" : [ {
-          "iam-oauth2-schema" : [ "Desk.settings.READ" ]
-        } ],
         "responses" : {
           "200" : {
             "$ref" : "#/components/responses/getFieldsResponse"
@@ -382,6 +378,9 @@
             "$ref" : "./Common.json#/components/responses/multipleUnprocessEntityResponse"
           }
         },
+        "security" : [ {
+          "iam-oauth2-schema" : [ "Desk.settings.READ" ]
+        } ],
         "x-audience" : [ "external-public" ]
       },
       "post" : {
@@ -410,7 +409,7 @@
                     "DateTime" : "#/components/schemas/dateTimeFieldJson",
                     "Email" : "#/components/schemas/emailFieldJson",
                     "Phone" : "#/components/schemas/phoneFieldJson",
-                    "Picklist" : "#/components/schemas/pickListFieldJson",
+                    "Picklist" : "#/components/schemas/pickListFieldRequestJson",
                     "URL" : "#/components/schemas/urlFieldJson",
                     "Textarea" : "#/components/schemas/textAreaFieldJson",
                     "Boolean" : "#/components/schemas/booleanFieldJson",
@@ -437,7 +436,7 @@
                 }, {
                   "$ref" : "#/components/schemas/phoneFieldJson"
                 }, {
-                  "$ref" : "#/components/schemas/pickListFieldJson"
+                  "$ref" : "#/components/schemas/pickListFieldRequestJson"
                 }, {
                   "$ref" : "#/components/schemas/urlFieldJson"
                 }, {
@@ -454,32 +453,12 @@
           }
         },
         "responses" : {
-          "200" : {
+          "201" : {
             "description" : "createField Response definition",
             "content" : {
               "application/json" : {
                 "schema" : {
-                  "discriminator" : {
-                    "propertyName" : "type",
-                    "mapping" : {
-                      "Text" : "#/components/schemas/createTextFieldResponse",
-                      "Number" : "#/components/schemas/createIntegerFieldResponse",
-                      "Percent" : "#/components/schemas/createPercentFieldResponse",
-                      "Decimal" : "#/components/schemas/createDecimalFieldResponse",
-                      "Currency" : "#/components/schemas/createCurrencyFieldResponse",
-                      "Date" : "#/components/schemas/createDateFieldResponse",
-                      "DateTime" : "#/components/schemas/createDateTimeFieldResponse",
-                      "Email" : "#/components/schemas/createEmailFieldResponse",
-                      "Phone" : "#/components/schemas/createPhoneFieldResponse",
-                      "Picklist" : "#/components/schemas/createPickListFieldResponse",
-                      "URL" : "#/components/schemas/createURLFieldResponse",
-                      "Textarea" : "#/components/schemas/createTextAreaFieldResponse",
-                      "Boolean" : "#/components/schemas/createBooleanFieldResponse",
-                      "Multiselect" : "#/components/schemas/createMultiPickListFieldResponse",
-                      "LargeText" : "#/components/schemas/createLargeTextFieldResponse"
-                    }
-                  },
-                  "oneOf" : [ {
+                  "anyOf" : [ {
                     "$ref" : "#/components/schemas/textFieldResponse"
                   }, {
                     "$ref" : "#/components/schemas/createTextFieldResponse"
@@ -547,7 +526,27 @@
                     "$ref" : "#/components/schemas/largeTextFieldResponse"
                   }, {
                     "$ref" : "#/components/schemas/createLargeTextFieldResponse"
-                  } ]
+                  } ],
+                  "discriminator" : {
+                    "propertyName" : "type",
+                    "mapping" : {
+                      "Text" : "#/components/schemas/createTextFieldResponse",
+                      "Number" : "#/components/schemas/createIntegerFieldResponse",
+                      "Percent" : "#/components/schemas/createPercentFieldResponse",
+                      "Decimal" : "#/components/schemas/createDecimalFieldResponse",
+                      "Currency" : "#/components/schemas/createCurrencyFieldResponse",
+                      "Date" : "#/components/schemas/createDateFieldResponse",
+                      "DateTime" : "#/components/schemas/createDateTimeFieldResponse",
+                      "Email" : "#/components/schemas/createEmailFieldResponse",
+                      "Phone" : "#/components/schemas/createPhoneFieldResponse",
+                      "Picklist" : "#/components/schemas/createPickListFieldResponse",
+                      "URL" : "#/components/schemas/createURLFieldResponse",
+                      "Textarea" : "#/components/schemas/createTextAreaFieldResponse",
+                      "Boolean" : "#/components/schemas/createBooleanFieldResponse",
+                      "Multiselect" : "#/components/schemas/createMultiPickListFieldResponse",
+                      "LargeText" : "#/components/schemas/createLargeTextFieldResponse"
+                    }
+                  }
                 }
               }
             }
@@ -556,7 +555,7 @@
             "$ref" : "./Common.json#/components/responses/licenseErrorResponse"
           },
           "422" : {
-            "$ref" : "./Common.json#/components/responses/invalidDataErrorResponse"
+            "$ref" : "./Common.json#/components/responses/unprocessableEntityErrorResponse"
           }
         },
         "x-audience" : [ "external-public" ]
@@ -618,7 +617,7 @@
           "type" : {
             "type" : [ "string", "null" ],
             "description" : "",
-            "enum" : [ "Text", "URL", "Textarea", "Email", "Phone", "Multiselect", "Date", "DateTime", "Number", "Checkbox", "Percent", "Decimal", "Currency", "Picklist", "LookUp", "Lookup", "AutoNumber", "Boolean", "Fax" ],
+            "enum" : [ "Text", "URL", "Textarea", "Email", "Phone", "Multiselect", "Date", "DateTime", "Number", "Checkbox", "Percent", "Decimal", "Currency", "Picklist", "LookUp", "Lookup", "AutoNumber", "Boolean", "Fax", "LargeText" ],
             "maxLength" : 100,
             "minLength" : 0
           },
@@ -634,7 +633,7 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "displayLabel", "apiName", "isCustomField", "i18NLabel", "name", "isEncryptedField", "id", "type", "isMandatory", "maxLength", "isTrackLastActivityTime" ]
+        "required" : [ "apiName", "displayLabel", "i18NLabel", "id", "isCustomField", "isEncryptedField", "isMandatory", "isTrackLastActivityTime", "maxLength", "name", "type" ]
       },
       "textFieldResponse" : {
         "additionalProperties" : false,
@@ -933,7 +932,7 @@
               "description" : ""
             }
           },
-          "required" : [ "showToHelpCenter", "allowedValues" ]
+          "required" : [ "allowedValues", "showToHelpCenter" ]
         } ]
       },
       "pickListFieldBasicResponse" : {
@@ -1345,7 +1344,7 @@
               "description" : ""
             }
           },
-          "required" : [ "showToHelpCenter", "lookup" ]
+          "required" : [ "lookup", "showToHelpCenter" ]
         } ]
       },
       "lookUpFieldOldResponseForTickets" : {
@@ -1396,7 +1395,7 @@
               "description" : ""
             }
           },
-          "required" : [ "showToHelpCenter", "lookupProperties" ]
+          "required" : [ "lookupProperties", "showToHelpCenter" ]
         } ]
       },
       "faxFieldResponseForTickets" : {
@@ -1493,7 +1492,7 @@
       "fieldsData" : {
         "type" : [ "array", "null" ],
         "items" : {
-          "oneOf" : [ {
+          "anyOf" : [ {
             "$ref" : "./Field.json#/components/schemas/textFieldResponse"
           }, {
             "$ref" : "./Field.json#/components/schemas/integerFieldResponse"
@@ -1591,70 +1590,70 @@
         }
       },
       "getTextFieldResponse" : {
-        "oneOf" : [ {
+        "anyOf" : [ {
           "$ref" : "#/components/schemas/textFieldResponse"
         }, {
           "$ref" : "#/components/schemas/textFieldResponseForTickets"
         } ]
       },
       "getIntegerFieldResponse" : {
-        "oneOf" : [ {
+        "anyOf" : [ {
           "$ref" : "#/components/schemas/integerFieldResponse"
         }, {
           "$ref" : "#/components/schemas/integerFieldResponseForTickets"
         } ]
       },
       "getPercentFieldResponse" : {
-        "oneOf" : [ {
+        "anyOf" : [ {
           "$ref" : "#/components/schemas/percentFieldResponse"
         }, {
           "$ref" : "#/components/schemas/percentFieldResponseForTickets"
         } ]
       },
       "getDecimalFieldResponse" : {
-        "oneOf" : [ {
+        "anyOf" : [ {
           "$ref" : "#/components/schemas/decimalFieldResponse"
         }, {
           "$ref" : "#/components/schemas/decimalFieldResponseForTickets"
         } ]
       },
       "getCurrencyFieldResponse" : {
-        "oneOf" : [ {
+        "anyOf" : [ {
           "$ref" : "#/components/schemas/currencyFieldResponse"
         }, {
           "$ref" : "#/components/schemas/currencyFieldResponseForTickets"
         } ]
       },
       "getDateFieldResponse" : {
-        "oneOf" : [ {
+        "anyOf" : [ {
           "$ref" : "#/components/schemas/dateFieldResponse"
         }, {
           "$ref" : "#/components/schemas/dateFieldResponseForTickets"
         } ]
       },
       "getDateTimeFieldResponse" : {
-        "oneOf" : [ {
+        "anyOf" : [ {
           "$ref" : "#/components/schemas/dateTimeFieldResponse"
         }, {
           "$ref" : "#/components/schemas/dateTimeFieldResponseForTickets"
         } ]
       },
       "getEmailFieldResponse" : {
-        "oneOf" : [ {
+        "anyOf" : [ {
           "$ref" : "#/components/schemas/emailFieldResponse"
         }, {
           "$ref" : "#/components/schemas/emailFieldResponseForTickets"
         } ]
       },
       "getPhoneFieldResponse" : {
-        "oneOf" : [ {
+        "anyOf" : [ {
           "$ref" : "#/components/schemas/phoneFieldResponse"
         }, {
           "$ref" : "#/components/schemas/phoneFieldResponseForTickets"
         } ]
       },
       "getPickListFieldResponse" : {
-        "oneOf" : [ {
+        "anyOf" : [ {
           "$ref" : "#/components/schemas/pickListFieldResponse"
         }, {
           "$ref" : "#/components/schemas/pickListFieldResponseForTickets"
@@ -1665,28 +1664,28 @@
         } ]
       },
       "getURLFieldResponse" : {
-        "oneOf" : [ {
+        "anyOf" : [ {
           "$ref" : "#/components/schemas/urlFieldResponse"
         }, {
           "$ref" : "#/components/schemas/urlFieldResponseForTickets"
         } ]
       },
       "getTextAreaFieldResponse" : {
-        "oneOf" : [ {
+        "anyOf" : [ {
           "$ref" : "#/components/schemas/textAreaFieldResponse"
         }, {
           "$ref" : "#/components/schemas/textAreaFieldResponseForTickets"
         } ]
       },
       "getBooleanFieldResponse" : {
-        "oneOf" : [ {
+        "anyOf" : [ {
           "$ref" : "#/components/schemas/booleanFieldResponse"
         }, {
           "$ref" : "#/components/schemas/booleanFieldResponseForTickets"
         } ]
       },
       "getMultiPickListFieldResponse" : {
-        "oneOf" : [ {
+        "anyOf" : [ {
           "$ref" : "#/components/schemas/multiPickListFieldResponse"
         }, {
           "$ref" : "#/components/schemas/multiPickListFieldResponseForTickets"
@@ -1697,7 +1696,7 @@
         } ]
       },
       "getLargeTextFieldResponse" : {
-        "oneOf" : [ {
+        "anyOf" : [ {
           "$ref" : "#/components/schemas/largeTextFieldResponse"
         }, {
           "$ref" : "#/components/schemas/largeTextFieldResponseForTickets"
@@ -1748,7 +1747,7 @@
             "description" : ""
           }
         },
-        "required" : [ "profileName", "isReadOnly", "profileId", "isInVisibleAccess", "isReadAccess", "isInVisible", "isWriteOnly", "isWriteAccess", "isCustomProfile" ]
+        "required" : [ "isCustomProfile", "isInVisible", "isInVisibleAccess", "isReadAccess", "isReadOnly", "isWriteAccess", "isWriteOnly", "profileId", "profileName" ]
       },
       "fieldPermissionsResponseArray" : {
         "type" : [ "array", "null" ],
@@ -1775,7 +1774,7 @@
             "description" : ""
           }
         },
-        "required" : [ "isReadOnly", "profileId", "isWriteOnly" ]
+        "required" : [ "isReadOnly", "isWriteOnly", "profileId" ]
       },
       "fieldPermissionsRequestArray" : {
         "type" : [ "array", "null" ],
@@ -1807,7 +1806,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "maximumLimit", "available", "type" ]
+        "required" : [ "available", "maximumLimit", "type" ]
       },
       "customFieldCountJson" : {
         "additionalProperties" : false,
@@ -1835,7 +1834,7 @@
       "customFieldCountsArr" : {
         "type" : [ "array", "null" ],
         "items" : {
-          "oneOf" : [ {
+          "anyOf" : [ {
             "$ref" : "./Field.json#/components/schemas/customFieldCountJson"
           }, {
             "$ref" : "./Field.json#/components/schemas/basicCustomFieldCountJson"
@@ -1854,9 +1853,8 @@
             "pattern" : "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
           },
           "isTrackLastActivityTime" : {
-            "type" : [ "string", "null" ],
+            "type" : [ "boolean", "null" ],
             "description" : "",
-            "enum" : [ "false" ],
             "maxLength" : 100,
             "minLength" : 0
           },
@@ -1879,7 +1877,7 @@
         "required" : [ "displayLabel", "maxLength", "type" ]
       },
       "editTextFieldResponse" : {
-        "oneOf" : [ {
+        "anyOf" : [ {
           "$ref" : "#/components/schemas/textFieldResponse"
         }, {
           "$ref" : "#/components/schemas/textFieldResponseForTickets"
@@ -1897,9 +1895,8 @@
             "pattern" : "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
           },
           "isTrackLastActivityTime" : {
-            "type" : [ "string", "null" ],
+            "type" : [ "boolean", "null" ],
             "description" : "",
-            "enum" : [ "false" ],
             "maxLength" : 100,
             "minLength" : 0
           },
@@ -1922,7 +1919,7 @@
         "required" : [ "displayLabel", "maxLength", "type" ]
       },
       "editIntegerFieldResponse" : {
-        "oneOf" : [ {
+        "anyOf" : [ {
           "$ref" : "#/components/schemas/integerFieldResponse"
         }, {
           "$ref" : "#/components/schemas/integerFieldResponseForTickets"
@@ -1940,9 +1937,8 @@
             "pattern" : "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
           },
           "isTrackLastActivityTime" : {
-            "type" : [ "string", "null" ],
+            "type" : [ "boolean", "null" ],
             "description" : "",
-            "enum" : [ "false" ],
             "maxLength" : 100,
             "minLength" : 0
           },
@@ -1957,7 +1953,7 @@
         "required" : [ "displayLabel", "type", "type" ]
       },
       "editPercentFieldResponse" : {
-        "oneOf" : [ {
+        "anyOf" : [ {
           "$ref" : "#/components/schemas/percentFieldResponse"
         }, {
           "$ref" : "#/components/schemas/percentFieldResponseForTickets"
@@ -1983,9 +1979,8 @@
             "pattern" : "([0-9]+)"
           },
           "isTrackLastActivityTime" : {
-            "type" : [ "string", "null" ],
+            "type" : [ "boolean", "null" ],
             "description" : "",
-            "enum" : [ "false" ],
             "maxLength" : 100,
             "minLength" : 0
           },
@@ -2008,7 +2003,7 @@
         "required" : [ "decimalPlaces", "displayLabel", "maxLength", "type", "type" ]
       },
       "editDecimalFieldResponse" : {
-        "oneOf" : [ {
+        "anyOf" : [ {
           "$ref" : "#/components/schemas/decimalFieldResponse"
         }, {
           "$ref" : "#/components/schemas/decimalFieldResponseForTickets"
@@ -2049,9 +2044,8 @@
             "pattern" : "([0-9]+)"
           },
           "isTrackLastActivityTime" : {
-            "type" : [ "string", "null" ],
+            "type" : [ "boolean", "null" ],
             "description" : "",
-            "enum" : [ "false" ],
             "maxLength" : 100,
             "minLength" : 0
           },
@@ -2071,10 +2065,10 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "decimalPlaces", "displayLabel", "maxLength", "roundingOption", "type", "type" ]
+        "required" : [ "decimalPlaces", "displayLabel", "maxLength", "type" ]
       },
       "editCurrencyFieldResponse" : {
-        "oneOf" : [ {
+        "anyOf" : [ {
           "$ref" : "#/components/schemas/currencyFieldResponse"
         }, {
           "$ref" : "#/components/schemas/currencyFieldResponseForTickets"
@@ -2092,9 +2086,8 @@
             "pattern" : "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
           },
           "isTrackLastActivityTime" : {
-            "type" : [ "string", "null" ],
+            "type" : [ "boolean", "null" ],
             "description" : "",
-            "enum" : [ "false" ],
             "maxLength" : 100,
             "minLength" : 0
           },
@@ -2109,7 +2102,7 @@
         "required" : [ "displayLabel", "type", "type" ]
       },
       "editDateFieldResponse" : {
-        "oneOf" : [ {
+        "anyOf" : [ {
           "$ref" : "#/components/schemas/dateFieldResponse"
         }, {
           "$ref" : "#/components/schemas/dateFieldResponseForTickets"
@@ -2127,9 +2120,8 @@
             "pattern" : "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
           },
           "isTrackLastActivityTime" : {
-            "type" : [ "string", "null" ],
+            "type" : [ "boolean", "null" ],
             "description" : "",
-            "enum" : [ "false" ],
             "maxLength" : 100,
             "minLength" : 0
           },
@@ -2144,7 +2136,7 @@
         "required" : [ "displayLabel", "type", "type" ]
       },
       "editDateTimeFieldResponse" : {
-        "oneOf" : [ {
+        "anyOf" : [ {
           "$ref" : "#/components/schemas/dateTimeFieldResponse"
         }, {
           "$ref" : "#/components/schemas/dateTimeFieldResponseForTickets"
@@ -2162,9 +2154,8 @@
             "pattern" : "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
           },
           "isTrackLastActivityTime" : {
-            "type" : [ "string", "null" ],
+            "type" : [ "boolean", "null" ],
             "description" : "",
-            "enum" : [ "false" ],
             "maxLength" : 100,
             "minLength" : 0
           },
@@ -2179,7 +2170,7 @@
         "required" : [ "displayLabel", "type", "type" ]
       },
       "editEmailFieldResponse" : {
-        "oneOf" : [ {
+        "anyOf" : [ {
           "$ref" : "#/components/schemas/emailFieldResponse"
         }, {
           "$ref" : "#/components/schemas/emailFieldResponseForTickets"
@@ -2197,9 +2188,8 @@
             "pattern" : "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
           },
           "isTrackLastActivityTime" : {
-            "type" : [ "string", "null" ],
+            "type" : [ "boolean", "null" ],
             "description" : "",
-            "enum" : [ "false" ],
             "maxLength" : 100,
             "minLength" : 0
           },
@@ -2222,13 +2212,13 @@
         "required" : [ "displayLabel", "maxLength", "type", "type" ]
       },
       "editPhoneFieldResponse" : {
-        "oneOf" : [ {
+        "anyOf" : [ {
           "$ref" : "#/components/schemas/phoneFieldResponse"
         }, {
           "$ref" : "#/components/schemas/phoneFieldResponseForTickets"
         } ]
       },
-      "pickListFieldJson" : {
+      "pickListFieldRequestJson" : {
         "type" : [ "object", "null" ],
         "additionalProperties" : false,
         "properties" : {
@@ -2240,9 +2230,8 @@
             "pattern" : "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
           },
           "isTrackLastActivityTime" : {
-            "type" : [ "string", "null" ],
+            "type" : [ "boolean", "null" ],
             "description" : "",
-            "enum" : [ "false" ],
             "maxLength" : 100,
             "minLength" : 0
           },
@@ -2257,7 +2246,7 @@
         "required" : [ "displayLabel", "type", "type" ]
       },
       "editPickListFieldResponse" : {
-        "oneOf" : [ {
+        "anyOf" : [ {
           "$ref" : "#/components/schemas/pickListFieldResponse"
         }, {
           "$ref" : "#/components/schemas/pickListFieldResponseForTickets"
@@ -2279,9 +2268,8 @@
             "pattern" : "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
           },
           "isTrackLastActivityTime" : {
-            "type" : [ "string", "null" ],
+            "type" : [ "boolean", "null" ],
             "description" : "",
-            "enum" : [ "false" ],
             "maxLength" : 100,
             "minLength" : 0
           },
@@ -2296,7 +2284,7 @@
         "required" : [ "displayLabel", "type", "type" ]
       },
       "editURLFieldResponse" : {
-        "oneOf" : [ {
+        "anyOf" : [ {
           "$ref" : "#/components/schemas/urlFieldResponse"
         }, {
           "$ref" : "#/components/schemas/urlFieldResponseForTickets"
@@ -2314,9 +2302,8 @@
             "pattern" : "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
           },
           "isTrackLastActivityTime" : {
-            "type" : [ "string", "null" ],
+            "type" : [ "boolean", "null" ],
             "description" : "",
-            "enum" : [ "false" ],
             "maxLength" : 100,
             "minLength" : 0
           },
@@ -2331,7 +2318,7 @@
         "required" : [ "displayLabel", "type", "type" ]
       },
       "editTextAreaFieldResponse" : {
-        "oneOf" : [ {
+        "anyOf" : [ {
           "$ref" : "#/components/schemas/textAreaFieldResponse"
         }, {
           "$ref" : "#/components/schemas/textAreaFieldResponseForTickets"
@@ -2356,9 +2343,8 @@
             "minLength" : 0
           },
           "isTrackLastActivityTime" : {
-            "type" : [ "string", "null" ],
+            "type" : [ "boolean", "null" ],
             "description" : "",
-            "enum" : [ "false" ],
             "maxLength" : 100,
             "minLength" : 0
           },
@@ -2373,7 +2359,7 @@
         "required" : [ "displayLabel", "type", "type" ]
       },
       "editBooleanFieldResponse" : {
-        "oneOf" : [ {
+        "anyOf" : [ {
           "$ref" : "#/components/schemas/booleanFieldResponse"
         }, {
           "$ref" : "#/components/schemas/booleanFieldResponseForTickets"
@@ -2391,9 +2377,8 @@
             "pattern" : "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
           },
           "isTrackLastActivityTime" : {
-            "type" : [ "string", "null" ],
+            "type" : [ "boolean", "null" ],
             "description" : "",
-            "enum" : [ "false" ],
             "maxLength" : 100,
             "minLength" : 0
           },
@@ -2408,7 +2393,7 @@
         "required" : [ "displayLabel", "type", "type" ]
       },
       "editMultiPickListFieldResponse" : {
-        "oneOf" : [ {
+        "anyOf" : [ {
           "$ref" : "#/components/schemas/multiPickListFieldResponse"
         }, {
           "$ref" : "#/components/schemas/multiPickListFieldResponseForTickets"
@@ -2430,9 +2415,8 @@
             "pattern" : "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
           },
           "isTrackLastActivityTime" : {
-            "type" : [ "string", "null" ],
+            "type" : [ "boolean", "null" ],
             "description" : "",
-            "enum" : [ "false" ],
             "maxLength" : 100,
             "minLength" : 0
           },
@@ -2450,77 +2434,77 @@
         "required" : [ "displayLabel", "type", "type" ]
       },
       "editLargeTextFieldResponse" : {
-        "oneOf" : [ {
+        "anyOf" : [ {
           "$ref" : "#/components/schemas/largeTextFieldResponse"
         }, {
           "$ref" : "#/components/schemas/largeTextFieldResponseForTickets"
         } ]
       },
       "createTextFieldResponse" : {
-        "oneOf" : [ {
+        "anyOf" : [ {
           "$ref" : "#/components/schemas/textFieldResponse"
         }, {
           "$ref" : "#/components/schemas/textFieldResponseForTickets"
         } ]
       },
       "createIntegerFieldResponse" : {
-        "oneOf" : [ {
+        "anyOf" : [ {
           "$ref" : "#/components/schemas/integerFieldResponse"
         }, {
           "$ref" : "#/components/schemas/integerFieldResponseForTickets"
         } ]
       },
       "createPercentFieldResponse" : {
-        "oneOf" : [ {
+        "anyOf" : [ {
           "$ref" : "#/components/schemas/percentFieldResponse"
         }, {
           "$ref" : "#/components/schemas/percentFieldResponseForTickets"
         } ]
       },
       "createDecimalFieldResponse" : {
-        "oneOf" : [ {
+        "anyOf" : [ {
           "$ref" : "#/components/schemas/decimalFieldResponse"
         }, {
           "$ref" : "#/components/schemas/decimalFieldResponseForTickets"
         } ]
       },
       "createCurrencyFieldResponse" : {
-        "oneOf" : [ {
+        "anyOf" : [ {
           "$ref" : "#/components/schemas/currencyFieldResponse"
         }, {
           "$ref" : "#/components/schemas/currencyFieldResponseForTickets"
         } ]
       },
       "createDateFieldResponse" : {
-        "oneOf" : [ {
+        "anyOf" : [ {
           "$ref" : "#/components/schemas/dateFieldResponse"
         }, {
           "$ref" : "#/components/schemas/dateFieldResponseForTickets"
         } ]
       },
       "createDateTimeFieldResponse" : {
-        "oneOf" : [ {
+        "anyOf" : [ {
           "$ref" : "#/components/schemas/dateTimeFieldResponse"
         }, {
           "$ref" : "#/components/schemas/dateTimeFieldResponseForTickets"
         } ]
       },
       "createEmailFieldResponse" : {
-        "oneOf" : [ {
+        "anyOf" : [ {
           "$ref" : "#/components/schemas/emailFieldResponse"
         }, {
           "$ref" : "#/components/schemas/emailFieldResponseForTickets"
         } ]
       },
       "createPhoneFieldResponse" : {
-        "oneOf" : [ {
+        "anyOf" : [ {
           "$ref" : "#/components/schemas/phoneFieldResponse"
         }, {
           "$ref" : "#/components/schemas/phoneFieldResponseForTickets"
         } ]
       },
       "createPickListFieldResponse" : {
-        "oneOf" : [ {
+        "anyOf" : [ {
           "$ref" : "#/components/schemas/pickListFieldResponse"
         }, {
           "$ref" : "#/components/schemas/pickListFieldResponseForTickets"
@@ -2531,28 +2515,28 @@
         } ]
       },
       "createURLFieldResponse" : {
-        "oneOf" : [ {
+        "anyOf" : [ {
           "$ref" : "#/components/schemas/urlFieldResponse"
         }, {
           "$ref" : "#/components/schemas/urlFieldResponseForTickets"
         } ]
       },
       "createTextAreaFieldResponse" : {
-        "oneOf" : [ {
+        "anyOf" : [ {
           "$ref" : "#/components/schemas/textAreaFieldResponse"
         }, {
           "$ref" : "#/components/schemas/textAreaFieldResponseForTickets"
         } ]
       },
       "createBooleanFieldResponse" : {
-        "oneOf" : [ {
+        "anyOf" : [ {
           "$ref" : "#/components/schemas/booleanFieldResponse"
         }, {
           "$ref" : "#/components/schemas/booleanFieldResponseForTickets"
         } ]
       },
       "createMultiPickListFieldResponse" : {
-        "oneOf" : [ {
+        "anyOf" : [ {
           "$ref" : "#/components/schemas/multiPickListFieldResponse"
         }, {
           "$ref" : "#/components/schemas/multiPickListFieldResponseForTickets"
@@ -2563,7 +2547,7 @@
         } ]
       },
       "createLargeTextFieldResponse" : {
-        "oneOf" : [ {
+        "anyOf" : [ {
           "$ref" : "#/components/schemas/largeTextFieldResponse"
         }, {
           "$ref" : "#/components/schemas/largeTextFieldResponseForTickets"
@@ -2648,7 +2632,10 @@
       "module" : {
         "name" : "module",
         "in" : "query",
+        "description" : "the module name with in which search to be done. Value may be tickets, contacts , accounts  ,tasks , timeEntry,products, contracts",
         "required" : true,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null" ],
           "description" : "",
@@ -2660,7 +2647,10 @@
       "departmentId" : {
         "name" : "departmentId",
         "in" : "query",
+        "description" : "ID of the department in which the layouts are configured",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -2672,6 +2662,8 @@
         "name" : "fieldId",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -2706,9 +2698,13 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
-  }
+  },
+  "x-entity" : "Field"
 }

@@ -14,26 +14,30 @@
         "parameters" : [ {
           "name" : "include",
           "in" : "query",
+          "description" : "Allowed values: ticket",
           "required" : false,
           "style" : "simple",
           "explode" : true,
           "schema" : {
-            "type" : [ "null", "array" ],
+            "type" : "array",
+            "description" : "Allowed values @ticket@",
             "items" : {
-              "type" : [ "string", "null" ],
-              "enum" : [ "ticket" ],
-              "maxLength" : 100,
-              "minLength" : 0
+              "type" : "string",
+              "enum" : [ "ticket" ]
             },
             "uniqueItems" : true
           }
         }, {
           "name" : "limit",
           "in" : "query",
+          "description" : "No. of comments to fetch",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int32",
+            "description" : "No. of comments to fetch",
             "maximum" : 50,
             "minimum" : 1,
             "pattern" : "([0-9]+)"
@@ -41,22 +45,28 @@
         }, {
           "name" : "from",
           "in" : "query",
+          "description" : "Index number starting from which the comments must be fetched",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int32",
+            "description" : "Index number starting from which the comments must be fetched",
             "minimum" : 1,
             "pattern" : "([0-9]+)"
           }
         }, {
           "name" : "sortBy",
           "in" : "query",
+          "description" : "Sort comments by the @commentedTime@ attribute. The default sorting order is ascending. @-commentedTime@ denotes descending order of sorting.",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
-            "type" : [ "string", "null" ],
-            "enum" : [ "commentedTime" ],
-            "maxLength" : 100,
-            "minLength" : 0
+            "type" : "string",
+            "description" : "Sort comments by the @commentedTime@ attribute. The default sorting order is ascending. @-commentedTime@ denotes descending order of sorting.",
+            "enum" : [ "commentedTime" ]
           }
         }, {
           "$ref" : "#/components/parameters/articleId"
@@ -219,7 +229,7 @@
             "pattern" : "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
           }
         },
-        "required" : [ "id", "name", "logoUrl", "offSet", "length" ]
+        "required" : [ "id", "length", "logoUrl", "name", "offSet" ]
       },
       "mentionGroupListResponse" : {
         "type" : [ "null", "array" ],
@@ -290,7 +300,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "photoURL", "type", "email", "name", "id", "firstName", "lastName", "roleName", "kbRole", "label", "webUrl" ]
+        "required" : [ "email", "firstName", "id", "kbRole", "label", "lastName", "name", "photoURL", "roleName", "type", "webUrl" ]
       },
       "commonUserDetails" : {
         "type" : [ "null", "object" ],
@@ -327,7 +337,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "offSet", "length", "zuid", "webUrl", "kbRole", "label" ]
+        "required" : [ "kbRole", "label", "length", "offSet", "webUrl", "zuid" ]
       },
       "mentionsResponse" : {
         "additionalProperties" : false,
@@ -381,7 +391,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "offSet", "length", "headerId", "headerValue" ]
+        "required" : [ "headerId", "headerValue", "length", "offSet" ]
       },
       "hashtags" : {
         "type" : [ "null", "array" ],
@@ -413,7 +423,7 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "id", "ticketNumber", "webUrl", "isTrashed" ]
+        "required" : [ "id", "isTrashed", "ticketNumber", "webUrl" ]
       },
       "attachmentsResponse" : {
         "type" : [ "null", "object" ],
@@ -447,7 +457,7 @@
             "pattern" : "https?:\\/\\/([a-zA-Z0-9\\.-]+)(:\\d{1,5})?(\\/[a-zA-Z0-9\\/\\.-]+)?\\?(x-service=([a-zA-Z0-9]+)&event-id=([a-f0-9]+)&x-cli-msg=\\{\\\\?\"s\\\\?\":(\\d),\\\\?\"portalname\\\\?\":\\\\?\"([a-zA-Z0-9]+)\\\\?\"\\}|orgId=(\\d+))"
           }
         },
-        "required" : [ "id", "name", "size", "href", "previewurl" ]
+        "required" : [ "href", "id", "name", "previewurl", "size" ]
       },
       "attachments" : {
         "type" : [ "null", "array" ],
@@ -532,7 +542,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "modifiedTime", "commentedTime", "isPublic", "id", "content", "attachments", "mentions", "hashtags", "commenterId", "commenter", "contentType", "commenterName", "ticketId", "encodedContent", "impersonatedUser", "status" ]
+        "required" : [ "attachments", "commentedTime", "commenter", "commenterId", "commenterName", "content", "contentType", "encodedContent", "hashtags", "id", "impersonatedUser", "isPublic", "mentions", "modifiedTime", "status", "ticketId" ]
       },
       "commentListResponseArray" : {
         "type" : [ "null", "array" ],
@@ -808,6 +818,8 @@
         "name" : "articleId",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -818,6 +830,8 @@
         "name" : "commentId",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -828,6 +842,8 @@
         "name" : "locale",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null" ],
           "enum" : [ "en", "ja", "zh", "es", "de", "fr", "tr", "ru", "pt", "it", "nl", "da", "sv", "pl", "ar", "he", "af", "cs", "fr-ca", "bg", "fi", "el", "hu", "id", "nb", "ro", "th", "uk", "vi", "ur", "hi", "te", "kn", "ta", "mr", "ko", "fa", "bn", "gu", "ms", "ml", "en-gb", "sk", "hr", "sl", "zh_TW", "zh-tw", "ca", "ka", "kk", "my", "km", "pt-br" ],
@@ -846,7 +862,8 @@
               "additionalProperties" : false,
               "properties" : {
                 "isPublic" : {
-                  "type" : [ "boolean", "null" ]
+                  "type" : [ "boolean", "null" ],
+                  "description" : "Visibility of the comment, which can be set only at the time of commenting. "
                 },
                 "attachmentIds" : {
                   "type" : [ "null", "array" ],
@@ -859,12 +876,14 @@
                 },
                 "contentType" : {
                   "type" : [ "string", "null" ],
+                  "description" : "Used to denote the content-type which maybe @html@ or @plainText@. The default type is @html@.",
                   "enum" : [ "plainText", "html" ],
                   "maxLength" : 100,
                   "minLength" : 0
                 },
                 "content" : {
                   "type" : [ "string", "null" ],
+                  "description" : "Content of the comment. To retrieve or set user mentions, use this code format:      AGENT : _zsu[@user:{zuid}]zsu_, Enduser : _zsu[@enduser:{zuid}]zsu_, Group : _zsu[@group:{groupid}]zsu_, HashTag : _zsh[#{HEADER_DATA}]zsh_.",
                   "maxLength" : 32000,
                   "minLength" : 0
                 }
@@ -892,7 +911,8 @@
               "additionalProperties" : false,
               "properties" : {
                 "isPublic" : {
-                  "type" : [ "boolean", "null" ]
+                  "type" : [ "boolean", "null" ],
+                  "description" : "Visibility of the comment, which can be set only at the time of commenting. "
                 },
                 "attachmentIds" : {
                   "type" : [ "null", "array" ],
@@ -905,12 +925,14 @@
                 },
                 "contentType" : {
                   "type" : [ "string", "null" ],
+                  "description" : "Used to denote the content-type which maybe @html@ or @plainText@. The default type is @html@.",
                   "enum" : [ "plainText", "html" ],
                   "maxLength" : 100,
                   "minLength" : 0
                 },
                 "content" : {
                   "type" : [ "string", "null" ],
+                  "description" : "Content of the comment. To retrieve or set user mentions, use this code format:      AGENT : _zsu[@user:{zuid}]zsu_, Enduser : _zsu[@enduser:{zuid}]zsu_, Group : _zsu[@group:{groupid}]zsu_, HashTag : _zsh[#{HEADER_DATA}]zsh_.",
                   "maxLength" : 32000,
                   "minLength" : 0
                 }
@@ -934,8 +956,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

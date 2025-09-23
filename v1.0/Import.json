@@ -41,6 +41,8 @@
           "name" : "importId",
           "in" : "path",
           "required" : true,
+          "style" : "simple",
+          "explode" : false,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
@@ -105,7 +107,7 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "externalId", "entityId" ]
+        "required" : [ "entityId", "externalId" ]
       },
       "importMappingData" : {
         "type" : [ "null", "array" ],
@@ -249,7 +251,7 @@
             "pattern" : "^[a-zA-Z0-9\\_]([a-zA-Z0-9\\_\\+\\-\\.\\'\\&\\~]*)@(?=.{4,256}$)(([a-zA-Z0-9]+)(([\\-\\_]*[a-zA-Z0-9])*)[\\.])+[a-zA-Z]{2,22}$"
           }
         },
-        "required" : [ "contactExtId", "accountExtId", "accountId", "lastName", "customFields", "firstName", "facebook", "twitter", "secondaryEmail", "email", "phone", "mobile", "city", "country", "state", "street", "zip", "description", "title", "type", "ownerId", "createdTime", "modifiedTime" ]
+        "required" : [ "accountExtId", "accountId", "city", "contactExtId", "country", "createdTime", "customFields", "description", "email", "facebook", "firstName", "lastName", "mobile", "modifiedTime", "ownerId", "phone", "secondaryEmail", "state", "street", "title", "twitter", "type", "zip" ]
       },
       "contactData" : {
         "type" : [ "null", "array" ],
@@ -369,7 +371,7 @@
             "pattern" : "^[a-zA-Z0-9\\_]([a-zA-Z0-9\\_\\+\\-\\.\\'\\&\\~]*)@(?=.{4,256}$)(([a-zA-Z0-9]+)(([\\-\\_]*[a-zA-Z0-9])*)[\\.])+[a-zA-Z]{2,22}$"
           }
         },
-        "required" : [ "accountExtId", "customFields", "accountName", "website", "email", "fax", "ownerId", "industry", "city", "country", "state", "street", "code", "description", "phone", "annualrevenue", "createdTime", "modifiedTime" ]
+        "required" : [ "accountExtId", "accountName", "annualrevenue", "city", "code", "country", "createdTime", "customFields", "description", "email", "fax", "industry", "modifiedTime", "ownerId", "phone", "state", "street", "website" ]
       },
       "accountData" : {
         "type" : [ "null", "array" ],
@@ -501,7 +503,7 @@
             "x-dynamic-enum" : true
           }
         },
-        "required" : [ "ticketExtId", "contactExtId", "contactId", "customFields", "subject", "departmentId", "productId", "email", "phone", "description", "status", "assigneeId", "subCategory", "category", "resolution", "dueDate", "priority", "channel", "classification", "createdTime", "modifiedTime", "closedTime" ]
+        "required" : [ "assigneeId", "category", "channel", "classification", "closedTime", "contactExtId", "contactId", "createdTime", "customFields", "departmentId", "description", "dueDate", "email", "modifiedTime", "phone", "priority", "productId", "resolution", "status", "subCategory", "subject", "ticketExtId" ]
       },
       "ticketData" : {
         "type" : [ "null", "array" ],
@@ -606,7 +608,7 @@
             "x-dynamic-enum" : true
           }
         },
-        "required" : [ "taskExtId", "ticketExtId", "ticketId", "contactExtId", "contactId", "customFields", "subject", "departmentId", "description", "status", "ownerId", "dueDate", "priority", "createdTime", "modifiedTime", "completedTime" ]
+        "required" : [ "completedTime", "contactExtId", "contactId", "createdTime", "customFields", "departmentId", "description", "dueDate", "modifiedTime", "ownerId", "priority", "status", "subject", "taskExtId", "ticketExtId", "ticketId" ]
       },
       "taskData" : {
         "type" : [ "null", "array" ],
@@ -724,7 +726,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "callExtId", "ticketExtId", "ticketId", "contactExtId", "contactId", "customFields", "subject", "departmentId", "description", "status", "ownerId", "startTime", "priority", "direction", "duration", "createdTime", "modifiedTime", "completedTime" ]
+        "required" : [ "callExtId", "completedTime", "contactExtId", "contactId", "createdTime", "customFields", "departmentId", "description", "direction", "duration", "modifiedTime", "ownerId", "priority", "startTime", "status", "subject", "ticketExtId", "ticketId" ]
       },
       "callData" : {
         "type" : [ "null", "array" ],
@@ -839,7 +841,7 @@
             "x-dynamic-enum" : true
           }
         },
-        "required" : [ "eventExtId", "ticketExtId", "ticketId", "contactExtId", "contactId", "customFields", "subject", "departmentId", "description", "status", "ownerId", "startTime", "priority", "category", "duration", "createdTime", "modifiedTime", "completedTime" ]
+        "required" : [ "category", "completedTime", "contactExtId", "contactId", "createdTime", "customFields", "departmentId", "description", "duration", "eventExtId", "modifiedTime", "ownerId", "priority", "startTime", "status", "subject", "ticketExtId", "ticketId" ]
       },
       "eventData" : {
         "type" : [ "null", "array" ],
@@ -920,7 +922,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "threadExtId", "ticketExtId", "direction", "channel", "content", "isPrivate", "fromEmailAddress", "to", "cc", "bcc", "sentDateTime", "receivedDateTime" ]
+        "required" : [ "bcc", "cc", "channel", "content", "direction", "fromEmailAddress", "isPrivate", "receivedDateTime", "sentDateTime", "threadExtId", "ticketExtId", "to" ]
       },
       "threadData" : {
         "type" : [ "null", "array" ],
@@ -976,7 +978,7 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "modifiedTime", "commentedTime", "isPublic", "ticketExtId", "commentExtId", "content", "commenterId", "contentType" ]
+        "required" : [ "commentExtId", "commentedTime", "commenterId", "content", "contentType", "isPublic", "modifiedTime", "ticketExtId" ]
       },
       "ticketCommentData" : {
         "type" : [ "null", "array" ],
@@ -1029,7 +1031,7 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "modifiedTime", "commentedTime", "taskExtId", "commentExtId", "content", "commenterId", "contentType" ]
+        "required" : [ "commentExtId", "commentedTime", "commenterId", "content", "contentType", "modifiedTime", "taskExtId" ]
       },
       "taskCommentData" : {
         "type" : [ "null", "array" ],
@@ -1082,7 +1084,7 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "modifiedTime", "commentedTime", "callExtId", "commentExtId", "content", "commenterId", "contentType" ]
+        "required" : [ "callExtId", "commentExtId", "commentedTime", "commenterId", "content", "contentType", "modifiedTime" ]
       },
       "callCommentData" : {
         "type" : [ "null", "array" ],
@@ -1135,7 +1137,7 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "modifiedTime", "commentedTime", "eventExtId", "commentExtId", "content", "commenterId", "contentType" ]
+        "required" : [ "commentExtId", "commentedTime", "commenterId", "content", "contentType", "eventExtId", "modifiedTime" ]
       },
       "eventCommentData" : {
         "type" : [ "null", "array" ],
@@ -1181,7 +1183,7 @@
             "$ref" : "./Import.json#/components/schemas/eventCommentData"
           }
         },
-        "required" : [ "contacts", "accounts", "tickets", "tasks", "calls", "events", "threads", "ticketComments", "taskComments", "callComments", "eventComments" ]
+        "required" : [ "accounts", "callComments", "calls", "contacts", "eventComments", "events", "taskComments", "tasks", "threads", "ticketComments", "tickets" ]
       }
     },
     "responses" : {
@@ -1273,7 +1275,7 @@
                   "pattern" : "([0-9]+)"
                 }
               },
-              "required" : [ "id", "scopeId", "runAutomation", "status", "hasError", "errorReportUrl", "notifyUrl", "importedBy", "importInitiatedTime", "importCompletedTime" ]
+              "required" : [ "errorReportUrl", "hasError", "id", "importCompletedTime", "importInitiatedTime", "importedBy", "notifyUrl", "runAutomation", "scopeId", "status" ]
             },
             "examples" : {
               "Valid responses Definitions" : {
@@ -1514,11 +1516,14 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "jwt-oauth" : {
         "$ref" : "./Common.json#/components/securitySchemes/jwt-oauth"
       },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

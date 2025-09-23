@@ -126,7 +126,7 @@
             "pattern" : "[0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s]*"
           }
         },
-        "required" : [ "subject", "description", "approverIds" ]
+        "required" : [ "approverIds", "description", "subject" ]
       },
       "draftedResolutionJson" : {
         "type" : [ "null", "object" ],
@@ -238,7 +238,7 @@
             "uniqueItems" : false
           }
         },
-        "required" : [ "channel", "to", "cc", "bcc", "isPrivate", "fromEmailAddress", "inReplyToThreadId", "contentType", "content", "uploads" ]
+        "required" : [ "bcc", "cc", "channel", "content", "contentType", "fromEmailAddress", "inReplyToThreadId", "isPrivate", "to", "uploads" ]
       },
       "commentJson" : {
         "type" : [ "null", "object" ],
@@ -262,7 +262,7 @@
             "uniqueItems" : false
           }
         },
-        "required" : [ "isPublicComment", "content", "uploads" ]
+        "required" : [ "content", "isPublicComment", "uploads" ]
       },
       "fieldJson" : {
         "type" : [ "null", "object" ],
@@ -318,7 +318,7 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "language", "productId", "teamId", "assigneeId", "priority", "dueDate", "channel", "classification", "customFields" ]
+        "required" : [ "assigneeId", "channel", "classification", "customFields", "dueDate", "language", "priority", "productId", "teamId" ]
       }
     },
     "responses" : {
@@ -352,7 +352,7 @@
                   "pattern" : "(((19|20)\\d\\d)[-/.]{1}(0?[1-9]|1[012])[-/.]{1}(0?[1-9]|[12][0-9]|3[01])(T)([01]?[0-9]|2[0-3]):[0-5]?[0-9]:[0-5]?[0-9]([/.][\\d]{0,3})?(Z))"
                 }
               },
-              "required" : [ "totalNoOfDraftActions", "draftBy", "totalNoOfActions", "draftAt" ]
+              "required" : [ "draftAt", "draftBy", "totalNoOfActions", "totalNoOfDraftActions" ]
             },
             "examples" : {
               "Valid responses Definitions" : {
@@ -374,6 +374,8 @@
         "name" : "transitionId",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -384,6 +386,8 @@
         "name" : "ticketId",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -481,8 +485,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

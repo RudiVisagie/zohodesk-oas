@@ -81,7 +81,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "operation", "eventTime", "author", "ticketNumber", "subject", "dueDate", "status", "priority", "webUrl", "ticketId", "departmentId", "statusType", "recipients" ]
+        "required" : [ "author", "departmentId", "dueDate", "eventTime", "operation", "priority", "recipients", "status", "statusType", "subject", "ticketId", "ticketNumber", "webUrl" ]
       },
       "accountContactData" : {
         "type" : [ "null", "array" ],
@@ -206,7 +206,7 @@
             "uniqueItems" : false
           }
         },
-        "required" : [ "eventName", "eventTime", "actor", "source", "eventInfo", "actorInfo" ]
+        "required" : [ "actor", "actorInfo", "eventInfo", "eventName", "eventTime", "source" ]
       },
       "newTicketHistoryArray" : {
         "type" : [ "null", "array" ],
@@ -380,8 +380,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

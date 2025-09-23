@@ -69,6 +69,7 @@
             "$ref" : "./Common.json#/components/responses/fileResponse"
           }
         },
+        "security" : [ { } ],
         "x-audience" : [ "external-public" ]
       },
       "post" : {
@@ -184,6 +185,7 @@
             "$ref" : "./Common.json#/components/responses/fileResponse"
           }
         },
+        "security" : [ { } ],
         "x-audience" : [ "external-public" ]
       },
       "post" : {
@@ -440,7 +442,7 @@
             "type" : [ "boolean", "null" ]
           }
         },
-        "required" : [ "isDefault", "phoneNumber", "companyName", "portalURL", "id", "logoURL", "isAdminInOrg", "alias", "city", "country", "currencyLocale", "description", "edition", "employeeCount", "fax", "mobile", "portalName", "primaryContact", "state", "street", "website", "zip", "faviconURL", "currencySymbol", "currencyCode", "isSandboxPortal", "isPayloadEncryptionEnabled" ]
+        "required" : [ "alias", "city", "companyName", "country", "currencyCode", "currencyLocale", "currencySymbol", "description", "edition", "employeeCount", "faviconURL", "fax", "id", "isAdminInOrg", "isDefault", "isPayloadEncryptionEnabled", "isSandboxPortal", "logoURL", "mobile", "phoneNumber", "portalName", "portalURL", "primaryContact", "state", "street", "website", "zip" ]
       },
       "data" : {
         "type" : [ "null", "array" ],
@@ -604,7 +606,7 @@
                   "type" : [ "boolean", "null" ]
                 }
               },
-              "required" : [ "isDefault", "phoneNumber", "companyName", "portalURL", "id", "logoURL", "isAdminInOrg", "alias", "city", "country", "currencyLocale", "description", "edition", "employeeCount", "fax", "mobile", "portalName", "primaryContact", "state", "street", "website", "zip", "faviconURL", "currencySymbol", "currencyCode", "isSandboxPortal", "isPayloadEncryptionEnabled" ]
+              "required" : [ "alias", "city", "companyName", "country", "currencyCode", "currencyLocale", "currencySymbol", "description", "edition", "employeeCount", "faviconURL", "fax", "id", "isAdminInOrg", "isDefault", "isPayloadEncryptionEnabled", "isSandboxPortal", "logoURL", "mobile", "phoneNumber", "portalName", "portalURL", "primaryContact", "state", "street", "website", "zip" ]
             },
             "examples" : {
               "Valid responses Definitions" : {
@@ -728,6 +730,8 @@
         "name" : "organizationId",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -737,9 +741,13 @@
       "fileSize" : {
         "name" : "fileSize",
         "in" : "query",
+        "description" : "Size of the image file to download. Values allowed are @THUMBNAIL@ (image with reduced dimensions and size) and @ACTUAL@ (image with actual dimensions and size). The default value is @ACTUAL@.",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null" ],
+          "description" : "Size of the image file to download. Values allowed are @THUMBNAIL@ (image with reduced dimensions and size) and @ACTUAL@ (image with actual dimensions and size). The default value is @ACTUAL@.",
           "enum" : [ "THUMBNAIL", "ACTUAL" ],
           "maxLength" : 100,
           "minLength" : 0
@@ -911,8 +919,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

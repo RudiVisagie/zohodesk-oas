@@ -260,7 +260,7 @@
                   "pattern" : "([0-9]+)"
                 }
               },
-              "required" : [ "exportId", "status", "modifiedAfter", "callBackUrl", "fields", "module", "limitPerFile", "criteria", "exportTimeFilter" ]
+              "required" : [ "callBackUrl", "criteria", "exportId", "exportTimeFilter", "fields", "limitPerFile", "modifiedAfter", "module", "status" ]
             },
             "examples" : {
               "Valid responses Definitions" : {
@@ -286,10 +286,14 @@
       "exportId" : {
         "name" : "exportId",
         "in" : "path",
+        "description" : "the id of the export which was initiated for first time",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
+          "description" : "the id of the export which was initiated for first time",
           "pattern" : "([0-9]+)"
         }
       }
@@ -342,6 +346,9 @@
                   "maxLength" : 100,
                   "minLength" : 0,
                   "pattern" : "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
+                },
+                "apiNameAsHeader" : {
+                  "type" : [ "boolean", "null" ]
                 },
                 "criteria" : {
                   "$ref" : "./Backup.json#/components/schemas/criteriaObject"
@@ -435,8 +442,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

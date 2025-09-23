@@ -42,11 +42,13 @@
         "parameters" : [ {
           "name" : "types",
           "in" : "query",
+          "description" : "The type of pins to fetch as a comma separated list. The allowed values are @comments@ and @threads@",
           "required" : false,
           "style" : "simple",
           "explode" : true,
           "schema" : {
             "type" : [ "null", "array" ],
+            "description" : "The type of pins to fetch as a comma separated list. The allowed values are @comments@ and @threads@",
             "items" : {
               "type" : [ "string", "null" ],
               "enum" : [ "comments", "threads" ],
@@ -143,7 +145,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "id", "isPublic", "pinnedById", "pinnedTime", "type", "entityPinned" ]
+        "required" : [ "entityPinned", "id", "isPublic", "pinnedById", "pinnedTime", "type" ]
       },
       "pinAConversationFaceBookThreadResponse" : {
         "type" : [ "null", "object" ],
@@ -177,7 +179,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "id", "isPublic", "pinnedById", "pinnedTime", "type", "entityPinned" ]
+        "required" : [ "entityPinned", "id", "isPublic", "pinnedById", "pinnedTime", "type" ]
       },
       "pinAConversationTwitterThreadResponse" : {
         "type" : [ "null", "object" ],
@@ -211,7 +213,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "id", "isPublic", "pinnedById", "pinnedTime", "type", "entityPinned" ]
+        "required" : [ "entityPinned", "id", "isPublic", "pinnedById", "pinnedTime", "type" ]
       },
       "pinAConversationForumThreadResponse" : {
         "type" : [ "null", "object" ],
@@ -245,7 +247,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "id", "isPublic", "pinnedById", "pinnedTime", "type", "entityPinned" ]
+        "required" : [ "entityPinned", "id", "isPublic", "pinnedById", "pinnedTime", "type" ]
       },
       "pinAConversationEmailThreadResponse" : {
         "type" : [ "null", "object" ],
@@ -279,7 +281,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "id", "isPublic", "pinnedById", "pinnedTime", "type", "entityPinned" ]
+        "required" : [ "entityPinned", "id", "isPublic", "pinnedById", "pinnedTime", "type" ]
       },
       "pinAConversationCommentResponse" : {
         "type" : [ "null", "object" ],
@@ -313,7 +315,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "id", "isPublic", "pinnedById", "pinnedTime", "type", "entityPinned" ]
+        "required" : [ "entityPinned", "id", "isPublic", "pinnedById", "pinnedTime", "type" ]
       },
       "data" : {
         "type" : [ "null", "array" ],
@@ -349,7 +351,7 @@
             "type" : [ "null", "string" ]
           }
         },
-        "required" : [ "id", "success", "errors" ]
+        "required" : [ "errors", "id", "success" ]
       }
     },
     "responses" : {
@@ -390,7 +392,7 @@
                     "minLength" : 0
                   }
                 },
-                "required" : [ "id", "isPublic", "pinnedById", "pinnedTime", "type", "entityPinned" ]
+                "required" : [ "entityPinned", "id", "isPublic", "pinnedById", "pinnedTime", "type" ]
               }, {
                 "type" : [ "null", "object" ],
                 "additionalProperties" : false,
@@ -423,7 +425,7 @@
                     "minLength" : 0
                   }
                 },
-                "required" : [ "id", "isPublic", "pinnedById", "pinnedTime", "type", "entityPinned" ]
+                "required" : [ "entityPinned", "id", "isPublic", "pinnedById", "pinnedTime", "type" ]
               }, {
                 "type" : [ "null", "object" ],
                 "additionalProperties" : false,
@@ -456,7 +458,7 @@
                     "minLength" : 0
                   }
                 },
-                "required" : [ "id", "isPublic", "pinnedById", "pinnedTime", "type", "entityPinned" ]
+                "required" : [ "entityPinned", "id", "isPublic", "pinnedById", "pinnedTime", "type" ]
               }, {
                 "type" : [ "null", "object" ],
                 "additionalProperties" : false,
@@ -489,7 +491,7 @@
                     "minLength" : 0
                   }
                 },
-                "required" : [ "id", "isPublic", "pinnedById", "pinnedTime", "type", "entityPinned" ]
+                "required" : [ "entityPinned", "id", "isPublic", "pinnedById", "pinnedTime", "type" ]
               }, {
                 "type" : [ "null", "object" ],
                 "additionalProperties" : false,
@@ -522,7 +524,7 @@
                     "minLength" : 0
                   }
                 },
-                "required" : [ "id", "isPublic", "pinnedById", "pinnedTime", "type", "entityPinned" ]
+                "required" : [ "entityPinned", "id", "isPublic", "pinnedById", "pinnedTime", "type" ]
               }, {
                 "type" : [ "null", "object" ],
                 "additionalProperties" : false,
@@ -555,7 +557,7 @@
                     "minLength" : 0
                   }
                 },
-                "required" : [ "id", "isPublic", "pinnedById", "pinnedTime", "type", "entityPinned" ]
+                "required" : [ "entityPinned", "id", "isPublic", "pinnedById", "pinnedTime", "type" ]
               } ]
             },
             "examples" : {
@@ -948,6 +950,8 @@
         "name" : "ticketId",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -1022,11 +1026,14 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "jwt-oauth" : {
         "$ref" : "./Common.json#/components/securitySchemes/jwt-oauth"
       },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

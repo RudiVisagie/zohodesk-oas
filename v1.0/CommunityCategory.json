@@ -64,10 +64,14 @@
         "parameters" : [ {
           "name" : "departmentId",
           "in" : "query",
+          "description" : "ID of the department for which the categories to be filtered.",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
+            "description" : "ID of the department for which the categories to be filtered.",
             "pattern" : "([0-9]+)"
           }
         }, {
@@ -143,28 +147,40 @@
         "parameters" : [ {
           "name" : "limit",
           "in" : "query",
+          "description" : "Number of users to list",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int32",
+            "description" : "Number of users to list",
             "minimum" : 1,
             "pattern" : "([0-9]+)"
           }
         }, {
           "name" : "from",
           "in" : "query",
+          "description" : "Index number, starting from which the users must be listed",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int32",
+            "description" : "Index number, starting from which the users must be listed",
             "pattern" : "([0-9]+)"
           }
         }, {
           "name" : "userType",
           "in" : "query",
+          "description" : "to filter agent and end user",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "to filter agent and end user",
             "enum" : [ "AGENT", "END_USER" ],
             "maxLength" : 100,
             "minLength" : 0
@@ -219,7 +235,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "photoUrl", "name", "id", "type" ]
+        "required" : [ "id", "name", "photoUrl", "type" ]
       },
       "communityCategoryModeratorJSONArray" : {
         "type" : [ "null", "array" ],
@@ -334,7 +350,7 @@
             "uniqueItems" : false
           }
         },
-        "required" : [ "isFollowing", "visibility", "departmentId", "description", "canAutoConvertTicket", "helpCenterId", "photoUrl", "moderation", "name", "parentCategoryId", "id", "position", "permalink", "status", "moderators", "child", "permissions", "associatedDepartmentIds" ]
+        "required" : [ "associatedDepartmentIds", "canAutoConvertTicket", "child", "departmentId", "description", "helpCenterId", "id", "isFollowing", "moderation", "moderators", "name", "parentCategoryId", "permalink", "permissions", "photoUrl", "position", "status", "visibility" ]
       },
       "communityChildCategoryJSONArray" : {
         "type" : [ "null", "array" ],
@@ -444,7 +460,7 @@
             "$ref" : "./CommunityCategory.json#/components/schemas/communityChildCategoryJSONArray"
           }
         },
-        "required" : [ "isFollowing", "visibility", "departmentId", "description", "canAutoConvertTicket", "associatedDepartmentIds", "photoUrl", "permissions", "moderation", "name", "parentCategoryId", "id", "position", "permalink", "status", "moderators", "child", "permissions", "helpCenterId" ]
+        "required" : [ "associatedDepartmentIds", "canAutoConvertTicket", "child", "departmentId", "description", "helpCenterId", "id", "isFollowing", "moderation", "moderators", "name", "parentCategoryId", "permalink", "permissions", "permissions", "photoUrl", "position", "status", "visibility" ]
       },
       "communityCategoryJSONArray" : {
         "type" : [ "null", "array" ],
@@ -494,7 +510,7 @@
             "pattern" : "^[a-zA-Z0-9\\_]([a-zA-Z0-9\\_\\+\\-\\.\\'&]*)@(?=.{4,256}$)(([a-zA-Z0-9]+)(([\\-\\_]*[a-zA-Z0-9])*)[\\.])+[a-zA-Z]{2,22}$"
           }
         },
-        "required" : [ "photoUrl", "contactId", "name", "id", "label", "type", "email" ]
+        "required" : [ "contactId", "email", "id", "label", "name", "photoUrl", "type" ]
       },
       "categoryFollowersDetailsData" : {
         "type" : [ "null", "array" ],
@@ -644,6 +660,8 @@
         "name" : "categoryId",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -655,8 +673,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

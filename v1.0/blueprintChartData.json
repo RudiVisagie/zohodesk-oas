@@ -24,7 +24,7 @@
             "pattern" : "[0-9\\.\\-]+"
           }
         },
-        "required" : [ "top", "left" ]
+        "required" : [ "left", "top" ]
       },
       "connectionDetailsObject" : {
         "type" : [ "null", "object" ],
@@ -70,7 +70,7 @@
             "pattern" : "[0-9a-zA-Z_\\-\\.\\$@\\?\\:\\/\\!\\P{InBasicLatin}\\s()]+"
           }
         },
-        "required" : [ "fromUuid", "toUuid", "isCommTrans", "isAuto", "transName" ]
+        "required" : [ "fromUuid", "isAuto", "isCommTrans", "toUuid", "transName" ]
       },
       "connectionDetailsArray" : {
         "type" : [ "null", "array" ],
@@ -115,7 +115,7 @@
             "$ref" : "./blueprintChartData.json#/components/schemas/canvasPositionObject"
           }
         },
-        "required" : [ "lastModifiedStateName", "stateName", "displayName", "stateId", "position" ]
+        "required" : [ "displayName", "lastModifiedStateName", "position", "stateId", "stateName" ]
       },
       "stateDetailsArrayForResponse" : {
         "type" : [ "null", "array" ],
@@ -159,7 +159,7 @@
             "$ref" : "./blueprintChartData.json#/components/schemas/canvasPositionObject"
           }
         },
-        "required" : [ "stateName", "position", "slaTime" ]
+        "required" : [ "position", "slaTime", "stateName" ]
       },
       "stateDetailsArray" : {
         "type" : [ "null", "array" ],
@@ -188,8 +188,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

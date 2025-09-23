@@ -11,21 +11,18 @@
         "summary" : "List ticket attachments",
         "description" : "This API lists the files attached to a ticket.",
         "operationId" : "getTicketAttachments",
-        "security" : [ {
-          "iam-oauth2-schema" : [ "Desk.tickets.READ" ]
-        } ],
         "parameters" : [ {
           "name" : "include",
           "in" : "query",
+          "description" : "SSecondary information related to the comments The allowed values are mentions and plainText. In the API request, you can pass mention, plainText, or both by using commas to separate them.",
           "required" : false,
           "style" : "simple",
           "explode" : true,
           "schema" : {
             "type" : [ "null", "array" ],
-            "description" : "",
+            "description" : "Secondary information related to the comments The allowed values are mentions and plainText. In the API request, you can pass mention, plainText, or both by using commas to separate them.",
             "items" : {
               "type" : [ "string", "null" ],
-              "description" : "",
               "enum" : [ "creator" ],
               "maxLength" : 100,
               "minLength" : 0
@@ -35,11 +32,14 @@
         }, {
           "name" : "limit",
           "in" : "query",
+          "description" : "Number of comments to fetch",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int32",
-            "description" : "",
+            "description" : "Number of comments to fetch",
             "maximum" : 100,
             "minimum" : 1,
             "pattern" : "([0-9]+)"
@@ -49,21 +49,27 @@
         }, {
           "name" : "from",
           "in" : "query",
+          "description" : "Index number starting from which the comments must be fetched",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int32",
-            "description" : "",
+            "description" : "Index number starting from which the comments must be fetched",
             "minimum" : 0,
             "pattern" : "([0-9]+)"
           }
         }, {
           "name" : "sortBy",
           "in" : "query",
+          "description" : "Sort by the commentedTime attribute. The default sorting order is ascending. A - prefix denotes descending order of sorting",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
-            "description" : "",
+            "description" : "Sort by the commentedTime attribute. The default sorting order is ascending. A - prefix denotes descending order of sorting",
             "enum" : [ "createdTime" ],
             "maxLength" : 100,
             "minLength" : 0
@@ -81,6 +87,9 @@
             "$ref" : "#/components/responses/listAllAttachmentResponse"
           }
         },
+        "security" : [ {
+          "iam-oauth2-schema" : [ "Desk.tickets.READ" ]
+        } ],
         "x-audience" : [ "external-public" ]
       },
       "post" : {
@@ -95,9 +104,6 @@
         }, {
           "$ref" : "./Common.json#/components/parameters/orgId"
         } ],
-        "security" : [ {
-          "iam-oauth2-schema" : [ "Desk.tickets.UPDATE" ]
-        } ],
         "requestBody" : {
           "content" : {
             "multipart/form-data" : {
@@ -106,7 +112,8 @@
                 "properties" : {
                   "file" : {
                     "type" : "string",
-                    "format" : "binary"
+                    "format" : "binary",
+                    "description" : "File to be attached"
                   }
                 },
                 "required" : [ "file" ]
@@ -122,14 +129,17 @@
             "$ref" : "#/components/responses/attachmentResponse"
           }
         },
+        "security" : [ {
+          "iam-oauth2-schema" : [ "Desk.tickets.UPDATE" ]
+        } ],
         "x-audience" : [ "external-public" ]
       }
     },
     "/api/v1/tickets/{ticketId}/attachments/{attachmentId}" : {
       "delete" : {
         "tags" : [ "TicketAttachment" ],
-        "summary" : "",
-        "description" : "",
+        "summary" : "Delete Ticket attachment",
+        "description" : "This API deletes an attachment from a ticket.",
         "operationId" : "deleteTicketAttachment",
         "parameters" : [ {
           "$ref" : "#/components/parameters/attachmentId"
@@ -137,9 +147,6 @@
           "$ref" : "#/components/parameters/ticketId"
         }, {
           "$ref" : "./Common.json#/components/parameters/orgId"
-        } ],
-        "security" : [ {
-          "iam-oauth2-schema" : [ "Desk.tickets.UPDATE" ]
         } ],
         "responses" : {
           "200" : {
@@ -149,12 +156,15 @@
             "$ref" : "./Common.json#/components/responses/forbiddenErrorResponse"
           }
         },
+        "security" : [ {
+          "iam-oauth2-schema" : [ "Desk.tickets.UPDATE" ]
+        } ],
         "x-audience" : [ "external-public" ]
       },
       "patch" : {
         "tags" : [ "TicketAttachment" ],
-        "summary" : "",
-        "description" : "",
+        "summary" : "Update Ticket attachment",
+        "description" : "This API updates an existing attachment.",
         "operationId" : "updateTicketAttachment",
         "parameters" : [ {
           "$ref" : "#/components/parameters/attachmentId"
@@ -166,9 +176,6 @@
         "requestBody" : {
           "$ref" : "#/components/requestBodies/attachmentJson"
         },
-        "security" : [ {
-          "iam-oauth2-schema" : [ "Desk.tickets.UPDATE" ]
-        } ],
         "responses" : {
           "422" : {
             "$ref" : "./Common.json#/components/responses/invalidDataErrorResponse"
@@ -177,6 +184,9 @@
             "$ref" : "./Common.json#/components/responses/emptyResponse"
           }
         },
+        "security" : [ {
+          "iam-oauth2-schema" : [ "Desk.tickets.UPDATE" ]
+        } ],
         "x-audience" : [ "external-public" ]
       }
     }
@@ -237,7 +247,7 @@
             "pattern" : "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
           }
         },
-        "required" : [ "size", "creatorId", "name", "createdTime", "isPublic", "id", "href", "previewurl" ]
+        "required" : [ "createdTime", "creatorId", "href", "id", "isPublic", "name", "previewurl", "size" ]
       },
       "data" : {
         "type" : [ "null", "array" ],
@@ -383,7 +393,7 @@
                   "pattern" : "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
                 }
               },
-              "required" : [ "size", "creatorId", "name", "createdTime", "isPublic", "id", "href", "previewurl" ]
+              "required" : [ "createdTime", "creatorId", "href", "id", "isPublic", "name", "previewurl", "size" ]
             },
             "examples" : {
               "Valid responses Definitions" : {
@@ -398,7 +408,10 @@
       "isPublic" : {
         "name" : "isPublic",
         "in" : "query",
+        "description" : "",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "boolean", "null" ],
           "description" : ""
@@ -407,7 +420,10 @@
       "attachmentId" : {
         "name" : "attachmentId",
         "in" : "path",
+        "description" : "",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -418,7 +434,10 @@
       "ticketId" : {
         "name" : "ticketId",
         "in" : "path",
+        "description" : "",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -454,8 +473,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

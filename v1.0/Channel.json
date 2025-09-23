@@ -14,10 +14,14 @@
         "parameters" : [ {
           "name" : "height",
           "in" : "query",
+          "description" : "",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int32",
+            "description" : "",
             "maximum" : 500,
             "minimum" : 10,
             "pattern" : "([0-9]+)"
@@ -55,7 +59,8 @@
                 "properties" : {
                   "photo" : {
                     "type" : "string",
-                    "format" : "binary"
+                    "format" : "binary",
+                    "description" : ""
                   }
                 },
                 "required" : [ "photo" ]
@@ -147,7 +152,7 @@
             "type" : [ "boolean", "null" ]
           }
         },
-        "required" : [ "acceptsAttachments", "updateRecords", "includeQuotedMessage", "contentTypes" ]
+        "required" : [ "acceptsAttachments", "contentTypes", "includeQuotedMessage", "updateRecords" ]
       },
       "getChannelResponse" : {
         "type" : [ "null", "object" ],
@@ -203,7 +208,7 @@
             "type" : [ "boolean", "null" ]
           }
         },
-        "required" : [ "code", "name", "type", "appName", "departmentId", "photoURL", "acceptsReplies", "replyConfig", "externalId", "mappedIntegration" ]
+        "required" : [ "acceptsReplies", "appName", "code", "departmentId", "externalId", "mappedIntegration", "name", "photoURL", "replyConfig", "type" ]
       },
       "getChannelsArray" : {
         "type" : [ "null", "array" ],
@@ -271,7 +276,7 @@
                   "type" : [ "boolean", "null" ]
                 }
               },
-              "required" : [ "code", "name", "type", "appName", "departmentId", "photoURL", "acceptsReplies", "replyConfig", "externalId", "mappedIntegration" ]
+              "required" : [ "acceptsReplies", "appName", "code", "departmentId", "externalId", "mappedIntegration", "name", "photoURL", "replyConfig", "type" ]
             },
             "examples" : {
               "Valid responses Definitions" : {
@@ -573,9 +578,13 @@
       "channelCode" : {
         "name" : "channelCode",
         "in" : "path",
+        "description" : "",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null" ],
+          "description" : "",
           "maxLength" : 100,
           "minLength" : 0,
           "pattern" : "([a-zA-Z0-9_\\-]+)"
@@ -586,11 +595,14 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "jwt-oauth" : {
         "$ref" : "./Common.json#/components/securitySchemes/jwt-oauth"
       },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

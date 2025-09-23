@@ -14,19 +14,27 @@
         "parameters" : [ {
           "name" : "engineSysName",
           "in" : "query",
+          "description" : " AutomationEngine's system name",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : " AutomationEngine's system name",
             "maxLength" : 100,
             "minLength" : 0
           }
         }, {
           "name" : "engineId",
           "in" : "query",
+          "description" : "AutomationEngine's id",
           "required" : true,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int32",
+            "description" : "AutomationEngine's id",
             "pattern" : "([0-9]+)"
           }
         }, {
@@ -41,6 +49,114 @@
           "iam-oauth2-schema" : [ "Desk.settings.READ" ]
         } ],
         "x-audience" : [ "external-public" ]
+      }
+    },
+    "/api/v1/engines/{engineId}/modules" : {
+      "get" : {
+        "tags" : [ "AutomationEngine" ],
+        "summary" : "Get supported modules of an engine",
+        "description" : "This API gives the supported modules of an engine.",
+        "operationId" : "getSupportedModulesOfEngine",
+        "parameters" : [ {
+          "name" : "engineId",
+          "in" : "path",
+          "description" : "The id  of the engine.",
+          "required" : true,
+          "style" : "simple",
+          "explode" : false,
+          "schema" : {
+            "type" : [ "string", "null", "integer" ],
+            "format" : "int64",
+            "pattern" : "([0-9]+)"
+          }
+        }, {
+          "$ref" : "./Common.json#/components/parameters/orgId"
+        } ],
+        "responses" : {
+          "200" : {
+            "$ref" : "#/components/responses/engineModulesJson"
+          }
+        },
+        "security" : [ {
+          "iam-oauth2-schema" : [ "Desk.settings.READ" ]
+        } ],
+        "x-audience" : [ "external-public" ],
+        "x-custom-url-attributes" : {
+          "security" : {
+            "throttle" : {
+              "policy" : "ReadAPI_Standard_UserPolicy"
+            },
+            "extraparams" : {
+              "disable" : true,
+              "ignore" : false
+            },
+            "authentication" : { }
+          },
+          "clan-group" : "automation",
+          "apihash" : "552a042d480a07bf0ec5243391e3a355",
+          "module-group" : "automation",
+          "apimethod" : "com.zoho.desk.automationengine.restapi.AutomationEngineService.getEngineSupportedModules"
+        }
+      }
+    },
+    "/api/v1/engines/{engineId}/modules/{moduleId}/events" : {
+      "get" : {
+        "tags" : [ "AutomationEngine" ],
+        "summary" : "Get supported events in a module of a specific engine",
+        "description" : "This API gives the supported events in a module of a specific engine.",
+        "operationId" : "getSupportedEventsOfModule",
+        "parameters" : [ {
+          "name" : "engineId",
+          "in" : "path",
+          "description" : "The id of the engine.",
+          "required" : true,
+          "style" : "simple",
+          "explode" : false,
+          "schema" : {
+            "type" : [ "string", "null", "integer" ],
+            "format" : "int64",
+            "pattern" : "([0-9]+)"
+          }
+        }, {
+          "name" : "moduleId",
+          "in" : "path",
+          "description" : "The id of the module.",
+          "required" : true,
+          "style" : "simple",
+          "explode" : false,
+          "schema" : {
+            "type" : [ "string", "null", "integer" ],
+            "format" : "int64",
+            "pattern" : "([0-9]+)"
+          }
+        }, {
+          "$ref" : "./Common.json#/components/parameters/orgId"
+        } ],
+        "responses" : {
+          "200" : {
+            "$ref" : "#/components/responses/moduleEventsJson"
+          }
+        },
+        "security" : [ {
+          "iam-oauth2-schema" : [ "Desk.settings.READ" ]
+        } ],
+        "x-audience" : [ "external-public" ],
+        "x-custom-url-attributes" : {
+          "security" : {
+            "throttle" : {
+              "policy" : "ReadAPI_Standard_UserPolicy"
+            },
+            "extraparams" : {
+              "disable" : true,
+              "ignore" : false
+            },
+            "authentication" : { }
+          },
+          "clan-group" : "automation",
+          "apihash" : "0b8de3fa4b4fd3b05739f4193ed5bdfa",
+          "module-group" : "automation",
+          "apimethod" : "com.zoho.desk.automationengine.restapi.AutomationEngineService.getModuleSupportedEvents"
+        }
       }
     }
   },
@@ -62,12 +178,12 @@
             "type" : [ "boolean", "null" ]
           }
         },
-        "required" : [ "name", "reusable", "async" ]
+        "required" : [ "async", "name", "reusable" ]
       },
       "actions" : {
         "type" : [ "null", "array" ],
         "items" : {
-          "$ref" : "./AutomationEngine.json#/components/schemas/actionObject"
+          "$ref" : "#/components/schemas/actionObject"
         }
       },
       "eventsObject" : {
@@ -85,15 +201,15 @@
             "minLength" : 0
           },
           "actions" : {
-            "$ref" : "./AutomationEngine.json#/components/schemas/actions"
+            "$ref" : "#/components/schemas/actions"
           }
         },
-        "required" : [ "submodule", "actions", "name" ]
+        "required" : [ "actions", "name", "submodule" ]
       },
       "events" : {
         "type" : [ "null", "array" ],
         "items" : {
-          "$ref" : "./AutomationEngine.json#/components/schemas/eventsObject"
+          "$ref" : "#/components/schemas/eventsObject"
         }
       },
       "modulesObject" : {
@@ -106,19 +222,100 @@
             "minLength" : 0
           },
           "actions" : {
-            "$ref" : "./AutomationEngine.json#/components/schemas/actions"
+            "$ref" : "#/components/schemas/actions"
           },
           "events" : {
-            "$ref" : "./AutomationEngine.json#/components/schemas/events"
+            "$ref" : "#/components/schemas/events"
           }
         },
-        "required" : [ "name", "actions", "events" ]
+        "required" : [ "actions", "events", "name" ]
       },
       "modules" : {
         "type" : [ "null", "array" ],
         "items" : {
-          "$ref" : "./AutomationEngine.json#/components/schemas/modulesObject"
+          "$ref" : "#/components/schemas/modulesObject"
         }
+      },
+      "EngineModule" : {
+        "type" : "object",
+        "properties" : {
+          "displayLabel" : {
+            "type" : [ "string", "null" ]
+          },
+          "apiName" : {
+            "type" : [ "string", "null" ]
+          },
+          "id" : {
+            "type" : [ "string", "null" ]
+          },
+          "isCustomModule" : {
+            "type" : [ "boolean", "null" ]
+          },
+          "isDeptSpecific" : {
+            "type" : [ "boolean", "null" ]
+          },
+          "i18NLabel" : {
+            "type" : [ "string", "null" ]
+          }
+        },
+        "required" : [ "apiName", "displayLabel", "i18NLabel", "id", "isCustomModule", "isDeptSpecific" ]
+      },
+      "EngineModulesResponse" : {
+        "type" : "object",
+        "properties" : {
+          "data" : {
+            "type" : [ "array", "null" ],
+            "items" : {
+              "$ref" : "#/components/schemas/EngineModule"
+            }
+          }
+        },
+        "required" : [ "data" ]
+      },
+      "Module" : {
+        "type" : "object",
+        "properties" : {
+          "displayLabel" : {
+            "type" : [ "string", "null" ]
+          },
+          "apiName" : {
+            "type" : [ "string", "null" ]
+          },
+          "id" : {
+            "type" : [ "string", "null" ]
+          }
+        },
+        "required" : [ "apiName", "displayLabel", "id" ]
+      },
+      "ModuleEvent" : {
+        "type" : "object",
+        "properties" : {
+          "displayLabel" : {
+            "type" : [ "string", "null" ]
+          },
+          "module" : {
+            "$ref" : "#/components/schemas/Module"
+          },
+          "baseEvent" : {
+            "type" : [ "string", "null" ]
+          },
+          "sysName" : {
+            "type" : [ "string", "null" ]
+          }
+        },
+        "required" : [ "baseEvent", "displayLabel", "module", "sysName" ]
+      },
+      "ModuleEventsResponse" : {
+        "type" : "object",
+        "properties" : {
+          "data" : {
+            "type" : [ "array", "null" ],
+            "items" : {
+              "$ref" : "#/components/schemas/ModuleEvent"
+            }
+          }
+        },
+        "required" : [ "data" ]
       }
     },
     "responses" : {
@@ -136,13 +333,13 @@
                   "minLength" : 0
                 },
                 "actions" : {
-                  "$ref" : "./AutomationEngine.json#/components/schemas/actions"
+                  "$ref" : "#/components/schemas/actions"
                 },
                 "modules" : {
-                  "$ref" : "./AutomationEngine.json#/components/schemas/modules"
+                  "$ref" : "#/components/schemas/modules"
                 }
               },
-              "required" : [ "engineName", "actions", "modules" ]
+              "required" : [ "actions", "engineName", "modules" ]
             },
             "examples" : {
               "Valid responses Definitions" : {
@@ -235,14 +432,99 @@
             }
           }
         }
+      },
+      "engineModulesJson" : {
+        "description" : "Supported modules of the engine",
+        "content" : {
+          "application/json" : {
+            "schema" : {
+              "$ref" : "#/components/schemas/EngineModulesResponse"
+            },
+            "examples" : {
+              "default" : {
+                "value" : {
+                  "data" : [ {
+                    "displayLabel" : "Tickets",
+                    "apiName" : "tickets",
+                    "id" : "1000000000585",
+                    "isCustomModule" : false,
+                    "isDeptSpecific" : true,
+                    "i18NLabel" : "Tickets"
+                  }, {
+                    "displayLabel" : "Contacts",
+                    "apiName" : "contacts",
+                    "id" : "1000000000587",
+                    "isCustomModule" : false,
+                    "isDeptSpecific" : false,
+                    "i18NLabel" : "Contacts"
+                  }, {
+                    "displayLabel" : "Accounts",
+                    "apiName" : "accounts",
+                    "id" : "1000000000589",
+                    "isCustomModule" : false,
+                    "isDeptSpecific" : true,
+                    "i18NLabel" : "Accounts"
+                  } ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "moduleEventsJson" : {
+        "description" : "Supported events in a module of a specific engine",
+        "content" : {
+          "application/json" : {
+            "schema" : {
+              "$ref" : "#/components/schemas/ModuleEventsResponse"
+            },
+            "examples" : {
+              "default" : {
+                "value" : {
+                  "data" : [ {
+                    "displayLabel" : "Ticket Created",
+                    "module" : {
+                      "displayLabel" : "Tickets",
+                      "apiName" : "tickets",
+                      "id" : "1000000000585"
+                    },
+                    "baseEvent" : "CREATE",
+                    "sysName" : "tickets_create"
+                  }, {
+                    "displayLabel" : "Ticket Updated",
+                    "module" : {
+                      "displayLabel" : "Tickets",
+                      "apiName" : "tickets",
+                      "id" : "1000000000585"
+                    },
+                    "baseEvent" : "UPDATE",
+                    "sysName" : "tickets_update"
+                  }, {
+                    "displayLabel" : "Ticket Deleted",
+                    "module" : {
+                      "displayLabel" : "Tickets",
+                      "apiName" : "tickets",
+                      "id" : "1000000000585"
+                    },
+                    "baseEvent" : "DELETE",
+                    "sysName" : "tickets_delete"
+                  } ]
+                }
+              }
+            }
+          }
+        }
       }
     },
     "securitySchemes" : {
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

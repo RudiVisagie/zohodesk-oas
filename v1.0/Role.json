@@ -62,11 +62,13 @@
         "parameters" : [ {
           "name" : "roleIds",
           "in" : "query",
+          "description" : "Comma separated role ids. Maximum allowed count is 50",
           "required" : true,
           "style" : "simple",
           "explode" : true,
           "schema" : {
             "type" : [ "null", "array" ],
+            "description" : "Comma separated role ids. Maximum allowed count is 50",
             "items" : {
               "type" : [ "string", "null", "integer" ],
               "format" : "int64",
@@ -202,9 +204,13 @@
         }, {
           "name" : "searchStr",
           "in" : "query",
+          "description" : "String to search for roles by name or description. The string must contain at least one character. Three search methods are supported: 1) string* - Searches for roles whose name or description start with the string, 2) *string* - Searches for roles whose name or description contain the string, 3) string -  Searches for roles whose name or description is an exact match for the string",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "String to search for roles by name or description. The string must contain at least one character. Three search methods are supported: 1) string* - Searches for roles whose name or description start with the string, 2) *string* - Searches for roles whose name or description contain the string, 3) string -  Searches for roles whose name or description is an exact match for the string",
             "maxLength" : 100,
             "minLength" : 0,
             "pattern" : "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
@@ -212,20 +218,28 @@
         }, {
           "name" : "limit",
           "in" : "query",
+          "description" : "Number of roles to display. The default value is 15 and the maximum value allowed is 500.",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int32",
+            "description" : "Number of roles to display. The default value is 15 and the maximum value allowed is 500.",
             "maximum" : 500,
             "pattern" : "([0-9]+)"
           }
         }, {
           "name" : "from",
           "in" : "query",
+          "description" : "Index number, starting from which the roles must be listed",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int32",
+            "description" : "Index number, starting from which the roles must be listed",
             "minimum" : 0,
             "pattern" : "([0-9]+)"
           }
@@ -293,7 +307,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "name", "description", "shareDataWithPeers" ]
+        "required" : [ "description", "name", "shareDataWithPeers" ]
       },
       "roleJson" : {
         "additionalProperties" : false,
@@ -339,7 +353,7 @@
               "type" : [ "boolean", "null" ]
             }
           },
-          "required" : [ "isDefault", "immediateSubRoles", "id", "isVisible" ]
+          "required" : [ "id", "immediateSubRoles", "isDefault", "isVisible" ]
         } ]
       },
       "roleArray" : {
@@ -382,7 +396,7 @@
                     "type" : [ "boolean", "null" ]
                   }
                 },
-                "required" : [ "isDefault", "immediateSubRoles", "id", "isVisible" ]
+                "required" : [ "id", "immediateSubRoles", "isDefault", "isVisible" ]
               } ]
             },
             "examples" : {
@@ -542,15 +556,21 @@
       "isDefault" : {
         "name" : "isDefault",
         "in" : "query",
+        "description" : "Key that denotes whether the roles must be default roles or custom roles",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
-          "type" : [ "boolean", "null" ]
+          "type" : [ "boolean", "null" ],
+          "description" : "Key that denotes whether the roles must be default roles or custom roles"
         }
       },
       "roleId" : {
         "name" : "roleId",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -560,9 +580,13 @@
       "isVisible" : {
         "name" : "isVisible",
         "in" : "query",
+        "description" : "Key that filters roles according to their visibility in the UI",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
-          "type" : [ "boolean", "null" ]
+          "type" : [ "boolean", "null" ],
+          "description" : "Key that filters roles according to their visibility in the UI"
         }
       }
     },
@@ -666,11 +690,14 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "jwt-oauth" : {
         "$ref" : "./Common.json#/components/securitySchemes/jwt-oauth"
       },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

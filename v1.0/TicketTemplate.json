@@ -91,26 +91,38 @@
         "parameters" : [ {
           "name" : "showInCustomerPortal",
           "in" : "query",
+          "description" : "Visibility of the templates in the help center",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
-            "type" : [ "boolean", "null" ]
+            "type" : [ "boolean", "null" ],
+            "description" : "Visibility of the templates in the help center"
           }
         }, {
           "name" : "departmentId",
           "in" : "query",
+          "description" : "ID of the department from which templates must be fetched",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
+            "description" : "ID of the department from which templates must be fetched",
             "pattern" : "([0-9]+)"
           }
         }, {
           "name" : "limit",
           "in" : "query",
+          "description" : "Number of templates to list. The default value is 10 and the maximum value supported is 100",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int32",
+            "description" : "Number of templates to list. The default value is 10 and the maximum value supported is 100",
             "maximum" : 99,
             "minimum" : 1,
             "pattern" : "([0-9]+)"
@@ -118,19 +130,27 @@
         }, {
           "name" : "from",
           "in" : "query",
+          "description" : "Index number, starting from which the templates must be fetched",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int32",
+            "description" : "Index number, starting from which the templates must be fetched",
             "pattern" : "([0-9]+)"
           }
         }, {
           "name" : "layoutId",
           "in" : "query",
+          "description" : "ID of the layout from which templated must be fetched for the given department ID",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
+            "description" : "ID of the layout from which templated must be fetched for the given department ID",
             "pattern" : "([0-9]+)"
           }
         }, {
@@ -180,9 +200,11 @@
       "ticketTemplateValues" : {
         "type" : [ "null", "object" ],
         "additionalProperties" : false,
+        "description" : "{removeExif=false, replacementString=, antivirus=false, filterMatchedContent=false, description=A brief description of the issue raised in the ticket, allowInvalid=false, secret=false, preserveCharsLimit=10, trim=false, internalParam=false, preserveChars=0,5, name=description, xss=antisamyfilter_withstyletag, importUrl=false, decrypt=false}",
         "properties" : {
           "subCategory" : {
             "type" : [ "string", "null" ],
+            "description" : "Sub-category of the ticket",
             "x-dynamic-enum" : true
           },
           "cf" : {
@@ -200,35 +222,42 @@
           "productId" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
+            "description" : "ID of the product associated with the ticket",
             "pattern" : "([0-9]+)"
           },
           "contactId" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
+            "description" : "ID of the contact who raised the ticket",
             "pattern" : "([0-9]+)"
           },
           "subject" : {
             "type" : [ "string", "null" ],
+            "description" : "Subject of the ticket",
             "maxLength" : 1000,
             "minLength" : 0
           },
           "departmentId" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
+            "description" : "ID of the department in which the ticket must be created",
             "pattern" : "([0-9]+)"
           },
           "dueDate" : {
             "type" : [ "string", "null" ],
+            "description" : "Date on or before which the ticket must be resolvede",
             "maxLength" : 100,
             "minLength" : 0,
             "pattern" : "(((19|20)\\d\\d)[-/.]{1}(0?[1-9]|1[012])[-/.]{1}(0?[1-9]|[12][0-9]|3[01])(T)([01]?[0-9]|2[0-3]):[0-5]?[0-9]:[0-5]?[0-9]([/.][\\d]{0,3})?(Z))"
           },
           "channel" : {
             "type" : [ "string", "null" ],
+            "description" : "Channel through which the ticket was received",
             "x-dynamic-enum" : true
           },
           "description" : {
             "type" : [ "string", "null" ],
+            "description" : "A brief description of the issue raised in the ticket",
             "maxLength" : 65535,
             "minLength" : 0
           },
@@ -243,28 +272,34 @@
           },
           "language" : {
             "type" : [ "string", "null" ],
+            "description" : "Language preference to set for the ticket",
             "x-dynamic-enum" : true
           },
           "priority" : {
             "type" : [ "string", "null" ],
+            "description" : "Priority of the ticket",
             "x-dynamic-enum" : true
           },
           "classification" : {
             "type" : [ "string", "null" ],
+            "description" : "Classification of the ticket",
             "x-dynamic-enum" : true
           },
           "assigneeId" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
+            "description" : "ID of the agent assigned to resolve the ticket",
             "pattern" : "([0-9]+)"
           },
           "accountId" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
+            "description" : "ID of the account associated with the ticket",
             "pattern" : "([0-9]+)"
           },
           "phone" : {
             "type" : [ "string", "null" ],
+            "description" : "Phone number of the contacto",
             "maxLength" : 120,
             "minLength" : 0,
             "pattern" : "[0-9a-zA-Z_\\+\\-\\.\\(\\)\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s]+"
@@ -272,24 +307,28 @@
           "teamId" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
+            "description" : "ID of the team assigned to resolve the ticket",
             "pattern" : "([0-9]+)"
           },
           "category" : {
             "type" : [ "string", "null" ],
+            "description" : "Category of the ticket",
             "x-dynamic-enum" : true
           },
           "email" : {
             "type" : [ "string", "null" ],
+            "description" : "Email ID of the contact",
             "maxLength" : 150,
             "minLength" : 0,
             "pattern" : "^[a-zA-Z0-9\\_]([a-zA-Z0-9\\_\\+\\-\\.\\'\\&\\~]*)@(?=.{4,256}$)(([a-zA-Z0-9]+)(([\\-\\_]*[a-zA-Z0-9])*)[\\.])+[a-zA-Z]{2,22}$"
           },
           "status" : {
             "type" : [ "string", "null" ],
+            "description" : "Resolution status of the ticket",
             "x-dynamic-enum" : true
           }
         },
-        "required" : [ "subject", "departmentId", "contactId", "accountId", "productId", "email", "phone", "description", "status", "assigneeId", "teamId", "category", "subCategory", "dueDate", "priority", "channel", "classification", "cf", "secondaryContacts", "language" ]
+        "required" : [ "accountId", "assigneeId", "category", "cf", "channel", "classification", "contactId", "departmentId", "description", "dueDate", "email", "language", "phone", "priority", "productId", "secondaryContacts", "status", "subCategory", "subject", "teamId" ]
       },
       "ticketTemplateValuesResponse" : {
         "additionalProperties" : false,
@@ -331,7 +370,7 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "showInCustomerPortal", "id", "ticketTemplateName", "layoutId" ]
+        "required" : [ "id", "layoutId", "showInCustomerPortal", "ticketTemplateName" ]
       },
       "data" : {
         "type" : [ "null", "array" ],
@@ -372,7 +411,7 @@
                   "pattern" : "([0-9]+)"
                 }
               },
-              "required" : [ "ticketTemplateName", "showInCustomerPortal", "ticketTemplateValues", "id", "layoutId" ]
+              "required" : [ "id", "layoutId", "showInCustomerPortal", "ticketTemplateName", "ticketTemplateValues" ]
             },
             "examples" : {
               "Valid responses Definitions" : {
@@ -449,6 +488,8 @@
         "name" : "ticketTemplateId",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -494,10 +535,12 @@
               "additionalProperties" : false,
               "properties" : {
                 "showInCustomerPortal" : {
-                  "type" : [ "boolean", "null" ]
+                  "type" : [ "boolean", "null" ],
+                  "description" : "Key that specifies if the template must be displayed in the help center or not"
                 },
                 "ticketTemplateName" : {
                   "type" : [ "string", "null" ],
+                  "description" : "Name of the ticket template",
                   "maxLength" : 200,
                   "minLength" : 0,
                   "pattern" : "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
@@ -508,6 +551,7 @@
                 "layoutId" : {
                   "type" : [ "string", "null", "integer" ],
                   "format" : "int64",
+                  "description" : "ID of the ticket layout from which the template is derived",
                   "pattern" : "([0-9]+)"
                 }
               },
@@ -541,10 +585,12 @@
               "additionalProperties" : false,
               "properties" : {
                 "showInCustomerPortal" : {
-                  "type" : [ "boolean", "null" ]
+                  "type" : [ "boolean", "null" ],
+                  "description" : "Key that specifies if the template must be displayed in the help center or not"
                 },
                 "ticketTemplateName" : {
                   "type" : [ "string", "null" ],
+                  "description" : "Name of the ticket template",
                   "maxLength" : 200,
                   "minLength" : 0,
                   "pattern" : "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
@@ -555,6 +601,7 @@
                 "layoutId" : {
                   "type" : [ "string", "null", "integer" ],
                   "format" : "int64",
+                  "description" : "ID of the ticket layout from which the template is derived",
                   "pattern" : "([0-9]+)"
                 }
               }
@@ -584,8 +631,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

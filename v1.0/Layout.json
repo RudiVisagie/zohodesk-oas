@@ -18,10 +18,14 @@
         }, {
           "name" : "id",
           "in" : "query",
+          "description" : "ID of the layout",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
+            "description" : "ID of the layout",
             "pattern" : "([0-9]+)"
           }
         }, {
@@ -57,6 +61,9 @@
         "responses" : {
           "200" : {
             "$ref" : "#/components/responses/createLayoutResponse"
+          },
+          "422" : {
+            "$ref" : "./Common.json#/components/responses/multipleUnprocessEntityResponse"
           }
         },
         "security" : [ {
@@ -130,9 +137,13 @@
         "parameters" : [ {
           "name" : "fileType",
           "in" : "query",
+          "description" : "Export Format in which format should be shown.This value can be @CSV@",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Export Format in which format should be shown.This value can be @CSV@",
             "enum" : [ "CSV" ],
             "maxLength" : 100,
             "minLength" : 0
@@ -150,6 +161,9 @@
           },
           "200" : {
             "$ref" : "./Common.json#/components/responses/fileResponse"
+          },
+          "204" : {
+            "$ref" : "./Common.json#/components/responses/emptyResponse"
           }
         },
         "security" : [ {
@@ -358,7 +372,18 @@
         "description" : "This API fetches details of a layout, based on the profile of the current user.",
         "operationId" : "getMyForm",
         "parameters" : [ {
-          "$ref" : "#/components/parameters/layoutId"
+          "name" : "layoutId",
+          "in" : "query",
+          "description" : "ID of the layout",
+          "required" : true,
+          "style" : "form",
+          "explode" : true,
+          "schema" : {
+            "type" : [ "string", "null", "integer" ],
+            "format" : "int64",
+            "description" : "ID of the layout",
+            "pattern" : "([0-9]+)"
+          }
         }, {
           "$ref" : "./Common.json#/components/parameters/orgId"
         } ],
@@ -414,6 +439,8 @@
           "name" : "isMandatory",
           "in" : "query",
           "required" : true,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "boolean", "null" ]
           }
@@ -539,7 +566,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "modifiedTime", "createdBy", "createdTime", "modifiedBy", "id", "isDefaultLayout", "layoutName", "isStandardLayout", "layoutDisplayName", "layoutDesc", "skipDeptAccessValidation", "status", "hasLogo", "photoURL" ]
+        "required" : [ "createdBy", "createdTime", "hasLogo", "id", "isDefaultLayout", "isStandardLayout", "layoutDesc", "layoutDisplayName", "layoutName", "modifiedBy", "modifiedTime", "photoURL", "skipDeptAccessValidation", "status" ]
       },
       "layoutJson" : {
         "additionalProperties" : false,
@@ -620,7 +647,7 @@
       "layoutData" : {
         "type" : [ "null", "array" ],
         "items" : {
-          "oneOf" : [ {
+          "anyOf" : [ {
             "$ref" : "./Layout.json#/components/schemas/layoutCommonResponse"
           }, {
             "$ref" : "./Layout.json#/components/schemas/getLayoutSpecificModuleResponse"
@@ -1525,7 +1552,7 @@
       "layoutFieldsJson" : {
         "type" : [ "null", "array" ],
         "items" : {
-          "oneOf" : [ {
+          "anyOf" : [ {
             "$ref" : "./Layout.json#/components/schemas/testFieldResponse"
           }, {
             "$ref" : "./Layout.json#/components/schemas/myFormTextFieldResponse"
@@ -1650,7 +1677,7 @@
             "$ref" : "./Layout.json#/components/schemas/layoutFieldsJson"
           }
         },
-        "required" : [ "id", "name", "fields" ]
+        "required" : [ "fields", "id", "name" ]
       },
       "sectionList" : {
         "type" : [ "null", "array" ],
@@ -1692,7 +1719,7 @@
       "sectionListForLayout" : {
         "type" : [ "null", "array" ],
         "items" : {
-          "oneOf" : [ {
+          "anyOf" : [ {
             "$ref" : "./Layout.json#/components/schemas/sectionJSONForLayout"
           }, {
             "$ref" : "./Layout.json#/components/schemas/i18NSectionJSONForLayout"
@@ -1716,7 +1743,7 @@
               "$ref" : "./Layout.json#/components/schemas/sectionListForLayout"
             }
           },
-          "required" : [ "sections", "module" ]
+          "required" : [ "module", "sections" ]
         } ]
       },
       "commonInputFieldJson" : {
@@ -1734,7 +1761,7 @@
         },
         "required" : [ "id", "isMandatory" ]
       },
-      "textFieldJson" : {
+      "textFieldRequestJson" : {
         "additionalProperties" : false,
         "allOf" : [ {
           "$ref" : "./Layout.json#/components/schemas/commonInputFieldJson"
@@ -1756,7 +1783,7 @@
       "layoutFieldRequestJson" : {
         "type" : [ "null", "array" ],
         "items" : {
-          "$ref" : "./Layout.json#/components/schemas/textFieldJson"
+          "$ref" : "./Layout.json#/components/schemas/textFieldRequestJson"
         }
       },
       "sectionRequestJSON" : {
@@ -1777,7 +1804,7 @@
             "$ref" : "./Layout.json#/components/schemas/layoutFieldRequestJson"
           }
         },
-        "required" : [ "id", "name", "fields" ]
+        "required" : [ "fields", "id", "name" ]
       },
       "sectionRequestArr" : {
         "type" : [ "null", "array" ],
@@ -1825,7 +1852,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "profileName", "id", "isDefault", "type" ]
+        "required" : [ "id", "isDefault", "profileName", "type" ]
       },
       "layoutProfileJsonArray" : {
         "type" : [ "null", "array" ],
@@ -2156,7 +2183,7 @@
                       "$ref" : "./Layout.json#/components/schemas/sectionListForLayout"
                     }
                   },
-                  "required" : [ "sections", "module" ]
+                  "required" : [ "module", "sections" ]
                 } ]
               }, {
                 "additionalProperties" : false,
@@ -2282,7 +2309,7 @@
         "content" : {
           "application/json" : {
             "schema" : {
-              "oneOf" : [ {
+              "anyOf" : [ {
                 "additionalProperties" : false,
                 "allOf" : [ {
                   "$ref" : "./Layout.json#/components/schemas/basicLayoutJson"
@@ -2299,7 +2326,7 @@
                       "$ref" : "./Layout.json#/components/schemas/sectionListForLayout"
                     }
                   },
-                  "required" : [ "sections", "module" ]
+                  "required" : [ "module", "sections" ]
                 } ]
               }, {
                 "additionalProperties" : false,
@@ -2658,7 +2685,7 @@
         "content" : {
           "application/json" : {
             "schema" : {
-              "oneOf" : [ {
+              "anyOf" : [ {
                 "additionalProperties" : false,
                 "allOf" : [ {
                   "$ref" : "./Layout.json#/components/schemas/basicLayoutJson"
@@ -2675,7 +2702,7 @@
                       "$ref" : "./Layout.json#/components/schemas/sectionListForLayout"
                     }
                   },
-                  "required" : [ "sections", "module" ]
+                  "required" : [ "module", "sections" ]
                 } ]
               }, {
                 "additionalProperties" : false,
@@ -2994,7 +3021,7 @@
         "content" : {
           "application/json" : {
             "schema" : {
-              "oneOf" : [ {
+              "anyOf" : [ {
                 "additionalProperties" : false,
                 "allOf" : [ {
                   "$ref" : "./Layout.json#/components/schemas/basicLayoutJson"
@@ -3011,7 +3038,7 @@
                       "$ref" : "./Layout.json#/components/schemas/sectionListForLayout"
                     }
                   },
-                  "required" : [ "sections", "module" ]
+                  "required" : [ "module", "sections" ]
                 } ]
               }, {
                 "additionalProperties" : false,
@@ -3319,7 +3346,7 @@
                       "$ref" : "./Layout.json#/components/schemas/sectionListForLayout"
                     }
                   },
-                  "required" : [ "sections", "module" ]
+                  "required" : [ "module", "sections" ]
                 } ]
               }, {
                 "additionalProperties" : false,
@@ -3743,9 +3770,13 @@
       "module" : {
         "name" : "module",
         "in" : "query",
+        "description" : " Name of the module whose layouts must be fetched. The allowed values are !@tickets, contacts, accounts, calls, events, tasks, timeEntry, products, and contracts@!",
         "required" : true,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null" ],
+          "description" : " Name of the module whose layouts must be fetched. The allowed values are !@tickets, contacts, accounts, calls, events, tasks, timeEntry, products, and contracts@!",
           "enum" : [ "tickets", "contacts", "contracts", "accounts", "products", "calls", "tasks", "events", "timeEntry" ],
           "maxLength" : 100,
           "minLength" : 0
@@ -3754,10 +3785,14 @@
       "departmentId" : {
         "name" : "departmentId",
         "in" : "query",
+        "description" : "ID of the department in which the layouts are configured",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
+          "description" : "ID of the department in which the layouts are configured",
           "pattern" : "([0-9]+)"
         }
       },
@@ -3765,6 +3800,8 @@
         "name" : "layoutId",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -3775,6 +3812,8 @@
         "name" : "fieldId",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -3847,39 +3886,45 @@
               "additionalProperties" : false,
               "properties" : {
                 "skipDeptAccessValidation" : {
-                  "type" : [ "boolean", "null" ]
+                  "type" : [ "boolean", "null" ],
+                  "description" : "Key that returns if the layout is common to all profiles of the organisation and not specific to the department"
                 },
                 "departmentId" : {
                   "type" : [ "string", "null", "integer" ],
                   "format" : "int64",
+                  "description" : "ID of department in which the layout is configured",
                   "pattern" : "([0-9]+)"
                 },
                 "layoutDisplayName" : {
                   "type" : [ "string", "null" ],
+                  "description" : "Display Name of the layout in HelpCenter",
                   "maxLength" : 100,
                   "minLength" : 0,
                   "pattern" : "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
                 },
                 "module" : {
                   "type" : [ "string", "null" ],
+                  "description" : "mdoule name",
                   "enum" : [ "tickets", "contacts", "accounts", "tasks", "calls", "events", "timeEntry", "contracts", "products" ],
                   "maxLength" : 100,
                   "minLength" : 0
                 },
                 "isDefaultLayout" : {
-                  "type" : [ "boolean", "null" ]
+                  "type" : [ "boolean", "null" ],
+                  "description" : "Key that returns if the layout is the default layout in the module"
                 },
                 "sections" : {
                   "$ref" : "./Layout.json#/components/schemas/sectionRequestArr"
                 },
                 "layoutName" : {
                   "type" : [ "string", "null" ],
+                  "description" : "Name of the layout",
                   "maxLength" : 100,
                   "minLength" : 0,
                   "pattern" : "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
                 }
               },
-              "required" : [ "departmentId", "isDefaultLayout", "layoutName", "module", "sections", "skipDeptAccessValidation" ]
+              "required" : [ "departmentId", "isDefaultLayout", "layoutDisplayName", "layoutName", "module", "sections", "skipDeptAccessValidation" ]
             },
             "examples" : {
               "Valid requestBody Definitions" : {
@@ -3999,33 +4044,39 @@
               "additionalProperties" : false,
               "properties" : {
                 "skipDeptAccessValidation" : {
-                  "type" : [ "boolean", "null" ]
+                  "type" : [ "boolean", "null" ],
+                  "description" : "Key that returns if the layout is common to all profiles of the organisation and not specific to the department"
                 },
                 "departmentId" : {
                   "type" : [ "string", "null", "integer" ],
                   "format" : "int64",
+                  "description" : "ID of department in which the layout is configured",
                   "pattern" : "([0-9]+)"
                 },
                 "layoutDisplayName" : {
                   "type" : [ "string", "null" ],
+                  "description" : "Display Name of the layout in HelpCenter",
                   "maxLength" : 100,
                   "minLength" : 0,
                   "pattern" : "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
                 },
                 "module" : {
                   "type" : [ "string", "null" ],
+                  "description" : "mdoule name",
                   "enum" : [ "tickets", "contacts", "accounts", "tasks", "calls", "events", "timeEntry", "contracts", "products" ],
                   "maxLength" : 100,
                   "minLength" : 0
                 },
                 "isDefaultLayout" : {
-                  "type" : [ "boolean", "null" ]
+                  "type" : [ "boolean", "null" ],
+                  "description" : "Key that returns if the layout is the default layout in the module"
                 },
                 "sections" : {
                   "$ref" : "./Layout.json#/components/schemas/sectionRequestArr"
                 },
                 "layoutName" : {
                   "type" : [ "string", "null" ],
+                  "description" : "Name of the layout",
                   "maxLength" : 100,
                   "minLength" : 0,
                   "pattern" : "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
@@ -4240,8 +4291,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

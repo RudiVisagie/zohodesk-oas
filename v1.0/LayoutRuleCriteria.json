@@ -14,9 +14,13 @@
         "parameters" : [ {
           "name" : "category",
           "in" : "query",
+          "description" : "Category for getting the field criteria for primary or secondary fields",
           "required" : true,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Category for getting the field criteria for primary or secondary fields",
             "enum" : [ "primary", "secondary" ],
             "maxLength" : 100,
             "minLength" : 0
@@ -25,6 +29,8 @@
           "name" : "layoutId",
           "in" : "path",
           "required" : true,
+          "style" : "simple",
+          "explode" : false,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
@@ -123,7 +129,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "availableConditions", "fieldLabel", "i18NLabel", "type", "fieldName" ]
+        "required" : [ "availableConditions", "fieldLabel", "fieldName", "i18NLabel", "type" ]
       },
       "criteriaArray" : {
         "type" : [ "null", "array" ],
@@ -434,8 +440,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

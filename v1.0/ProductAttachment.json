@@ -14,6 +14,7 @@
         "parameters" : [ {
           "name" : "include",
           "in" : "query",
+          "description" : "",
           "required" : false,
           "style" : "simple",
           "explode" : true,
@@ -32,7 +33,10 @@
         }, {
           "name" : "limit",
           "in" : "query",
+          "description" : "",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int32",
@@ -43,7 +47,10 @@
         }, {
           "name" : "sortBy",
           "in" : "query",
+          "description" : "",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
             "description" : "",
@@ -54,7 +61,10 @@
         }, {
           "name" : "from",
           "in" : "query",
+          "description" : "",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int32",
@@ -66,9 +76,6 @@
         }, {
           "$ref" : "./Common.json#/components/parameters/orgId"
         } ],
-        "security" : [ {
-          "iam-oauth2-schema" : [ "Desk.products.UPDATE" ]
-        } ],
         "responses" : {
           "204" : {
             "$ref" : "./Common.json#/components/responses/emptyResponse"
@@ -77,6 +84,9 @@
             "$ref" : "#/components/responses/getProductAttachmentsResponse"
           }
         },
+        "security" : [ {
+          "iam-oauth2-schema" : [ "Desk.products.UPDATE" ]
+        } ],
         "x-audience" : [ "external-public" ]
       },
       "post" : {
@@ -97,7 +107,8 @@
                 "properties" : {
                   "file" : {
                     "type" : "string",
-                    "format" : "binary"
+                    "format" : "binary",
+                    "description" : ""
                   }
                 },
                 "required" : [ "file" ]
@@ -105,9 +116,6 @@
             }
           }
         },
-        "security" : [ {
-          "iam-oauth2-schema" : [ "Desk.products.UPDATE" ]
-        } ],
         "responses" : {
           "422" : {
             "$ref" : "./Common.json#/components/responses/invalidDataErrorResponse"
@@ -116,6 +124,9 @@
             "$ref" : "#/components/responses/attachmentJson"
           }
         },
+        "security" : [ {
+          "iam-oauth2-schema" : [ "Desk.products.UPDATE" ]
+        } ],
         "x-audience" : [ "external-public" ]
       }
     },
@@ -132,9 +143,6 @@
         }, {
           "$ref" : "./Common.json#/components/parameters/orgId"
         } ],
-        "security" : [ {
-          "iam-oauth2-schema" : [ "Desk.products.DELETE" ]
-        } ],
         "responses" : {
           "422" : {
             "$ref" : "./Common.json#/components/responses/multipleUnprocessEntityResponse"
@@ -146,6 +154,9 @@
             "$ref" : "./Common.json#/components/responses/forbiddenErrorResponse"
           }
         },
+        "security" : [ {
+          "iam-oauth2-schema" : [ "Desk.products.DELETE" ]
+        } ],
         "x-audience" : [ "external-public" ]
       }
     }
@@ -202,7 +213,7 @@
             "pattern" : "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
           }
         },
-        "required" : [ "size", "creatorId", "name", "createdTime", "id", "href", "previewurl" ]
+        "required" : [ "createdTime", "creatorId", "href", "id", "name", "previewurl", "size" ]
       },
       "data" : {
         "type" : [ "null", "array" ],
@@ -344,7 +355,7 @@
                   "pattern" : "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
                 }
               },
-              "required" : [ "size", "creatorId", "name", "createdTime", "id", "href", "previewurl" ]
+              "required" : [ "createdTime", "creatorId", "href", "id", "name", "previewurl", "size" ]
             },
             "examples" : {
               "Valid responses Definitions" : {
@@ -359,7 +370,10 @@
       "productId" : {
         "name" : "productId",
         "in" : "path",
+        "description" : "",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -370,7 +384,10 @@
       "attachmentId" : {
         "name" : "attachmentId",
         "in" : "path",
+        "description" : "",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -383,8 +400,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

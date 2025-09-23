@@ -186,9 +186,13 @@
         }, {
           "name" : "searchStr",
           "in" : "query",
+          "description" : "String to search for profile by name or description. The string must contain at least one character. Three search methods are supported: 1) string* - Searches for profiles whose name or description start with the string, 2) *string* - Searches for profiles whose name or description contain the string, 3) string -  Searches for profiles whose name or description is an exact match for the string",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "String to search for profile by name or description. The string must contain at least one character. Three search methods are supported: 1) string* - Searches for profiles whose name or description start with the string, 2) *string* - Searches for profiles whose name or description contain the string, 3) string -  Searches for profiles whose name or description is an exact match for the string",
             "maxLength" : 100,
             "minLength" : 0
           }
@@ -235,16 +239,24 @@
         "parameters" : [ {
           "name" : "active",
           "in" : "query",
+          "description" : "Activation status of the agents to list",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
-            "type" : [ "boolean", "null" ]
+            "type" : [ "boolean", "null" ],
+            "description" : "Activation status of the agents to list"
           }
         }, {
           "name" : "confirmed",
           "in" : "query",
+          "description" : "Confirmation status of the agents to list",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
-            "type" : [ "boolean", "null" ]
+            "type" : [ "boolean", "null" ],
+            "description" : "Confirmation status of the agents to list"
           }
         }, {
           "$ref" : "#/components/parameters/profileId"
@@ -319,7 +331,7 @@
             "type" : [ "boolean", "null" ]
           }
         },
-        "required" : [ "crmContactsActivityEvents", "crmAccountsActivityEvents", "crmAccountsActivityTasks", "crmAccountsInfo", "crmContactsActivityCalls", "crmAccountsNotes", "crmAccountsActivityCalls", "crmContactsInfo", "crmContactsNotes", "crmContactsActivityTasks", "crmAccountsPotentials", "crmContactsPotentials" ]
+        "required" : [ "crmAccountsActivityCalls", "crmAccountsActivityEvents", "crmAccountsActivityTasks", "crmAccountsInfo", "crmAccountsNotes", "crmAccountsPotentials", "crmContactsActivityCalls", "crmContactsActivityEvents", "crmContactsActivityTasks", "crmContactsInfo", "crmContactsNotes", "crmContactsPotentials" ]
       },
       "financeIntegPermissionJson" : {
         "type" : [ "null", "object" ],
@@ -359,7 +371,7 @@
             "type" : [ "boolean", "null" ]
           }
         },
-        "required" : [ "viewInvoice", "createInvoice", "sendInvoice", "viewEstimate", "createEstimate", "sendEstimate", "createContact", "createSalesOrder", "sendSalesOrder", "viewSalesOrder", "viewSubscription" ]
+        "required" : [ "createContact", "createEstimate", "createInvoice", "createSalesOrder", "sendEstimate", "sendInvoice", "sendSalesOrder", "viewEstimate", "viewInvoice", "viewSalesOrder", "viewSubscription" ]
       },
       "reportsPermissionJson" : {
         "type" : [ "null", "object" ],
@@ -381,7 +393,7 @@
             "type" : [ "boolean", "null" ]
           }
         },
-        "required" : [ "view", "edit", "create", "delete", "export" ]
+        "required" : [ "create", "delete", "edit", "export", "view" ]
       },
       "ticketsPermissionJson" : {
         "type" : [ "null", "object" ],
@@ -457,7 +469,7 @@
             "type" : [ "boolean", "null" ]
           }
         },
-        "required" : [ "mergeTickets", "changeOwner", "import", "handleUnassigned", "edit", "closeTicket", "mailReview", "delete", "view", "create", "addFollowers", "export", "mailSend", "unassignedChangeOwner", "shareTickets", "deleteTags", "editTags", "revokeBlueprint", "manageOwnCustomViews", "shareOwnCustomViews", "editSharedCustomViews", "deleteSharedCustomViews", "reshareSharedCustomViews" ]
+        "required" : [ "addFollowers", "changeOwner", "closeTicket", "create", "delete", "deleteSharedCustomViews", "deleteTags", "edit", "editSharedCustomViews", "editTags", "export", "handleUnassigned", "import", "mailReview", "mailSend", "manageOwnCustomViews", "mergeTickets", "reshareSharedCustomViews", "revokeBlueprint", "shareOwnCustomViews", "shareTickets", "unassignedChangeOwner", "view" ]
       },
       "commentsPermissionJson" : {
         "type" : [ "null", "object" ],
@@ -470,7 +482,7 @@
             "type" : [ "boolean", "null" ]
           }
         },
-        "required" : [ "edit", "delete" ]
+        "required" : [ "delete", "edit" ]
       },
       "socialPermissionJson" : {
         "type" : [ "null", "object" ],
@@ -489,7 +501,7 @@
             "type" : [ "boolean", "null" ]
           }
         },
-        "required" : [ "view", "twitterConversationReply", "twitterPostCreate", "twitterPostDelete" ]
+        "required" : [ "twitterConversationReply", "twitterPostCreate", "twitterPostDelete", "view" ]
       },
       "mobileappPermissionJson" : {
         "type" : [ "null", "object" ],
@@ -542,7 +554,7 @@
             "type" : [ "boolean", "null" ]
           }
         },
-        "required" : [ "view", "import", "edit", "create", "delete", "export", "manageOwnCustomViews", "shareOwnCustomViews", "editSharedCustomViews", "deleteSharedCustomViews", "reshareSharedCustomViews" ]
+        "required" : [ "create", "delete", "deleteSharedCustomViews", "edit", "editSharedCustomViews", "export", "import", "manageOwnCustomViews", "reshareSharedCustomViews", "shareOwnCustomViews", "view" ]
       },
       "communityPermissionJson" : {
         "type" : [ "null", "object" ],
@@ -564,7 +576,7 @@
             "type" : [ "boolean", "null" ]
           }
         },
-        "required" : [ "view", "create", "edit", "delete", "moderate" ]
+        "required" : [ "create", "delete", "edit", "moderate", "view" ]
       },
       "productsPermissionJson" : {
         "type" : [ "null", "object" ],
@@ -604,7 +616,7 @@
             "type" : [ "boolean", "null" ]
           }
         },
-        "required" : [ "view", "import", "edit", "create", "delete", "export", "manageOwnCustomViews", "shareOwnCustomViews", "editSharedCustomViews", "deleteSharedCustomViews", "reshareSharedCustomViews" ]
+        "required" : [ "create", "delete", "deleteSharedCustomViews", "edit", "editSharedCustomViews", "export", "import", "manageOwnCustomViews", "reshareSharedCustomViews", "shareOwnCustomViews", "view" ]
       },
       "kbCategoryPermissionJson" : {
         "type" : [ "null", "object" ],
@@ -638,7 +650,7 @@
             "type" : [ "boolean", "null" ]
           }
         },
-        "required" : [ "view", "editAllArticles", "import", "manageKB", "admin", "edit", "create", "delete", "export" ]
+        "required" : [ "admin", "create", "delete", "edit", "editAllArticles", "export", "import", "manageKB", "view" ]
       },
       "setupPermissionJson" : {
         "type" : [ "null", "object" ],
@@ -774,7 +786,7 @@
             "type" : [ "boolean", "null" ]
           }
         },
-        "required" : [ "timeTracking", "fetchAcrossDepartment", "globalReports", "exportPortalUsers", "layouts", "manageAgents", "teams", "automation", "sandbox", "securitySettings", "webhooks", "customerHappiness", "department", "portal", "webForm", "rebranding", "email", "tabsAndFields", "exportUsers", "social", "templates", "moveRecords", "signUpApproval", "community", "importHistory", "portalUsers", "managerDashboard", "googleAnalytics", "chat", "telephony", "featureConfig", "recycleBin", "im", "gamification", "permission", "privacySettings", "massReply", "massComment", "manageMarketplace", "localization", "shareSnippet", "pinnedConversations", "buttons" ]
+        "required" : [ "automation", "buttons", "chat", "community", "customerHappiness", "department", "email", "exportPortalUsers", "exportUsers", "featureConfig", "fetchAcrossDepartment", "gamification", "globalReports", "googleAnalytics", "im", "importHistory", "layouts", "localization", "manageAgents", "manageMarketplace", "managerDashboard", "massComment", "massReply", "moveRecords", "permission", "pinnedConversations", "portal", "portalUsers", "privacySettings", "rebranding", "recycleBin", "sandbox", "securitySettings", "shareSnippet", "signUpApproval", "social", "tabsAndFields", "teams", "telephony", "templates", "timeTracking", "webForm", "webhooks" ]
       },
       "agentsPermissionJson" : {
         "type" : [ "null", "object" ],
@@ -799,7 +811,7 @@
             "type" : [ "boolean", "null" ]
           }
         },
-        "required" : [ "overview", "viewAllFields", "edit", "create", "delete", "import" ]
+        "required" : [ "create", "delete", "edit", "import", "overview", "viewAllFields" ]
       },
       "accountsPermissionJson" : {
         "type" : [ "null", "object" ],
@@ -839,7 +851,7 @@
             "type" : [ "boolean", "null" ]
           }
         },
-        "required" : [ "view", "import", "edit", "create", "delete", "export", "manageOwnCustomViews", "shareOwnCustomViews", "editSharedCustomViews", "deleteSharedCustomViews", "reshareSharedCustomViews" ]
+        "required" : [ "create", "delete", "deleteSharedCustomViews", "edit", "editSharedCustomViews", "export", "import", "manageOwnCustomViews", "reshareSharedCustomViews", "shareOwnCustomViews", "view" ]
       },
       "timeEntryPermissionJson" : {
         "type" : [ "null", "object" ],
@@ -858,7 +870,7 @@
             "type" : [ "boolean", "null" ]
           }
         },
-        "required" : [ "view", "edit", "create", "delete" ]
+        "required" : [ "create", "delete", "edit", "view" ]
       },
       "contactsPermissionJson" : {
         "type" : [ "null", "object" ],
@@ -898,7 +910,7 @@
             "type" : [ "boolean", "null" ]
           }
         },
-        "required" : [ "view", "import", "edit", "create", "delete", "export", "manageOwnCustomViews", "shareOwnCustomViews", "editSharedCustomViews", "deleteSharedCustomViews", "reshareSharedCustomViews" ]
+        "required" : [ "create", "delete", "deleteSharedCustomViews", "edit", "editSharedCustomViews", "export", "import", "manageOwnCustomViews", "reshareSharedCustomViews", "shareOwnCustomViews", "view" ]
       },
       "activitiesPermissionJson" : {
         "type" : [ "null", "object" ],
@@ -920,7 +932,7 @@
             "type" : [ "boolean", "null" ]
           }
         },
-        "required" : [ "manageOwnCustomViews", "shareOwnCustomViews", "editSharedCustomViews", "deleteSharedCustomViews", "reshareSharedCustomViews" ]
+        "required" : [ "deleteSharedCustomViews", "editSharedCustomViews", "manageOwnCustomViews", "reshareSharedCustomViews", "shareOwnCustomViews" ]
       },
       "tasksPermissionJson" : {
         "type" : [ "null", "object" ],
@@ -960,7 +972,7 @@
             "type" : [ "boolean", "null" ]
           }
         },
-        "required" : [ "view", "import", "edit", "create", "delete", "export", "manageOwnCustomViews", "shareOwnCustomViews", "editSharedCustomViews", "deleteSharedCustomViews", "reshareSharedCustomViews" ]
+        "required" : [ "create", "delete", "deleteSharedCustomViews", "edit", "editSharedCustomViews", "export", "import", "manageOwnCustomViews", "reshareSharedCustomViews", "shareOwnCustomViews", "view" ]
       },
       "imPermissionJson" : {
         "type" : [ "null", "object" ],
@@ -979,7 +991,7 @@
             "type" : [ "boolean", "null" ]
           }
         },
-        "required" : [ "view", "edit", "create", "delete" ]
+        "required" : [ "create", "delete", "edit", "view" ]
       },
       "gcPermissionJson" : {
         "type" : [ "null", "object" ],
@@ -998,7 +1010,7 @@
             "type" : [ "boolean", "null" ]
           }
         },
-        "required" : [ "view", "edit", "create", "delete" ]
+        "required" : [ "create", "delete", "edit", "view" ]
       },
       "ziaPermissionJson" : {
         "type" : [ "null", "object" ],
@@ -1017,7 +1029,7 @@
             "type" : [ "boolean", "null" ]
           }
         },
-        "required" : [ "view", "edit", "create", "delete" ]
+        "required" : [ "create", "delete", "edit", "view" ]
       },
       "CommunityCommentPermissionJson" : {
         "type" : [ "null", "object" ],
@@ -1152,6 +1164,9 @@
           "events" : {
             "$ref" : "#/components/schemas/contactsPermissionJson"
           },
+          "courses" : {
+            "$ref" : "#/components/schemas/clientActionPermissionJson"
+          },
           "comments" : {
             "$ref" : "#/components/schemas/commentsPermissionJson"
           },
@@ -1204,19 +1219,19 @@
             "type" : "object",
             "properties" : {
               "view" : {
-                "type" : [ "boolean" ]
+                "type" : "boolean"
               },
               "edit" : {
-                "type" : [ "boolean" ]
+                "type" : "boolean"
               },
               "create" : {
-                "type" : [ "boolean" ]
+                "type" : "boolean"
               },
               "delete" : {
-                "type" : [ "boolean" ]
+                "type" : "boolean"
               },
               "export" : {
-                "type" : [ "boolean" ]
+                "type" : "boolean"
               },
               "manageOwnCustomViews" : {
                 "type" : [ "boolean", "null" ]
@@ -1234,7 +1249,7 @@
                 "type" : [ "boolean", "null" ]
               }
             },
-            "required" : [ "view", "edit", "create", "delete", "export", "manageOwnCustomViews", "shareOwnCustomViews", "editSharedCustomViews", "deleteSharedCustomViews", "reshareSharedCustomViews" ]
+            "required" : [ "create", "delete", "deleteSharedCustomViews", "edit", "editSharedCustomViews", "export", "manageOwnCustomViews", "reshareSharedCustomViews", "shareOwnCustomViews", "view" ]
           },
           "clientEvents" : {
             "$ref" : "#/components/schemas/clientActionPermissionJson"
@@ -1261,7 +1276,7 @@
             "$ref" : "#/components/schemas/clientActionPermissionJson"
           }
         },
-        "required" : [ "crmInteg", "financeInteg", "reports", "tickets", "comments", "social", "mobileapp", "contracts", "community", "products", "kbCategory", "setup", "agents", "accounts", "timeEntry", "contacts", "tasks", "calls", "events", "im", "gc", "zia", "CommunityComment", "CommunityTopic", "radar", "activities", "clientEvents", "componentMapping", "eventMapping", "componentEventMappingAssociation", "clientActionConditions", "clientAction", "clientActionModuleAssociation", "clientActionLocationAssociation" ]
+        "required" : [ "CommunityComment", "CommunityTopic", "accounts", "activities", "agents", "calls", "clientAction", "clientActionConditions", "clientActionLocationAssociation", "clientActionModuleAssociation", "clientEvents", "comments", "community", "componentEventMappingAssociation", "componentMapping", "contacts", "contracts", "crmInteg", "eventMapping", "events", "financeInteg", "gc", "im", "kbCategory", "mobileapp", "products", "radar", "reports", "setup", "social", "tasks", "tickets", "timeEntry", "zia" ]
       },
       "commonProfileResponse" : {
         "type" : [ "null", "object" ],
@@ -1298,7 +1313,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "default", "name", "permissions", "description", "isVisible", "type", "id" ]
+        "required" : [ "default", "description", "id", "isVisible", "name", "permissions", "type" ]
       },
       "data" : {
         "type" : [ "null", "array" ],
@@ -1347,7 +1362,7 @@
             "type" : [ "boolean", "null" ]
           }
         },
-        "required" : [ "view", "reshareSharedCustomViews", "edit", "deleteSharedCustomViews", "shareOwnCustomViews", "create", "manageOwnCustomViews", "editSharedCustomViews", "delete", "export" ]
+        "required" : [ "create", "delete", "deleteSharedCustomViews", "edit", "editSharedCustomViews", "export", "manageOwnCustomViews", "reshareSharedCustomViews", "shareOwnCustomViews", "view" ]
       }
     },
     "responses" : {
@@ -1390,7 +1405,7 @@
                   "minLength" : 0
                 }
               },
-              "required" : [ "default", "name", "permissions", "description", "isVisible", "type", "id" ]
+              "required" : [ "default", "description", "id", "isVisible", "name", "permissions", "type" ]
             },
             "examples" : {
               "Valid responses Definitions" : {
@@ -3308,7 +3323,7 @@
                 "additionalProperties" : false,
                 "properties" : {
                   "default" : {
-                    "type" : [ "boolean" ]
+                    "type" : "boolean"
                   },
                   "permissions" : {
                     "$ref" : "#/components/schemas/commonPermissionJson"
@@ -3338,7 +3353,7 @@
                     "minLength" : 0
                   }
                 },
-                "required" : [ "default", "name", "permissions", "description", "isVisible", "type", "id" ]
+                "required" : [ "default", "description", "id", "isVisible", "name", "permissions", "type" ]
               }, {
                 "type" : [ "null", "object" ],
                 "additionalProperties" : false,
@@ -3618,7 +3633,8 @@
                     "profileId" : "6000000011303",
                     "emailId" : "john@zylker.com",
                     "id" : "7000000013328",
-                    "zuid" : "437793"
+                    "zuid" : "437793",
+                    "isZiaAgent" : false
                   }, {
                     "firstName" : "Steve",
                     "lastName" : "Kyle",
@@ -3627,7 +3643,8 @@
                     "profileId" : "6000000011303",
                     "emailId" : "kyle@zylker.com",
                     "id" : "7000000012958",
-                    "zuid" : "5625416"
+                    "zuid" : "5625416",
+                    "isZiaAgent" : false
                   } ]
                 }
               }
@@ -3640,23 +3657,33 @@
       "default" : {
         "name" : "default",
         "in" : "query",
+        "description" : " Key that denotes whether the profiles must be default profiles or custom profiles",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
-          "type" : [ "boolean", "null" ]
+          "type" : [ "boolean", "null" ],
+          "description" : " Key that denotes whether the profiles must be default profiles or custom profiles"
         }
       },
       "visible" : {
         "name" : "visible",
         "in" : "query",
+        "description" : "Key that filters profiles according to their visibility in the UI",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
-          "type" : [ "boolean", "null" ]
+          "type" : [ "boolean", "null" ],
+          "description" : "Key that filters profiles according to their visibility in the UI"
         }
       },
       "profileId" : {
         "name" : "profileId",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -3769,8 +3796,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

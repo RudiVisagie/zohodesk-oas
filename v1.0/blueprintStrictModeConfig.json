@@ -43,7 +43,7 @@
             "$ref" : "./blueprintStrictModeConfig.json#/components/schemas/actionsArray"
           }
         },
-        "required" : [ "strictModeType", "actions", "fields" ]
+        "required" : [ "actions", "fields", "strictModeType" ]
       },
       "fieldIdsArray" : {
         "type" : [ "null", "array" ],
@@ -78,8 +78,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

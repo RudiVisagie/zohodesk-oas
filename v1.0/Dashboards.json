@@ -195,7 +195,7 @@
                   "type" : [ "boolean", "null" ]
                 }
               },
-              "required" : [ "dashboardUIUrl", "reactNiceUrl", "id", "isCustomizable", "name", "displayLabel", "description", "dashboardFolder", "isSystemGenerated", "isEditable", "isDefault", "isFavorite", "modifiedBy", "modifiedTime", "lastAccessedBy", "lastAccessedTime" ]
+              "required" : [ "dashboardFolder", "dashboardUIUrl", "description", "displayLabel", "id", "isCustomizable", "isDefault", "isEditable", "isFavorite", "isSystemGenerated", "lastAccessedBy", "lastAccessedTime", "modifiedBy", "modifiedTime", "name", "reactNiceUrl" ]
             },
             "examples" : {
               "Valid responses Definitions" : {
@@ -244,6 +244,8 @@
         "name" : "id",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -255,11 +257,14 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "jwt-oauth" : {
         "$ref" : "./Common.json#/components/securitySchemes/jwt-oauth"
       },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

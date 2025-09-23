@@ -64,7 +64,7 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "description", "createdBy", "modifiedBy", "name", "id", "categoryId", "permalink", "createdTime", "modifiedTime", "locale" ]
+        "required" : [ "categoryId", "createdBy", "createdTime", "description", "id", "locale", "modifiedBy", "modifiedTime", "name", "permalink" ]
       },
       "addRootTranslationJson" : {
         "type" : [ "null", "object" ],
@@ -89,15 +89,18 @@
             "pattern" : "([a-zA-Z]{2,4}([-_][a-zA-Z]{2})?)"
           }
         },
-        "required" : [ "description", "name", "locale" ]
+        "required" : [ "description", "locale", "name" ]
       }
     },
     "securitySchemes" : {
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

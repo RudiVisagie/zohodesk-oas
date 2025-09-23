@@ -14,10 +14,14 @@
         "parameters" : [ {
           "name" : "departmentId",
           "in" : "query",
+          "description" : "Department Id",
           "required" : true,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
+            "description" : "Department Id",
             "pattern" : "([0-9]+)"
           }
         }, {
@@ -90,7 +94,7 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "photoURL", "name", "id", "zuid" ]
+        "required" : [ "id", "name", "photoURL", "zuid" ]
       },
       "actorArray" : {
         "type" : [ "null", "array" ],
@@ -111,7 +115,7 @@
             "$ref" : "./RoutingPreference.json#/components/schemas/actorArray"
           }
         },
-        "required" : [ "customThreshold", "agents" ]
+        "required" : [ "agents", "customThreshold" ]
       },
       "customThresholdVsAgentsList" : {
         "type" : [ "null", "array" ],
@@ -126,7 +130,6 @@
           "status" : {
             "type" : [ "string", "null" ],
             "enum" : [ "INACTIVE", "ACTIVE", null ],
-            "maxLength" : "100",
             "minLength" : 0
           },
           "intervalInMinutes" : {
@@ -188,7 +191,7 @@
                   "minLength" : 0
                 }
               },
-              "required" : [ "assignBacklog", "assignToOfflineAgents", "thresholdLimit", "backLogLimit", "isThresholdEnabled", "departmentId", "assignBacklogsBy", "freshTicketAssignMode" ]
+              "required" : [ "assignBacklog", "assignBacklogsBy", "assignToOfflineAgents", "backLogLimit", "departmentId", "freshTicketAssignMode", "isThresholdEnabled", "thresholdLimit" ]
             },
             "examples" : {
               "Valid responses Definitions" : {
@@ -263,7 +266,7 @@
                   "type" : [ "boolean", "null" ]
                 }
               },
-              "required" : [ "assignBacklog", "assignToOfflineAgents", "thresholdLimit", "backLogLimit", "isThresholdEnabled", "departmentId", "assignBacklogsBy", "freshTicketAssignMode", "isCustomThresholdEnabled", "customThresholdVsAgents", "isImmediateAssignmentEnabled" ]
+              "required" : [ "assignBacklog", "assignBacklogsBy", "assignToOfflineAgents", "backLogLimit", "customThresholdVsAgents", "departmentId", "freshTicketAssignMode", "isCustomThresholdEnabled", "isImmediateAssignmentEnabled", "isThresholdEnabled", "thresholdLimit" ]
             },
             "examples" : {
               "Valid responses Definitions" : {
@@ -320,9 +323,9 @@
                 },
                 "assignBacklogsBy" : {
                   "type" : [ "string", "null" ],
+                  "enum" : [ "DUEDATE", "CREATEDTIME" ],
                   "maxLength" : 100,
-                  "minLength" : 0,
-                  "enum" : [ "DUEDATE", "CREATEDTIME" ]
+                  "minLength" : 0
                 },
                 "freshTicketAssignMode" : {
                   "type" : [ "string", "null" ],
@@ -382,8 +385,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

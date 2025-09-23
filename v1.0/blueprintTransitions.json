@@ -125,7 +125,7 @@
             "pattern" : "NO_SHARING|READ_ONLY|READ_WRITE|RESTRICTED_ACCESS"
           }
         },
-        "required" : [ "department", "agentIds", "teams", "departmentId", "teamIds", "agents", "deptSharingType" ]
+        "required" : [ "agentIds", "agents", "department", "departmentId", "deptSharingType", "teamIds", "teams" ]
       },
       "ownersArrayForGetAppliedBlueprintDetails" : {
         "type" : [ "null", "array" ],
@@ -176,7 +176,7 @@
             "type" : [ "boolean", "null" ]
           }
         },
-        "required" : [ "fromState", "toState", "isAutoTransition", "name", "id", "canUserPerformTransition", "isCriteriaSatisfied", "owners", "criteria" ]
+        "required" : [ "canUserPerformTransition", "criteria", "fromState", "id", "isAutoTransition", "isCriteriaSatisfied", "name", "owners", "toState" ]
       },
       "transitionsArrayForGetAppliedBlueprintDetails" : {
         "type" : [ "null", "array" ],
@@ -198,7 +198,7 @@
             "$ref" : "./blueprintStates.json#/components/schemas/teamIdsArray"
           }
         },
-        "required" : [ "agentIds", "teamIds", "otherRecpts" ]
+        "required" : [ "agentIds", "otherRecpts", "teamIds" ]
       },
       "accessorsObject" : {
         "type" : [ "null", "object" ],
@@ -233,7 +233,7 @@
             "pattern" : "READ_WRITE|READ_ONLY|RESTRICTED_ACCESS"
           }
         },
-        "required" : [ "departmentId", "sharingType", "accessors" ]
+        "required" : [ "accessors", "departmentId", "sharingType" ]
       },
       "sharedDeptAccessorsArray" : {
         "type" : [ "null", "array" ],
@@ -272,7 +272,7 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "criteria", "actionId" ]
+        "required" : [ "actionId", "criteria" ]
       },
       "beforeObjectForResponse" : {
         "type" : [ "null", "object" ],
@@ -284,8 +284,7 @@
           "criteriaDetails" : {
             "$ref" : "./blueprintTransitions.json#/components/schemas/criteriaDetailsObjectForResponse"
           }
-        },
-        "required" : [ ]
+        }
       },
       "commonStatesArray" : {
         "type" : [ "null", "array" ],
@@ -311,7 +310,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "message", "actionId" ]
+        "required" : [ "actionId", "message" ]
       },
       "fieldUpdatesObject" : {
         "type" : [ "null", "object" ],
@@ -332,7 +331,7 @@
             "pattern" : "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])*"
           }
         },
-        "required" : [ "fieldId", "errorMsg" ]
+        "required" : [ "errorMsg", "fieldId" ]
       },
       "fieldUpdatesObjectsObjForResponse" : {
         "type" : [ "null", "object" ],
@@ -350,7 +349,7 @@
             "type" : [ "boolean", "null" ]
           }
         },
-        "required" : [ "fieldUpdates", "isMandatory", "actionId" ]
+        "required" : [ "actionId", "fieldUpdates", "isMandatory" ]
       },
       "otherActionsObjectForResponse" : {
         "type" : [ "null", "object" ],
@@ -372,7 +371,7 @@
             "type" : [ "boolean", "null" ]
           }
         },
-        "required" : [ "otherActions", "isMandatory", "actionId" ]
+        "required" : [ "actionId", "isMandatory", "otherActions" ]
       },
       "duringArrayForResponse" : {
         "type" : [ "null", "array" ],
@@ -494,8 +493,7 @@
           "alert" : {
             "$ref" : "./blueprintTransitions.json#/components/schemas/alertObjectForResponse"
           }
-        },
-        "required" : [ ]
+        }
       },
       "autoTransitionActionsObject" : {
         "type" : [ "null", "object" ],
@@ -515,8 +513,7 @@
             "minLength" : 1,
             "pattern" : "REPLY_ALL|REPLY_PRIVATE|REPLY_PUBLIC"
           }
-        },
-        "required" : [ ]
+        }
       },
       "transitionsObjectForResponse" : {
         "type" : [ "null", "object" ],
@@ -561,7 +558,7 @@
             "type" : [ "boolean", "null" ]
           }
         },
-        "required" : [ "isAutoTransition", "name", "description", "id", "isCommonTransition", "before", "commonStates", "during", "after", "autoTransitionActions" ]
+        "required" : [ "after", "autoTransitionActions", "before", "commonStates", "description", "during", "id", "isAutoTransition", "isCommonTransition", "name" ]
       },
       "transitionsArrayForResponse" : {
         "type" : [ "null", "array" ],
@@ -603,7 +600,7 @@
             "$ref" : "./blueprintTransitions.json#/components/schemas/criteriaDetailsObject"
           }
         },
-        "required" : [ "criteriaDetails", "accessors" ]
+        "required" : [ "accessors", "criteriaDetails" ]
       },
       "messageObject" : {
         "type" : [ "null", "object" ],
@@ -628,7 +625,7 @@
             "type" : [ "boolean", "null" ]
           }
         },
-        "required" : [ "isMandatory", "fieldUpdates" ]
+        "required" : [ "fieldUpdates", "isMandatory" ]
       },
       "otherActionsObject" : {
         "type" : [ "null", "object" ],
@@ -645,7 +642,7 @@
             "type" : [ "boolean", "null" ]
           }
         },
-        "required" : [ "otherActions", "isMandatory" ]
+        "required" : [ "isMandatory", "otherActions" ]
       },
       "duringArray" : {
         "type" : [ "null", "array" ],
@@ -716,7 +713,7 @@
             "$ref" : "./blueprintTransitions.json#/components/schemas/alertObject"
           }
         },
-        "required" : [ "alert", "task", "fieldUpdate", "customFunction" ]
+        "required" : [ "alert", "customFunction", "fieldUpdate", "task" ]
       },
       "transitionsObject" : {
         "type" : [ "null", "object" ],
@@ -756,7 +753,7 @@
             "type" : [ "boolean", "null" ]
           }
         },
-        "required" : [ "isAutoTransition", "before", "name", "description", "commonStates", "during", "after", "autoTransitionActions", "isCommonTransition" ]
+        "required" : [ "after", "autoTransitionActions", "before", "commonStates", "description", "during", "isAutoTransition", "isCommonTransition", "name" ]
       },
       "transitionsArray" : {
         "type" : [ "null", "array" ],
@@ -782,7 +779,10 @@
       "attachment_id" : {
         "name" : "attachment_id",
         "in" : "path",
+        "description" : "",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -793,7 +793,10 @@
       "ticket_id" : {
         "name" : "ticket_id",
         "in" : "path",
+        "description" : "",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -804,7 +807,10 @@
       "transition_id" : {
         "name" : "transition_id",
         "in" : "path",
+        "description" : "",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -817,8 +823,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

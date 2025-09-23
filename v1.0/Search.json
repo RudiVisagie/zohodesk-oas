@@ -22,17 +22,25 @@
         }, {
           "name" : "channel",
           "in" : "query",
+          "description" : "The channel through which the ticket was received !@exact match@! !@empty check@! !@not empty check@!",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "The channel through which the ticket was received !@exact match@! !@empty check@! !@not empty check@!",
             "x-dynamic-enum" : true
           }
         }, {
           "name" : "customerResponseTimeRange",
           "in" : "query",
+          "description" : "Key that filters tickets in which customer responses were recorded in a particular period of time. !Enter the from and to dates in the ISO date format of yyyy-MM-ddThh:mm:ss.SSSZ;! !For example,! customerResponseTimeRange=2017-11-05T00:00:00.000Z,2018-09-05T23:59:00.000Z2017-11-05T13:15:30.000Z,2018-09-05T13:15:30.000Z",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Key that filters tickets in which customer responses were recorded in a particular period of time. !Enter the from and to dates in the ISO date format of yyyy-MM-ddThh:mm:ss.SSSZ;! !For example,! customerResponseTimeRange=2017-11-05T00:00:00.000Z,2018-09-05T23:59:00.000Z2017-11-05T13:15:30.000Z,2018-09-05T13:15:30.000Z",
             "maxLength" : 100,
             "minLength" : 0,
             "pattern" : "(((19|20)\\d\\d)[-/.]{1}(0?[1-9]|1[012])[-/.]{1}(0?[1-9]|[12][0-9]|3[01])(T)([01]?[0-9]|2[0-3]):[0-5]?[0-9]:[0-5]?[0-9]([/.][\\d]{0,3})?(Z)),(((19|20)\\d\\d)[-/.]{1}(0?[1-9]|1[012])[-/.]{1}(0?[1-9]|[12][0-9]|3[01])(T)([01]?[0-9]|2[0-3]):[0-5]?[0-9]:[0-5]?[0-9]([/.][\\d]{0,3})?(Z))|null"
@@ -40,9 +48,13 @@
         }, {
           "name" : "description",
           "in" : "query",
+          "description" : "Description of the ticket !@wildcard search@!",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Description of the ticket !@wildcard search@!",
             "maxLength" : 65535,
             "minLength" : 0
           }
@@ -59,9 +71,13 @@
         }, {
           "name" : "sortBy",
           "in" : "query",
+          "description" : "SortBy can be: !@relevance@,! !@modifiedTime@,! !@createdTime@,!  !@customerResponseTime@! To specify sorting order, use as given below: !For descending order: sortBy=@-@modifiedTime! !For ascending order: sortBy=modifiedTime!",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "SortBy can be: !@relevance@,! !@modifiedTime@,! !@createdTime@,!  !@customerResponseTime@! To specify sorting order, use as given below: !For descending order: sortBy=@-@modifiedTime! !For ascending order: sortBy=modifiedTime!",
             "enum" : [ "relevance", "modifiedTime", "createdTime", "customerResponseTime" ],
             "maxLength" : 100,
             "minLength" : 0
@@ -71,9 +87,13 @@
         }, {
           "name" : "tag",
           "in" : "query",
+          "description" : "The tag associated with the ticket !@wildcard search@! !@empty check@! !@not empty check@!",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "The tag associated with the ticket !@wildcard search@! !@empty check@! !@not empty check@!",
             "maxLength" : 100,
             "minLength" : 3,
             "pattern" : "([0-9a-zA-Z_\\-\\*\\.\\$@\\?\\:\\/\\!\\P{InBasicLatin}\\s()]{3,}|\\$\\{(?i)(Empty|NotEmpty)\\})"
@@ -85,9 +105,13 @@
         }, {
           "name" : "contactName",
           "in" : "query",
+          "description" : "The name of the contact who raised the ticket !@wildcard search@!",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "The name of the contact who raised the ticket !@wildcard search@!",
             "maxLength" : 200,
             "minLength" : 0
           }
@@ -104,9 +128,13 @@
         }, {
           "name" : "category",
           "in" : "query",
+          "description" : "The category of the ticket !@wildcard search@! !@empty check@! !@not empty check@!",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "The category of the ticket !@wildcard search@! !@empty check@! !@not empty check@!",
             "x-dynamic-enum" : true
           }
         }, {
@@ -146,9 +174,13 @@
         }, {
           "name" : "sortBy",
           "in" : "query",
+          "description" : "SortBy can be: !@relevance@,!  !@modifiedTime@,!  !@createdTime@! To specify sorting order, use as given below: !For descending order: sortBy=@-@modifiedTime! !For ascending order: sortBy=modifiedTime!",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "SortBy can be: !@relevance@,!  !@modifiedTime@,!  !@createdTime@! To specify sorting order, use as given below: !For descending order: sortBy=@-@modifiedTime! !For ascending order: sortBy=modifiedTime!",
             "enum" : [ "relevance", "modifiedTime", "createdTime" ],
             "maxLength" : 100,
             "minLength" : 0
@@ -161,6 +193,8 @@
           "name" : "moduleApiName",
           "in" : "path",
           "required" : true,
+          "style" : "simple",
+          "explode" : false,
           "schema" : {
             "type" : [ "string", "null" ],
             "maxLength" : 100,
@@ -216,9 +250,13 @@
         }, {
           "name" : "sortBy",
           "in" : "query",
+          "description" : "SortBy can be: !@relevance@,!  !@modifiedTime@,!  !@createdTime@! To specify sorting order, use as given below: !For descending order: sortBy=@-@modifiedTime! !For ascending order: sortBy=modifiedTime!",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "SortBy can be: !@relevance@,!  !@modifiedTime@,!  !@createdTime@! To specify sorting order, use as given below: !For descending order: sortBy=@-@modifiedTime! !For ascending order: sortBy=modifiedTime!",
             "enum" : [ "relevance", "modifiedTime", "createdTime" ],
             "maxLength" : 100,
             "minLength" : 0
@@ -266,9 +304,13 @@
         }, {
           "name" : "sortBy",
           "in" : "query",
+          "description" : "SortBy can be: !@relevance@,!  !@modifiedTime@,!  !@createdTime@,!  !@accountName@! To specify sorting order, use as given below: !For descending order: sortBy=@-@modifiedTime! !For ascending order: sortBy=modifiedTime!",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "SortBy can be: !@relevance@,!  !@modifiedTime@,!  !@createdTime@,!  !@accountName@! To specify sorting order, use as given below: !For descending order: sortBy=@-@modifiedTime! !For ascending order: sortBy=modifiedTime!",
             "enum" : [ "relevance", "modifiedTime", "createdTime", "accountName" ],
             "maxLength" : 100,
             "minLength" : 0
@@ -277,8 +319,6 @@
           "$ref" : "#/components/parameters/id"
         }, {
           "$ref" : "#/components/parameters/_all"
-        }, {
-          "$ref" : "#/components/parameters/startsWith"
         }, {
           "$ref" : "./Common.json#/components/parameters/orgId"
         } ],
@@ -318,9 +358,13 @@
         }, {
           "name" : "sortBy",
           "in" : "query",
+          "description" : "SortBy can be: !@relevance@,!  !@modifiedTime@,!  !@createdTime@! To specify sorting order, use as given below: !For descending order: sortBy=@-@modifiedTime! !For ascending order: sortBy=modifiedTime!",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "SortBy can be: !@relevance@,!  !@modifiedTime@,!  !@createdTime@! To specify sorting order, use as given below: !For descending order: sortBy=@-@modifiedTime! !For ascending order: sortBy=modifiedTime!",
             "enum" : [ "relevance", "modifiedTime", "createdTime" ],
             "maxLength" : 100,
             "minLength" : 0
@@ -330,19 +374,27 @@
         }, {
           "name" : "title",
           "in" : "query",
+          "description" : "title of the help article !@wildcard search@!",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "title of the help article !@wildcard search@!",
             "maxLength" : 500,
             "minLength" : 0
           }
         }, {
           "name" : "categoryId",
           "in" : "query",
+          "description" : "ID of the Category ",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
+            "description" : "ID of the Category ",
             "pattern" : "([0-9]+)"
           }
         }, {
@@ -388,9 +440,13 @@
         }, {
           "name" : "productCode",
           "in" : "query",
+          "description" : "Code of the product !@wildcard search@! !@empty check@! !@not empty check@!",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Code of the product !@wildcard search@! !@empty check@! !@not empty check@!",
             "maxLength" : 100,
             "minLength" : 3,
             "pattern" : "[0-9a-zA-Z\\-\\.\\$@\\?\\:\\'\\/\\!\\P{InBasicLatin}\\s]{4,}"
@@ -404,17 +460,19 @@
         }, {
           "name" : "sortBy",
           "in" : "query",
+          "description" : "SortBy can be: !@relevance@,!  !@modifiedTime@,!  !@createdTime@,!  !@productName@! To specify sorting order, use as given below: !For descending order: sortBy=@-@modifiedTime! !For ascending order: sortBy=modifiedTime!",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "SortBy can be: !@relevance@,!  !@modifiedTime@,!  !@createdTime@,!  !@productName@! To specify sorting order, use as given below: !For descending order: sortBy=@-@modifiedTime! !For ascending order: sortBy=modifiedTime!",
             "enum" : [ "relevance", "modifiedTime", "createdTime", "productName" ],
             "maxLength" : 100,
             "minLength" : 0
           }
         }, {
           "$ref" : "#/components/parameters/id"
-        }, {
-          "$ref" : "#/components/parameters/startsWith"
         }, {
           "$ref" : "./Common.json#/components/parameters/orgId"
         } ],
@@ -444,18 +502,26 @@
         "parameters" : [ {
           "name" : "lastName",
           "in" : "query",
+          "description" : "Last name of the contact !@wildcard search@!",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Last name of the contact !@wildcard search@!",
             "maxLength" : 200,
             "minLength" : 0
           }
         }, {
           "name" : "firstName",
           "in" : "query",
+          "description" : "First name of the contact !@wildcard search@! !@empty check@! !@not empty check@!",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "First name of the contact !@wildcard search@! !@empty check@! !@not empty check@!",
             "maxLength" : 40,
             "minLength" : 0
           }
@@ -468,9 +534,13 @@
         }, {
           "name" : "fullName",
           "in" : "query",
+          "description" : "Full name of the contact !@wildcard search@!",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Full name of the contact !@wildcard search@!",
             "maxLength" : 200,
             "minLength" : 0
           }
@@ -479,9 +549,13 @@
         }, {
           "name" : "sortBy",
           "in" : "query",
+          "description" : "SortBy can be: !@relevance@,!  !@modifiedTime@,!  !@createdTime@,!  !@lastName@,!  !@firstName@! To specify sorting order, use as given below: !For descending order: sortBy=@-@modifiedTime! !For ascending order: sortBy=modifiedTime!",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "SortBy can be: !@relevance@,!  !@modifiedTime@,!  !@createdTime@,!  !@lastName@,!  !@firstName@! To specify sorting order, use as given below: !For descending order: sortBy=@-@modifiedTime! !For ascending order: sortBy=modifiedTime!",
             "enum" : [ "relevance", "modifiedTime", "createdTime", "lastName", "firstName" ],
             "maxLength" : 100,
             "minLength" : 0
@@ -541,9 +615,13 @@
         }, {
           "name" : "sortBy",
           "in" : "query",
+          "description" : "SortBy can be: !@relevance@,!  !@modifiedTime@,!  !@createdTime@! To specify sorting order, use as given below: !For descending order: sortBy=@-@modifiedTime! !For ascending order: sortBy=modifiedTime!",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "SortBy can be: !@relevance@,!  !@modifiedTime@,!  !@createdTime@! To specify sorting order, use as given below: !For descending order: sortBy=@-@modifiedTime! !For ascending order: sortBy=modifiedTime!",
             "enum" : [ "relevance", "modifiedTime", "createdTime" ],
             "maxLength" : 100,
             "minLength" : 0
@@ -581,18 +659,26 @@
         "parameters" : [ {
           "name" : "searchStr",
           "in" : "query",
+          "description" : "Keyword or phrase to search",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Keyword or phrase to search",
             "maxLength" : 100,
             "minLength" : 0
           }
         }, {
           "name" : "module",
           "in" : "query",
+          "description" : "Module to search in: @tickets@, @accounts@, @contacts@ or @tasks@. The default response includes all modules.",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Module to search in: @tickets@, @accounts@, @contacts@ or @tasks@. The default response includes all modules.",
             "enum" : [ "tickets" ],
             "maxLength" : 100,
             "minLength" : 0
@@ -606,9 +692,13 @@
         }, {
           "name" : "sortBy",
           "in" : "query",
+          "description" : "Sort by a specific attribute: @relevance@ or @modifiedTime@",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Sort by a specific attribute: @relevance@ or @modifiedTime@",
             "enum" : [ "relevance", "modifiedTime" ],
             "maxLength" : 100,
             "minLength" : 0
@@ -662,9 +752,13 @@
         }, {
           "name" : "sortBy",
           "in" : "query",
+          "description" : "SortBy can be: !@relevance@,!  !@modifiedTime@,!  !@createdTime@! To specify sorting order, use as given below: !For descending order: sortBy=@-@modifiedTime! !For ascending order: sortBy=modifiedTime!",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "SortBy can be: !@relevance@,!  !@modifiedTime@,!  !@createdTime@! To specify sorting order, use as given below: !For descending order: sortBy=@-@modifiedTime! !For ascending order: sortBy=modifiedTime!",
             "enum" : [ "relevance", "modifiedTime", "createdTime" ],
             "maxLength" : 100,
             "minLength" : 0
@@ -722,9 +816,13 @@
         }, {
           "name" : "sortBy",
           "in" : "query",
+          "description" : "SortBy can be: !@relevance@,!  !@modifiedTime@,!  !@createdTime@! To specify sorting order, use as given below: !For descending order: sortBy=@-@modifiedTime! !For ascending order: sortBy=modifiedTime!",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "SortBy can be: !@relevance@,!  !@modifiedTime@,!  !@createdTime@! To specify sorting order, use as given below: !For descending order: sortBy=@-@modifiedTime! !For ascending order: sortBy=modifiedTime!",
             "enum" : [ "relevance", "modifiedTime", "createdTime" ],
             "maxLength" : 100,
             "minLength" : 0
@@ -777,7 +875,7 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "id", "accountName", "website" ]
+        "required" : [ "accountName", "id", "website" ]
       },
       "ticketContactFields" : {
         "type" : [ "null", "object" ],
@@ -824,7 +922,7 @@
             "$ref" : "./Search.json#/components/schemas/subModuleAccountFields"
           }
         },
-        "required" : [ "id", "lastName", "firstName", "phone", "mobile", "email", "account", "type" ]
+        "required" : [ "account", "email", "firstName", "id", "lastName", "mobile", "phone", "type" ]
       },
       "lastThread" : {
         "type" : [ "null", "object" ],
@@ -847,7 +945,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "channel", "isDraft", "isForward", "direction" ]
+        "required" : [ "channel", "direction", "isDraft", "isForward" ]
       },
       "assigneeFields" : {
         "type" : [ "null", "object" ],
@@ -886,7 +984,7 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "firstName", "photoURL", "lastName", "id", "emailId", "zuid" ]
+        "required" : [ "emailId", "firstName", "id", "lastName", "photoURL", "zuid" ]
       },
       "departmentFields" : {
         "type" : [ "null", "object" ],
@@ -928,7 +1026,7 @@
             "pattern" : "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
           }
         },
-        "required" : [ "id", "name", "logoUrl" ]
+        "required" : [ "id", "logoUrl", "name" ]
       },
       "subModuleProductFields" : {
         "type" : [ "null", "object" ],
@@ -1218,7 +1316,7 @@
             "x-dynamic-enum" : true
           }
         },
-        "required" : [ "id", "ticketNumber", "subject", "email", "phone", "status", "createdTime", "channel", "priority", "dueDate", "webUrl", "contactId", "accountId", "contact", "productId", "departmentId", "threadCount", "assigneeId", "lastThread", "commentCount", "closedTime", "customerResponseTime", "teamId", "sharedDepartments", "statusType", "isOverDue", "customFields", "cf", "onholdTime", "isRead", "assignee", "department", "team", "category", "classification", "description", "modifiedBy", "modifiedTime", "resolution", "responseDueDate", "subCategory", "createdBy", "product", "isSpam", "isOverDue", "isEscalated", "secondaryContacts", "layoutId", "isArchived", "language", "entitySkills", "slaId", "childTicketCount" ]
+        "required" : [ "accountId", "assignee", "assigneeId", "category", "cf", "channel", "childTicketCount", "classification", "closedTime", "commentCount", "contact", "contactId", "createdBy", "createdTime", "customFields", "customerResponseTime", "department", "departmentId", "description", "dueDate", "email", "entitySkills", "id", "isArchived", "isEscalated", "isOverDue", "isOverDue", "isRead", "isSpam", "language", "lastThread", "layoutId", "modifiedBy", "modifiedTime", "onholdTime", "phone", "priority", "product", "productId", "resolution", "responseDueDate", "secondaryContacts", "sharedDepartments", "slaId", "status", "statusType", "subCategory", "subject", "team", "teamId", "threadCount", "ticketNumber", "webUrl" ]
       },
       "searchTicketsData" : {
         "type" : [ "null", "array" ],
@@ -1277,7 +1375,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "id", "firstName", "lastName", "secId", "phone", "mobile", "accountId", "email", "isSpam" ]
+        "required" : [ "accountId", "email", "firstName", "id", "isSpam", "lastName", "mobile", "phone", "secId" ]
       },
       "activityModuleTicketFields" : {
         "type" : [ "null", "object" ],
@@ -1356,7 +1454,7 @@
             "x-dynamic-enum" : true
           }
         },
-        "required" : [ "id", "secId", "ticketNumber", "subject", "assignee", "teamId", "dueDate", "status", "phone", "contact", "closedTime", "channel", "createdTime", "team", "isArchived", "isSpam" ]
+        "required" : [ "assignee", "channel", "closedTime", "contact", "createdTime", "dueDate", "id", "isArchived", "isSpam", "phone", "secId", "status", "subject", "team", "teamId", "ticketNumber" ]
       },
       "searchCallResponseFields" : {
         "type" : [ "null", "object" ],
@@ -1520,7 +1618,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "modifiedTime", "reminder", "ticket", "contactId", "customFields", "cf", "subject", "completedTime", "departmentId", "creatorId", "description", "ownerId", "priority", "duration", "isCommented", "contact", "createdTime", "startTime", "assignee", "id", "department", "ticketId", "direction", "status", "modifiedBy", "activityType", "statusType", "webUrl", "layoutId" ]
+        "required" : [ "activityType", "assignee", "cf", "completedTime", "contact", "contactId", "createdTime", "creatorId", "customFields", "department", "departmentId", "description", "direction", "duration", "id", "isCommented", "layoutId", "modifiedBy", "modifiedTime", "ownerId", "priority", "reminder", "startTime", "status", "statusType", "subject", "ticket", "ticketId", "webUrl" ]
       },
       "searchCallsData" : {
         "type" : [ "null", "array" ],
@@ -1594,7 +1692,7 @@
             "pattern" : "^[a-zA-Z0-9\\_]([a-zA-Z0-9\\_\\+\\-\\.\\'\\&\\~]*)@(?=.{4,256}$)(([a-zA-Z0-9]+)(([\\-\\_]*[a-zA-Z0-9])*)[\\.])+[a-zA-Z]{2,22}$"
           }
         },
-        "required" : [ "id", "accountName", "website", "email", "phone", "webUrl", "cf", "customFields", "owner" ]
+        "required" : [ "accountName", "cf", "customFields", "email", "id", "owner", "phone", "webUrl", "website" ]
       },
       "searchAccountResponseFields" : {
         "additionalProperties" : false,
@@ -1678,7 +1776,7 @@
               "pattern" : "[0-9a-zA-Z_\\+\\-\\.\\(\\)\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s]+"
             }
           },
-          "required" : [ "description", "industry", "annualrevenue", "state", "fax", "annualrevenue", "city", "code", "country", "createdTime", "modifiedTime", "ownerId", "street", "owner", "layoutId" ]
+          "required" : [ "annualrevenue", "annualrevenue", "city", "code", "country", "createdTime", "description", "fax", "industry", "layoutId", "modifiedTime", "owner", "ownerId", "state", "street" ]
         } ]
       },
       "searchAccountsData" : {
@@ -1794,7 +1892,7 @@
             "$ref" : "./Search.json#/components/schemas/subModuleAccountFields"
           }
         },
-        "required" : [ "lastName", "firstName", "email", "phone", "mobile", "id", "accountId", "account", "ownerId", "photoURL", "type", "secondaryEmail", "customerHappiness", "webUrl", "zohoCRMContact", "cf", "customFields", "owner" ]
+        "required" : [ "account", "accountId", "cf", "customFields", "customerHappiness", "email", "firstName", "id", "lastName", "mobile", "owner", "ownerId", "phone", "photoURL", "secondaryEmail", "type", "webUrl", "zohoCRMContact" ]
       },
       "searchContactResponseFields" : {
         "additionalProperties" : false,
@@ -1874,7 +1972,7 @@
               "minLength" : 0
             }
           },
-          "required" : [ "city", "country", "createdTime", "description", "facebook", "isEndUser", "modifiedTime", "state", "street", "title", "twitter", "zip", "owner", "layoutId" ]
+          "required" : [ "city", "country", "createdTime", "description", "facebook", "isEndUser", "layoutId", "modifiedTime", "owner", "state", "street", "title", "twitter", "zip" ]
         } ]
       },
       "searchContactsData" : {
@@ -2037,7 +2135,7 @@
             "x-dynamic-enum" : true
           }
         },
-        "required" : [ "modifiedTime", "reminder", "ticket", "contactId", "customFields", "cf", "subject", "completedTime", "departmentId", "creatorId", "description", "ownerId", "priority", "duration", "isCommented", "contact", "createdTime", "startTime", "assignee", "id", "category", "department", "ticketId", "status", "modifiedBy", "activityType", "statusType", "webUrl" ]
+        "required" : [ "activityType", "assignee", "category", "cf", "completedTime", "contact", "contactId", "createdTime", "creatorId", "customFields", "department", "departmentId", "description", "duration", "id", "isCommented", "modifiedBy", "modifiedTime", "ownerId", "priority", "reminder", "startTime", "status", "statusType", "subject", "ticket", "ticketId", "webUrl" ]
       },
       "searchEventResponseFieldsWithModule" : {
         "additionalProperties" : false,
@@ -2226,7 +2324,7 @@
             "x-dynamic-enum" : true
           }
         },
-        "required" : [ "id", "createdTime", "creatorId", "dueDate", "cf", "customFields", "status", "priority", "isCommented", "ownerId", "subject", "description", "ticketId", "category", "completedTime", "ticket", "contact", "assignee", "department", "departmentId", "contactId", "modifiedTime", "modifiedBy", "activityType", "statusType", "webUrl", "reminder", "layoutId" ]
+        "required" : [ "activityType", "assignee", "category", "cf", "completedTime", "contact", "contactId", "createdTime", "creatorId", "customFields", "department", "departmentId", "description", "dueDate", "id", "isCommented", "layoutId", "modifiedBy", "modifiedTime", "ownerId", "priority", "reminder", "status", "statusType", "subject", "ticket", "ticketId", "webUrl" ]
       },
       "searchTaskResponseFieldsWithModule" : {
         "additionalProperties" : false,
@@ -2431,7 +2529,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "status", "summary", "viewCount", "permission", "id", "title", "permalink", "category", "authorId", "creatorId", "modifierId", "latestPublishedVersion", "latestVersionStatus", "categoryId", "likeCount", "dislikeCount", "usageCount", "latestVersion", "createdTime", "modifiedTime", "portalUrl", "webUrl", "author", "feedbackCount", "rootCategoryId" ]
+        "required" : [ "author", "authorId", "category", "categoryId", "createdTime", "creatorId", "dislikeCount", "feedbackCount", "id", "latestPublishedVersion", "latestVersion", "latestVersionStatus", "likeCount", "modifiedTime", "modifierId", "permalink", "permission", "portalUrl", "rootCategoryId", "status", "summary", "title", "usageCount", "viewCount", "webUrl" ]
       },
       "searchSolutionsData" : {
         "type" : [ "null", "array" ],
@@ -2544,7 +2642,7 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "unitPrice", "modifiedTime", "customFields", "cf", "description", "departmentIds", "ownerId", "productName", "manufacturer", "productCategory", "productCode", "createdBy", "createdTime", "modifiedBy", "id", "layoutId" ]
+        "required" : [ "cf", "createdBy", "createdTime", "customFields", "departmentIds", "description", "id", "layoutId", "manufacturer", "modifiedBy", "modifiedTime", "ownerId", "productCategory", "productCode", "productName", "unitPrice" ]
       },
       "searchProductsData" : {
         "type" : [ "null", "array" ],
@@ -2700,7 +2798,7 @@
                   "pattern" : "([0-9]+)"
                 }
               },
-              "required" : [ "data", "count" ]
+              "required" : [ "count", "data" ]
             },
             "examples" : {
               "Valid responses Definitions" : {
@@ -2822,7 +2920,7 @@
                   "pattern" : "([0-9]+)"
                 }
               },
-              "required" : [ "data", "count" ]
+              "required" : [ "count", "data" ]
             },
             "examples" : {
               "Valid responses Definitions" : {
@@ -2884,7 +2982,7 @@
                   "pattern" : "([0-9]+)"
                 }
               },
-              "required" : [ "data", "count" ]
+              "required" : [ "count", "data" ]
             },
             "examples" : {
               "Valid responses Definitions" : {
@@ -2951,7 +3049,7 @@
                   "pattern" : "([0-9]+)"
                 }
               },
-              "required" : [ "data", "count" ]
+              "required" : [ "count", "data" ]
             },
             "examples" : {
               "Valid responses Definitions" : {
@@ -3011,7 +3109,7 @@
                   "pattern" : "([0-9]+)"
                 }
               },
-              "required" : [ "data", "count" ]
+              "required" : [ "count", "data" ]
             },
             "examples" : {
               "Valid responses Definitions" : {
@@ -3092,7 +3190,7 @@
                   "pattern" : "([0-9]+)"
                 }
               },
-              "required" : [ "data", "count" ]
+              "required" : [ "count", "data" ]
             },
             "examples" : {
               "Valid responses Definitions" : {
@@ -3154,7 +3252,7 @@
                     "pattern" : "([0-9]+)"
                   }
                 },
-                "required" : [ "data", "count" ]
+                "required" : [ "count", "data" ]
               }, {
                 "type" : [ "null", "object" ],
                 "additionalProperties" : false,
@@ -3168,7 +3266,7 @@
                     "pattern" : "([0-9]+)"
                   }
                 },
-                "required" : [ "data", "count" ]
+                "required" : [ "count", "data" ]
               } ]
             },
             "examples" : {
@@ -3231,7 +3329,7 @@
                   "pattern" : "([0-9]+)"
                 }
               },
-              "required" : [ "data", "count" ]
+              "required" : [ "count", "data" ]
             },
             "examples" : {
               "Valid responses Definitions" : {
@@ -3274,7 +3372,7 @@
                   "pattern" : "([0-9]+)"
                 }
               },
-              "required" : [ "data", "count" ]
+              "required" : [ "count", "data" ]
             },
             "examples" : {
               "Valid responses Definitions" : {
@@ -3337,7 +3435,7 @@
                     "$ref" : "./Search.json#/components/schemas/doSearchCount"
                   }
                 },
-                "required" : [ "data", "count" ]
+                "required" : [ "count", "data" ]
               }, {
                 "type" : [ "null", "object" ],
                 "additionalProperties" : false,
@@ -3351,7 +3449,7 @@
                     "pattern" : "([0-9]+)"
                   }
                 },
-                "required" : [ "data", "count" ]
+                "required" : [ "count", "data" ]
               } ]
             },
             "examples" : {
@@ -3507,7 +3605,7 @@
                   "pattern" : "([0-9]+)"
                 }
               },
-              "required" : [ "data", "count" ]
+              "required" : [ "count", "data" ]
             },
             "examples" : {
               "Valid responses Definitions" : {
@@ -3557,19 +3655,27 @@
       "ticketNumber" : {
         "name" : "ticketNumber",
         "in" : "query",
+        "description" : "The ticket's serial number !@exact match@!",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int32",
+          "description" : "The ticket's serial number !@exact match@!",
           "pattern" : "([0-9]+)"
         }
       },
       "startDateRange" : {
         "name" : "startDateRange",
         "in" : "query",
+        "description" : "Key that filters calls that were made in a particular period. !Enter the from and to dates in the ISO date format of yyyy-MM-ddThh:mm:ss.SSSZ;! !For example,! startDateRange=2017-11-05T00:00:00.000Z,2018-09-05T23:59:00.000Z",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null" ],
+          "description" : "Key that filters calls that were made in a particular period. !Enter the from and to dates in the ISO date format of yyyy-MM-ddThh:mm:ss.SSSZ;! !For example,! startDateRange=2017-11-05T00:00:00.000Z,2018-09-05T23:59:00.000Z",
           "maxLength" : 100,
           "minLength" : 0,
           "pattern" : "(((19|20)\\d\\d)[-/.]{1}(0?[1-9]|1[012])[-/.]{1}(0?[1-9]|[12][0-9]|3[01])(T)([01]?[0-9]|2[0-3]):[0-5]?[0-9]:[0-5]?[0-9]([/.][\\d]{0,3})?(Z)),(((19|20)\\d\\d)[-/.]{1}(0?[1-9]|1[012])[-/.]{1}(0?[1-9]|[12][0-9]|3[01])(T)([01]?[0-9]|2[0-3]):[0-5]?[0-9]:[0-5]?[0-9]([/.][\\d]{0,3})?(Z))|null"
@@ -3578,19 +3684,27 @@
       "productId" : {
         "name" : "productId",
         "in" : "query",
+        "description" : "ID of the product associated with the ticket !@exact match@!",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
+          "description" : "ID of the product associated with the ticket !@exact match@!",
           "pattern" : "([0-9]+)"
         }
       },
       "accountName" : {
         "name" : "accountName",
         "in" : "query",
+        "description" : "Name of the account associated with the ticket !@wildcard search@! !@empty check@! !@not empty check@!",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null" ],
+          "description" : "Name of the account associated with the ticket !@wildcard search@! !@empty check@! !@not empty check@!",
           "maxLength" : 200,
           "minLength" : 0
         }
@@ -3598,19 +3712,27 @@
       "contactId" : {
         "name" : "contactId",
         "in" : "query",
+        "description" : "ID of the contact who raised the ticket !@exact match@! ",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
+          "description" : "ID of the contact who raised the ticket !@exact match@! ",
           "pattern" : "([0-9]+)"
         }
       },
       "subject" : {
         "name" : "subject",
         "in" : "query",
+        "description" : "Subject of the ticket !@wildcard search@!",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null" ],
+          "description" : "Subject of the ticket !@wildcard search@!",
           "maxLength" : 1000,
           "minLength" : 0
         }
@@ -3618,19 +3740,27 @@
       "departmentId" : {
         "name" : "departmentId",
         "in" : "query",
+        "description" : "ID of the department from which the entity must be fetched. If the ID is not passed, then searches in all permitted departments !@exact match@!",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
+          "description" : "ID of the department from which the entity must be fetched. If the ID is not passed, then searches in all permitted departments !@exact match@!",
           "pattern" : "([0-9]+)"
         }
       },
       "createdTimeRange" : {
         "name" : "createdTimeRange",
         "in" : "query",
+        "description" : "Key that filters tickets created in a particular period of time. !Enter the from and to dates in the ISO date format of yyyy-MM-ddThh:mm:ss.SSSZ;! !For example,! createdTimeRange=2017-11-05T00:00:00.000Z,2018-09-05T23:59:00.000Z",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null" ],
+          "description" : "Key that filters tickets created in a particular period of time. !Enter the from and to dates in the ISO date format of yyyy-MM-ddThh:mm:ss.SSSZ;! !For example,! createdTimeRange=2017-11-05T00:00:00.000Z,2018-09-05T23:59:00.000Z",
           "maxLength" : 100,
           "minLength" : 0,
           "pattern" : "(((19|20)\\d\\d)[-/.]{1}(0?[1-9]|1[012])[-/.]{1}(0?[1-9]|[12][0-9]|3[01])(T)([01]?[0-9]|2[0-3]):[0-5]?[0-9]:[0-5]?[0-9]([/.][\\d]{0,3})?(Z)),(((19|20)\\d\\d)[-/.]{1}(0?[1-9]|1[012])[-/.]{1}(0?[1-9]|[12][0-9]|3[01])(T)([01]?[0-9]|2[0-3]):[0-5]?[0-9]:[0-5]?[0-9]([/.][\\d]{0,3})?(Z))|null"
@@ -3639,28 +3769,40 @@
       "priority" : {
         "name" : "priority",
         "in" : "query",
+        "description" : "Priority of the ticket !@exact match@!",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null" ],
+          "description" : "Priority of the ticket !@exact match@!",
           "x-dynamic-enum" : true
         }
       },
       "assigneeId" : {
         "name" : "assigneeId",
         "in" : "query",
+        "description" : "ID of the agent who is assigned to resolve the ticket !@exact match@!",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
+          "description" : "ID of the agent who is assigned to resolve the ticket !@exact match@!",
           "pattern" : "([0-9]+)"
         }
       },
       "productName" : {
         "name" : "productName",
         "in" : "query",
+        "description" : "Name of the product associated with the ticket !@wildcard search@! !@empty check@! !@not empty check@!",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null" ],
+          "description" : "Name of the product associated with the ticket !@wildcard search@! !@empty check@! !@not empty check@!",
           "maxLength" : 200,
           "minLength" : 0
         }
@@ -3668,9 +3810,13 @@
       "_all" : {
         "name" : "_all",
         "in" : "query",
+        "description" : "Key that includes all the columns in the tickets module for search !@wildcard search@!",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null" ],
+          "description" : "Key that includes all the columns in the tickets module for search !@wildcard search@!",
           "maxLength" : 100,
           "minLength" : 0
         }
@@ -3678,20 +3824,28 @@
       "accountId" : {
         "name" : "accountId",
         "in" : "query",
+        "description" : "ID of the account associated with the ticket !@exact match@!",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
+          "description" : "ID of the account associated with the ticket !@exact match@!",
           "pattern" : "([0-9]+)"
         }
       },
       "limit" : {
         "name" : "limit",
         "in" : "query",
+        "description" : "Specifies the number of tickets to be fetched. !@default : 10@!",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int32",
+          "description" : "Specifies the number of tickets to be fetched. !@default : 10@!",
           "minimum" : 1,
           "pattern" : "([0-9]+)"
         }
@@ -3699,19 +3853,27 @@
       "from" : {
         "name" : "from",
         "in" : "query",
+        "description" : "The starting index for fetching results. !@default : 0@! !@starts from 0@!",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int32",
+          "description" : "The starting index for fetching results. !@default : 0@! !@starts from 0@!",
           "pattern" : "([0-9]+)"
         }
       },
       "dueDateRange" : {
         "name" : "dueDateRange",
         "in" : "query",
+        "description" : "Key that filters tickets due in a particular period of time. !Enter the from and to dates in the ISO date format of yyyy-MM-ddThh:mm:ss.SSSZ;! !For example,! dueDateRange=2017-11-05T00:00:00.000Z,2018-09-05T23:59:00.000Z",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null" ],
+          "description" : "Key that filters tickets due in a particular period of time. !Enter the from and to dates in the ISO date format of yyyy-MM-ddThh:mm:ss.SSSZ;! !For example,! dueDateRange=2017-11-05T00:00:00.000Z,2018-09-05T23:59:00.000Z",
           "maxLength" : 100,
           "minLength" : 0,
           "pattern" : "(((19|20)\\d\\d)[-/.]{1}(0?[1-9]|1[012])[-/.]{1}(0?[1-9]|[12][0-9]|3[01])(T)([01]?[0-9]|2[0-3]):[0-5]?[0-9]:[0-5]?[0-9]([/.][\\d]{0,3})?(Z)),(((19|20)\\d\\d)[-/.]{1}(0?[1-9]|1[012])[-/.]{1}(0?[1-9]|[12][0-9]|3[01])(T)([01]?[0-9]|2[0-3]):[0-5]?[0-9]:[0-5]?[0-9]([/.][\\d]{0,3})?(Z))|null"
@@ -3720,9 +3882,13 @@
       "modifiedTimeRange" : {
         "name" : "modifiedTimeRange",
         "in" : "query",
+        "description" : "Key that filters tickets modified in a particular period of time. !Enter the from and to dates in the ISO date format of yyyy-MM-ddThh:mm:ss.SSSZ;! !For example,! modifiedTimeRange=2017-11-05T00:00:00.000Z,2018-09-05T23:59:00.000Z",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null" ],
+          "description" : "Key that filters tickets modified in a particular period of time. !Enter the from and to dates in the ISO date format of yyyy-MM-ddThh:mm:ss.SSSZ;! !For example,! modifiedTimeRange=2017-11-05T00:00:00.000Z,2018-09-05T23:59:00.000Z",
           "maxLength" : 100,
           "minLength" : 0,
           "pattern" : "(((19|20)\\d\\d)[-/.]{1}(0?[1-9]|1[012])[-/.]{1}(0?[1-9]|[12][0-9]|3[01])(T)([01]?[0-9]|2[0-3]):[0-5]?[0-9]:[0-5]?[0-9]([/.][\\d]{0,3})?(Z)),(((19|20)\\d\\d)[-/.]{1}(0?[1-9]|1[012])[-/.]{1}(0?[1-9]|[12][0-9]|3[01])(T)([01]?[0-9]|2[0-3]):[0-5]?[0-9]:[0-5]?[0-9]([/.][\\d]{0,3})?(Z))|null"
@@ -3731,30 +3897,28 @@
       "id" : {
         "name" : "id",
         "in" : "query",
+        "description" : "ID of the ticket !@exact match@! ",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
+          "description" : "ID of the ticket !@exact match@! ",
           "pattern" : "([0-9]+)"
         }
       },
       "status" : {
         "name" : "status",
         "in" : "query",
+        "description" : "Status of the ticket inclusive of custom status. example: 1. status=open,in progress 2. status=${open}  !@exact match@!",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null" ],
+          "description" : "Status of the ticket inclusive of custom status. example: 1. status=open,in progress 2. status=${open}  !@exact match@!",
           "x-dynamic-enum" : true
-        }
-      },
-      "startsWith" : {
-        "name" : "startsWith",
-        "in" : "query",
-        "required" : false,
-        "schema" : {
-          "type" : [ "string", "null" ],
-          "maxLength" : 200,
-          "minLength" : 0
         }
       }
     },
@@ -3762,11 +3926,14 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "jwt-oauth" : {
         "$ref" : "./Common.json#/components/securitySchemes/jwt-oauth"
       },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

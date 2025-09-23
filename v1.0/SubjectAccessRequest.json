@@ -43,9 +43,13 @@
         "parameters" : [ {
           "name" : "module",
           "in" : "query",
+          "description" : "Name of the modules from which the resources must be fetched. Values allowed are @tickets@ and @contacts@. If you want to fetch resources from both modules, pass the value @allEntities@.",
           "required" : true,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Name of the modules from which the resources must be fetched. Values allowed are @tickets@ and @contacts@. If you want to fetch resources from both modules, pass the value @allEntities@.",
             "enum" : [ "tickets" ],
             "maxLength" : 100,
             "minLength" : 0
@@ -79,11 +83,13 @@
         "parameters" : [ {
           "name" : "include",
           "in" : "query",
+          "description" : "Additional information related to the request. Values allowed are: @createdBy@ and @modifiedBy@. You can pass multiple values by separating them using commas in the API request.",
           "required" : false,
           "style" : "simple",
           "explode" : true,
           "schema" : {
             "type" : [ "null", "array" ],
+            "description" : "Additional information related to the request. Values allowed are: @createdBy@ and @modifiedBy@. You can pass multiple values by separating them using commas in the API request.",
             "items" : {
               "type" : [ "string", "null" ],
               "enum" : [ "createdBy", "modifiedBy" ],
@@ -152,9 +158,13 @@
         "parameters" : [ {
           "name" : "duration",
           "in" : "query",
+          "description" : "Period in which the requests were made. Values allowed are: @TODAY@, @LAST_24_HOURS@, @LAST_7_DAYS@, @LAST_30_DAYS@, @CURRENT_WEEK@, and @CURRENT_MONTH@. ",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Period in which the requests were made. Values allowed are: @TODAY@, @LAST_24_HOURS@, @LAST_7_DAYS@, @LAST_30_DAYS@, @CURRENT_WEEK@, and @CURRENT_MONTH@. ",
             "enum" : [ "TODAY", "LAST_24_HOURS", "LAST_7_DAYS", "LAST_30_DAYS", "CURRENT_WEEK", "CURRENT_MONTH" ],
             "maxLength" : 100,
             "minLength" : 0
@@ -162,11 +172,13 @@
         }, {
           "name" : "include",
           "in" : "query",
+          "description" : "Additional information related to the requests. Values allowed are: @createdBy@ and @modifiedBy@. You can pass multiple values by separating them using commas in the API request.",
           "required" : false,
           "style" : "simple",
           "explode" : true,
           "schema" : {
             "type" : [ "null", "array" ],
+            "description" : "Additional information related to the requests. Values allowed are: @createdBy@ and @modifiedBy@. You can pass multiple values by separating them using commas in the API request.",
             "items" : {
               "type" : [ "string", "null" ],
               "enum" : [ "createdBy", "modifiedBy" ],
@@ -178,9 +190,13 @@
         }, {
           "name" : "contactEmailId",
           "in" : "query",
+          "description" : "Email ID of the contact who made the request.",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Email ID of the contact who made the request.",
             "maxLength" : 150,
             "minLength" : 0,
             "pattern" : "^[a-zA-Z0-9\\_]([a-zA-Z0-9\\_\\+\\-\\.\\'&]*)@(?=.{4,256}$)(([a-zA-Z0-9]+)(([\\-\\_]*[a-zA-Z0-9])*)[\\.])+[a-zA-Z]{2,22}$"
@@ -188,29 +204,39 @@
         }, {
           "name" : "limit",
           "in" : "query",
+          "description" : "Number of requests to list. The default value is @10@ and the maximum value supported is @100@.",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int32",
+            "description" : "Number of requests to list. The default value is @10@ and the maximum value supported is @100@.",
             "pattern" : "([0-9]+)"
           }
         }, {
           "name" : "from",
           "in" : "query",
+          "description" : "Index number, starting from which the requests must be fetched.",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int32",
+            "description" : "Index number, starting from which the requests must be fetched.",
             "pattern" : "([0-9]+)"
           }
         }, {
           "name" : "status",
           "in" : "query",
+          "description" : "Processing status of the request. Values allowed are: @INITIATED@, @INPROGRESS@, @COMPLETED@, @CANCELED@, @EXPORTED@, @PARTIALLY_COMPLETED@, @PARTIALLY_EXPORTED@ and @FAILED@. You can pass multiple values by separating them using commas in the API request.",
           "required" : false,
           "style" : "simple",
           "explode" : true,
           "schema" : {
             "type" : [ "null", "array" ],
+            "description" : "Processing status of the request. Values allowed are: @INITIATED@, @INPROGRESS@, @COMPLETED@, @CANCELED@, @EXPORTED@, @PARTIALLY_COMPLETED@, @PARTIALLY_EXPORTED@ and @FAILED@. You can pass multiple values by separating them using commas in the API request.",
             "items" : {
               "type" : [ "string", "null" ],
               "enum" : [ "FAILED", "INITIATED", "INPROGRESS", "COMPLETED", "CANCELED", "EXPORTED", "PARTIALLY_COMPLETED", "PARTIALLY_EXPORTED" ],
@@ -409,7 +435,7 @@
             "pattern" : "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
           }
         },
-        "required" : [ "fieldLabel", "i18NLabel", "type", "availableConditions", "apiName", "columnName" ]
+        "required" : [ "apiName", "availableConditions", "columnName", "fieldLabel", "i18NLabel", "type" ]
       },
       "fieldDetails" : {
         "type" : [ "null", "array" ],
@@ -480,7 +506,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "id", "sarNumber", "referenceTicketNumber", "createdTime", "createdById", "modifiedTime", "modifiedById", "status", "downloadURL", "contactEmailId", "requestType" ]
+        "required" : [ "contactEmailId", "createdById", "createdTime", "downloadURL", "id", "modifiedById", "modifiedTime", "referenceTicketNumber", "requestType", "sarNumber", "status" ]
       },
       "data" : {
         "type" : [ "null", "array" ],
@@ -593,7 +619,7 @@
                   "minLength" : 0
                 }
               },
-              "required" : [ "id", "sarNumber", "referenceTicketNumber", "requestType", "recordType", "type", "createdTime", "createdById", "modifiedTime", "modifiedById", "status", "downloadURL", "contactEmailId", "query", "module", "callBackUrl" ]
+              "required" : [ "callBackUrl", "contactEmailId", "createdById", "createdTime", "downloadURL", "id", "modifiedById", "modifiedTime", "module", "query", "recordType", "referenceTicketNumber", "requestType", "sarNumber", "status", "type" ]
             },
             "examples" : {
               "Valid responses Definitions" : {
@@ -642,7 +668,7 @@
                   "$ref" : "./SubjectAccessRequest.json#/components/schemas/fieldDetails"
                 }
               },
-              "required" : [ "displayLabel", "name", "fieldDetails" ]
+              "required" : [ "displayLabel", "fieldDetails", "name" ]
             },
             "examples" : {
               "Valid responses Definitions" : {
@@ -906,7 +932,7 @@
                       "minLength" : 0
                     }
                   },
-                  "required" : [ "id", "sarNumber", "referenceTicketNumber", "requestType", "recordType", "type", "createdTime", "createdById", "modifiedTime", "modifiedById", "status", "downloadURL", "contactEmailId", "query", "module" ]
+                  "required" : [ "contactEmailId", "createdById", "createdTime", "downloadURL", "id", "modifiedById", "modifiedTime", "module", "query", "recordType", "referenceTicketNumber", "requestType", "sarNumber", "status", "type" ]
                 }, {
                   "type" : [ "null", "object" ],
                   "additionalProperties" : false,
@@ -1293,7 +1319,7 @@
                   "minLength" : 0
                 }
               },
-              "required" : [ "id", "sarNumber", "referenceTicketNumber", "requestType", "recordType", "type", "createdTime", "createdById", "modifiedTime", "modifiedById", "status", "downloadURL", "contactEmailId", "query", "module" ]
+              "required" : [ "contactEmailId", "createdById", "createdTime", "downloadURL", "id", "modifiedById", "modifiedTime", "module", "query", "recordType", "referenceTicketNumber", "requestType", "sarNumber", "status", "type" ]
             },
             "examples" : {
               "Valid responses Definitions" : {
@@ -1367,6 +1393,8 @@
         "name" : "sarId",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -1681,8 +1709,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

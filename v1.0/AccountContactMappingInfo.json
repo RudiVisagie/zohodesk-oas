@@ -15,6 +15,8 @@
           "name" : "mappingId",
           "in" : "path",
           "required" : true,
+          "style" : "simple",
+          "explode" : false,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
@@ -72,7 +74,7 @@
             "type" : [ "boolean", "null" ]
           }
         },
-        "required" : [ "mappingId", "accountId", "contactId", "mappingType", "isAccountTicketsViewable" ]
+        "required" : [ "accountId", "contactId", "isAccountTicketsViewable", "mappingId", "mappingType" ]
       }
     },
     "responses" : {
@@ -140,8 +142,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

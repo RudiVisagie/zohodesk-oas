@@ -12,25 +12,6 @@
         "description" : "This API uploads a file.",
         "operationId" : "uploadFile",
         "parameters" : [ {
-          "name" : "X-Request-Timestamp",
-          "in" : "query",
-          "required" : false,
-          "schema" : {
-            "type" : [ "string", "null", "integer" ],
-            "format" : "int64",
-            "pattern" : "([0-9]+)"
-          }
-        }, {
-          "name" : "type",
-          "in" : "query",
-          "required" : false,
-          "schema" : {
-            "type" : [ "string", "null" ],
-            "enum" : [ "InlineAttachment", "Attachment" ],
-            "maxLength" : 100,
-            "minLength" : 0
-          }
-        }, {
           "$ref" : "./Common.json#/components/parameters/orgId"
         } ],
         "requestBody" : {
@@ -114,7 +95,7 @@
                     "pattern" : "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
                   }
                 },
-                "required" : [ "id", "size", "creatorId", "name", "createdTime", "href", "previewurl" ]
+                "required" : [ "createdTime", "creatorId", "href", "id", "name", "previewurl", "size" ]
               }, {
                 "type" : [ "null", "object" ],
                 "additionalProperties" : false,
@@ -151,7 +132,7 @@
                     "pattern" : "([0-9]+)"
                   }
                 },
-                "required" : [ "fileName", "size", "createdTime", "storeId", "ownerId", "id" ]
+                "required" : [ "createdTime", "fileName", "id", "ownerId", "size", "storeId" ]
               } ]
             },
             "examples" : {
@@ -175,8 +156,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

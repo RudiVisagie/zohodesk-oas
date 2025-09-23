@@ -14,9 +14,13 @@
         "parameters" : [ {
           "name" : "searchString",
           "in" : "query",
+          "description" : "Search string, Used to filter skills by name starting with this string",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Search string, Used to filter skills by name starting with this string",
             "maxLength" : 100,
             "minLength" : 0,
             "pattern" : "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
@@ -24,20 +28,26 @@
         }, {
           "name" : "skillTypeId",
           "in" : "query",
+          "description" : "Skill Type Id, to Filter Skills by SkillType",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
+            "description" : "Skill Type Id, to Filter Skills by SkillType",
             "pattern" : "([0-9]+)"
           }
         }, {
           "name" : "skillIds",
           "in" : "query",
+          "description" : "The IDs of the skills to list separated by commas. You can pass upto 50 IDs.",
           "required" : false,
           "style" : "simple",
           "explode" : true,
           "schema" : {
             "type" : [ "null", "array" ],
+            "description" : "The IDs of the skills to list separated by commas. You can pass upto 50 IDs.",
             "items" : {
               "type" : [ "string", "null", "integer" ],
               "format" : "int64",
@@ -54,9 +64,13 @@
         }, {
           "name" : "status",
           "in" : "query",
+          "description" : "Active inactive filter for Skills. Values allowed are @ACTIVE@ and @INACTIVE@",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Active inactive filter for Skills. Values allowed are @ACTIVE@ and @INACTIVE@",
             "enum" : [ "ACTIVE", "INACTIVE" ],
             "maxLength" : 100,
             "minLength" : 0
@@ -295,9 +309,13 @@
         }, {
           "name" : "module",
           "in" : "query",
+          "description" : "Module, Allowed values are @tickets@,@contacts@ and @accounts@",
           "required" : true,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Module, Allowed values are @tickets@,@contacts@ and @accounts@",
             "enum" : [ "tickets", "contacts", "accounts" ],
             "maxLength" : 100,
             "minLength" : 0
@@ -437,11 +455,13 @@
         "parameters" : [ {
           "name" : "departmentIds",
           "in" : "query",
+          "description" : "list of Department Ids separated by commas,Maximum @10@ department ids allowed",
           "required" : true,
           "style" : "simple",
           "explode" : true,
           "schema" : {
             "type" : [ "null", "array" ],
+            "description" : "list of Department Ids separated by commas,Maximum @10@ department ids allowed",
             "items" : {
               "type" : [ "string", "null", "integer" ],
               "format" : "int64",
@@ -544,7 +564,7 @@
             "uniqueItems" : false
           }
         },
-        "required" : [ "fieldName", "condition", "value", "fieldModule" ]
+        "required" : [ "condition", "fieldModule", "fieldName", "value" ]
       },
       "fieldConditionJson" : {
         "additionalProperties" : false,
@@ -669,7 +689,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "id", "modifiedBy", "createdTime", "modifiedTime", "createdBy", "skillType", "agentIds", "criteria", "name", "description", "status", "departmentId", "skillTypeId", "orderId" ]
+        "required" : [ "agentIds", "createdBy", "createdTime", "criteria", "departmentId", "description", "id", "modifiedBy", "modifiedTime", "name", "orderId", "skillType", "skillTypeId", "status" ]
       },
       "skillsResponseArr" : {
         "type" : [ "null", "array" ],
@@ -741,7 +761,7 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "id", "name", "email", "photoURL", "type", "firstName", "lastName", "externalId", "zuid", "roleName", "emailId" ]
+        "required" : [ "email", "emailId", "externalId", "firstName", "id", "lastName", "name", "photoURL", "roleName", "type", "zuid" ]
       },
       "executeSBATeaminfo" : {
         "type" : [ "null", "object" ],
@@ -782,7 +802,7 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "skillName", "skillId", "skillTypeId" ]
+        "required" : [ "skillId", "skillName", "skillTypeId" ]
       },
       "associatedSkillsJsonArr" : {
         "type" : [ "null", "array" ],
@@ -803,7 +823,7 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "departmentId", "associatedSkills" ]
+        "required" : [ "associatedSkills", "departmentId" ]
       },
       "agentSkillMappingResponseArr" : {
         "type" : [ "null", "array" ],
@@ -838,7 +858,7 @@
               "pattern" : "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
             }
           },
-          "required" : [ "weightage", "mappingType", "skillTypeName" ]
+          "required" : [ "mappingType", "skillTypeName", "weightage" ]
         } ]
       },
       "skillsArray" : {
@@ -1182,7 +1202,7 @@
                   "minLength" : 0
                 }
               },
-              "required" : [ "id", "modifiedBy", "createdTime", "modifiedTime", "createdBy", "skillType", "agentIds", "criteria", "name", "description", "status", "departmentId", "skillTypeId", "orderId" ]
+              "required" : [ "agentIds", "createdBy", "createdTime", "criteria", "departmentId", "description", "id", "modifiedBy", "modifiedTime", "name", "orderId", "skillType", "skillTypeId", "status" ]
             },
             "examples" : {
               "Valid responses Definitions" : {
@@ -1308,7 +1328,7 @@
                   "pattern" : "([0-9]+)"
                 }
               },
-              "required" : [ "modifiedTime", "modifiedBy", "id", "skillsInfo" ]
+              "required" : [ "id", "modifiedBy", "modifiedTime", "skillsInfo" ]
             },
             "examples" : {
               "Valid responses Definitions" : {
@@ -1391,6 +1411,8 @@
         "name" : "skillId",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -1401,6 +1423,8 @@
         "name" : "agentId",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -1410,20 +1434,28 @@
       "departmentId" : {
         "name" : "departmentId",
         "in" : "query",
+        "description" : "Department Id",
         "required" : true,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
+          "description" : "Department Id",
           "pattern" : "([0-9]+)"
         }
       },
       "limit" : {
         "name" : "limit",
         "in" : "query",
+        "description" : "Number of skill to list, @allowed minimum value 1, maximum value 100,default is 100@",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int32",
+          "description" : "Number of skill to list, @allowed minimum value 1, maximum value 100,default is 100@",
           "minimum" : 1,
           "pattern" : "([0-9]+)"
         }
@@ -1431,10 +1463,14 @@
       "from" : {
         "name" : "from",
         "in" : "query",
+        "description" : "Index number, starting from which the skills must be listed",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int32",
+          "description" : "Index number, starting from which the skills must be listed",
           "pattern" : "([0-9]+)"
         }
       },
@@ -1442,6 +1478,8 @@
         "name" : "ticketId",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -1654,8 +1692,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

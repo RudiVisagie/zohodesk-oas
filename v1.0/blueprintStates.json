@@ -23,7 +23,7 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "name", "id" ]
+        "required" : [ "id", "name" ]
       },
       "stateArrayWithPrimaryDetails" : {
         "type" : [ "null", "array" ],
@@ -52,7 +52,7 @@
               "pattern" : "START|INTERMEDIATE|END"
             }
           },
-          "required" : [ "type", "dueDate" ]
+          "required" : [ "dueDate", "type" ]
         } ]
       },
       "agentIdsArray" : {
@@ -117,7 +117,7 @@
             "$ref" : "./blueprintStates.json#/components/schemas/teamIdsArray"
           }
         },
-        "required" : [ "agentIds", "teamIds", "roleIds", "subordinateIds", "otherRecpts" ]
+        "required" : [ "agentIds", "otherRecpts", "roleIds", "subordinateIds", "teamIds" ]
       },
       "escalationsObject" : {
         "type" : [ "null", "object" ],
@@ -145,7 +145,7 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "escalationLevel", "whenToEscalate", "escalationRecipients", "templateId" ]
+        "required" : [ "escalationLevel", "escalationRecipients", "templateId", "whenToEscalate" ]
       },
       "escalationsArray" : {
         "type" : [ "null", "array" ],
@@ -202,7 +202,7 @@
             "pattern" : "START|INTERMEDIATE|END"
           }
         },
-        "required" : [ "timeInMins", "escalations", "transitionsOrder", "businessHrId", "name", "id", "type" ]
+        "required" : [ "businessHrId", "escalations", "id", "name", "timeInMins", "transitionsOrder", "type" ]
       },
       "statesArrayForResponse" : {
         "type" : [ "null", "array" ],
@@ -245,7 +245,7 @@
             "pattern" : "START|INTERMEDIATE|END"
           }
         },
-        "required" : [ "timeInMins", "escalations", "transitionsOrder", "name", "type", "businessHrId" ]
+        "required" : [ "businessHrId", "escalations", "name", "timeInMins", "transitionsOrder", "type" ]
       },
       "statesArray" : {
         "type" : [ "null", "array" ],
@@ -271,8 +271,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

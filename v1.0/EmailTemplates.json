@@ -14,9 +14,13 @@
         "parameters" : [ {
           "name" : "searchStr",
           "in" : "query",
+          "description" : "String to search for templates by name. The string must contain at least one character. Three search methods are supported: 1) string* - Searches for templates whose name start with the string, 2) *string* - Searches for templates whose name contain the string, 3) string - Searches for templates whose name is an exact match for the string",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "String to search for templates by name. The string must contain at least one character. Three search methods are supported: 1) string* - Searches for templates whose name start with the string, 2) *string* - Searches for templates whose name contain the string, 3) string - Searches for templates whose name is an exact match for the string",
             "maxLength" : 100,
             "minLength" : 0
           }
@@ -27,28 +31,40 @@
         }, {
           "name" : "limit",
           "in" : "query",
+          "description" : "number of templates to be retrieved Range 1-50, @DEFAULT 50@",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int32",
+            "description" : "number of templates to be retrieved Range 1-50, @DEFAULT 50@",
             "pattern" : "([0-9]+)"
           }
         }, {
           "name" : "from",
           "in" : "query",
+          "description" : "from index, @DEFAULT 1@",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int32",
+            "description" : "from index, @DEFAULT 1@",
             "pattern" : "([0-9]+)"
           }
         }, {
           "name" : "folderId",
           "in" : "query",
+          "description" : "the corresponding folder to be fetched",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
+            "description" : "the corresponding folder to be fetched",
             "pattern" : "([0-9]+)"
           }
         }, {
@@ -219,6 +235,8 @@
           "name" : "entityId",
           "in" : "query",
           "required" : true,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
@@ -269,7 +287,7 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "id", "size", "name" ]
+        "required" : [ "id", "name", "size" ]
       },
       "attachmentsResponse" : {
         "type" : [ "null", "array" ],
@@ -293,7 +311,7 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "folderName", "folderId" ]
+        "required" : [ "folderId", "folderName" ]
       },
       "templateResponse" : {
         "type" : [ "null", "object" ],
@@ -364,7 +382,7 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "replyToAddr", "folder", "templateName", "recordType", "subject", "departmentId", "templateId", "body", "category", "fromId", "contentType", "folderId" ]
+        "required" : [ "body", "category", "contentType", "departmentId", "folder", "folderId", "fromId", "recordType", "replyToAddr", "subject", "templateId", "templateName" ]
       },
       "attachmentIds" : {
         "type" : [ "null", "array" ],
@@ -405,7 +423,7 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "size", "name", "parentAttachmentId", "href", "clonedAttachmentId" ]
+        "required" : [ "clonedAttachmentId", "href", "name", "parentAttachmentId", "size" ]
       },
       "cloneTemplateAttachmentsArr" : {
         "type" : [ "null", "array" ],
@@ -467,7 +485,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "module", "i18nModule", "supportedPlaceHolders" ]
+        "required" : [ "i18nModule", "module", "supportedPlaceHolders" ]
       },
       "placeHolderList" : {
         "type" : [ "null", "array" ],
@@ -674,7 +692,7 @@
                   "minLength" : 0
                 }
               },
-              "required" : [ "subject", "body", "attachments" ]
+              "required" : [ "attachments", "body", "subject" ]
             },
             "examples" : {
               "Valid responses Definitions" : {
@@ -779,19 +797,27 @@
       "departmentId" : {
         "name" : "departmentId",
         "in" : "query",
+        "description" : "the corresponding department to be fetched",
         "required" : true,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
+          "description" : "the corresponding department to be fetched",
           "pattern" : "([0-9]+)"
         }
       },
       "module" : {
         "name" : "module",
         "in" : "query",
+        "description" : "The name of the module",
         "required" : true,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null" ],
+          "description" : "The name of the module",
           "enum" : [ "tickets", "tasks", "contacts", "accounts", "products", "solutions", "calls", "events" ],
           "maxLength" : 100,
           "minLength" : 0
@@ -801,6 +827,8 @@
         "name" : "emailTemplateId",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -994,8 +1022,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

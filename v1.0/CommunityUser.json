@@ -248,7 +248,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "photoUrl", "name", "id", "label", "type", "contactId" ]
+        "required" : [ "contactId", "id", "label", "name", "photoUrl", "type" ]
       },
       "userFollowersDetailsData" : {
         "type" : [ "null", "array" ],
@@ -304,7 +304,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "photoUrl", "name", "id", "type", "moderatedBy", "moderatedOn", "contactId", "status" ]
+        "required" : [ "contactId", "id", "moderatedBy", "moderatedOn", "name", "photoUrl", "status", "type" ]
       },
       "moderatedUserDetailsData" : {
         "type" : [ "null", "array" ],
@@ -470,7 +470,7 @@
                   "minLength" : 0
                 }
               },
-              "required" : [ "photoUrl", "name", "id", "type", "status", "isModerated", "email", "label" ]
+              "required" : [ "email", "id", "isModerated", "label", "name", "photoUrl", "status", "type" ]
             },
             "examples" : {
               "Valid responses Definitions" : {
@@ -504,10 +504,14 @@
       "limit" : {
         "name" : "limit",
         "in" : "query",
+        "description" : "Number of followers to list",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int32",
+          "description" : "Number of followers to list",
           "maximum" : 100,
           "minimum" : 1,
           "pattern" : "([0-9]+)"
@@ -516,10 +520,14 @@
       "from" : {
         "name" : "from",
         "in" : "query",
+        "description" : "Index number, starting from which the followers must be listed",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int32",
+          "description" : "Index number, starting from which the followers must be listed",
           "minimum" : 0,
           "pattern" : "([0-9]+)"
         }
@@ -528,6 +536,8 @@
         "name" : "userId",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -544,7 +554,8 @@
               "additionalProperties" : false,
               "properties" : {
                 "isModerated" : {
-                  "type" : [ "boolean", "null" ]
+                  "type" : [ "boolean", "null" ],
+                  "description" : "Key that defines whether the user is moderated or not"
                 }
               },
               "required" : [ "isModerated" ]
@@ -593,8 +604,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

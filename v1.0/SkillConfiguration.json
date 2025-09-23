@@ -14,10 +14,14 @@
         "parameters" : [ {
           "name" : "departmentId",
           "in" : "query",
+          "description" : "Department Id",
           "required" : true,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
+            "description" : "Department Id",
             "pattern" : "([0-9]+)"
           }
         }, {
@@ -102,7 +106,7 @@
                   "minLength" : 0
                 }
               },
-              "required" : [ "autoSkillStamping", "departmentId", "attachSkillsOption" ]
+              "required" : [ "attachSkillsOption", "autoSkillStamping", "departmentId" ]
             },
             "examples" : {
               "Valid responses Definitions" : {
@@ -162,8 +166,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

@@ -64,14 +64,16 @@
         "parameters" : [ {
           "name" : "include",
           "in" : "query",
+          "description" : "Additional information related to the category. Values allowed are: publicArticlesCount, allArticlesCount, publishedArticleCount, allArticleTemplateCount and sectionsCount.",
           "required" : false,
           "style" : "simple",
           "explode" : true,
           "schema" : {
             "type" : [ "null", "array" ],
+            "description" : "Additional information related to the category. Values allowed are: publicArticlesCount, allArticlesCount, publishedArticleCount, allArticleTemplateCount and sectionsCount.",
             "items" : {
               "type" : [ "string", "null" ],
-              "enum" : [ "publicArticlesCount", "sectionsCount", "allArticlesCount", "publishedArticleCount", "canCurrentUserReview" ],
+              "enum" : [ "publicArticlesCount", "sectionsCount", "allArticlesCount", "publishedArticleCount", "canCurrentUserReview", "allArticleTemplateCount" ],
               "maxLength" : 100,
               "minLength" : 0
             },
@@ -80,25 +82,37 @@
         }, {
           "name" : "isReviewEnabled",
           "in" : "query",
+          "description" : "Key that specifies whether the category must be reviewed or not",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
-            "type" : [ "boolean", "null" ]
+            "type" : [ "boolean", "null" ],
+            "description" : "Key that specifies whether the category must be reviewed or not"
           }
         }, {
           "name" : "departmentId",
           "in" : "query",
+          "description" : "ID of the department associated with the category",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
+            "description" : "ID of the department associated with the category",
             "pattern" : "([0-9]+)"
           }
         }, {
           "name" : "sortBy",
           "in" : "query",
+          "description" : "Key that sorts the categories, based on a specific attribute: name or order",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Key that sorts the categories, based on a specific attribute: name or order",
             "enum" : [ "name", "order" ],
             "maxLength" : 100,
             "minLength" : 0
@@ -289,6 +303,24 @@
         "description" : "This API fetches the full tree of a root category in your helpdesk",
         "operationId" : "getKBRootCategoryTree",
         "parameters" : [ {
+          "name" : "include",
+          "in" : "query",
+          "description" : "Include params are publicArticlesCount, allArticlesCount, publishedArticleCount, publishedArticleTemplateCount and portalUrl",
+          "required" : false,
+          "style" : "simple",
+          "explode" : true,
+          "schema" : {
+            "type" : [ "null", "array" ],
+            "description" : "Include params are publicArticlesCount, allArticlesCount, publishedArticleCount, publishedArticleTemplateCount and portalUrl",
+            "items" : {
+              "type" : [ "string", "null" ],
+              "enum" : [ "publishedArticleTemplateCount" ],
+              "maxLength" : 100,
+              "minLength" : 0
+            },
+            "uniqueItems" : true
+          }
+        }, {
           "$ref" : "#/components/parameters/rootCategoryId"
         }, {
           "$ref" : "./Common.json#/components/parameters/orgId"
@@ -405,7 +437,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "departmentId", "status", "assignee" ]
+        "required" : [ "assignee", "departmentId", "status" ]
       },
       "commonCategoryResponse" : {
         "type" : [ "null", "object" ],
@@ -530,9 +562,37 @@
             "enum" : [ "SHOW_IN_HELPCENTER", "HIDE_IN_HELPCENTER", "DISABLED", "ENABLED" ],
             "maxLength" : 100,
             "minLength" : 0
+          },
+          "publicArticlesCount" : {
+            "type" : [ "string", "null", "integer" ],
+            "format" : "int32",
+            "pattern" : "([0-9]+)"
+          },
+          "allArticlesCount" : {
+            "type" : [ "string", "null", "integer" ],
+            "format" : "int32",
+            "pattern" : "([0-9]+)"
+          },
+          "allArticleTemplateCount" : {
+            "type" : [ "string", "null", "integer" ],
+            "format" : "int32",
+            "pattern" : "([0-9]+)"
+          },
+          "canCurrentUserReview" : {
+            "type" : [ "boolean", "null" ]
+          },
+          "sectionsCount" : {
+            "type" : [ "string", "null", "integer" ],
+            "format" : "int32",
+            "pattern" : "([0-9]+)"
+          },
+          "publishedArticleCount" : {
+            "type" : [ "string", "null", "integer" ],
+            "format" : "int32",
+            "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "articleViewType", "associatedDepartmentIds", "createdBy", "modifiedBy", "name", "description", "logoUrl", "id", "order", "workspaceId", "encryptedWorkspaceId", "visibility", "translations", "groups", "helpcenterId", "createdTime", "modifiedTime", "isTrashed", "isReviewEnabled", "status", "feedbackTicketConversionPreference", "isFollowing", "primaryDepartmentId", "canCurrentUserModerate", "moderationType" ]
+        "required" : [ "articleViewType", "associatedDepartmentIds", "canCurrentUserModerate", "createdBy", "createdTime", "description", "encryptedWorkspaceId", "feedbackTicketConversionPreference", "groups", "helpcenterId", "id", "isFollowing", "isReviewEnabled", "isTrashed", "logoUrl", "moderationType", "modifiedBy", "modifiedTime", "name", "order", "primaryDepartmentId", "status", "translations", "visibility", "workspaceId" ]
       },
       "addRootTranslationJsonArray" : {
         "type" : [ "null", "array" ],
@@ -547,21 +607,24 @@
           "departmentId" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
+            "description" : "ID of the department in which the tickets must be created",
             "pattern" : "([0-9]+)"
           },
           "assigneeId" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
+            "description" : "ID of the user to whom the tickets must be assigned. If you do not pass a value for this key, the ticket remains unassigned.",
             "pattern" : "([0-9]+)"
           },
           "status" : {
             "type" : [ "string", "null" ],
+            "description" : "Activation status of auto-conversion for the category. Values allowed are: ENABLED and DISABLED",
             "enum" : [ "ENABLED", "DISABLED" ],
             "maxLength" : 100,
             "minLength" : 0
           }
         },
-        "required" : [ "departmentId", "status", "assigneeId" ]
+        "required" : [ "assigneeId", "departmentId", "status" ]
       },
       "data" : {
         "type" : [ "null", "array" ],
@@ -596,7 +659,7 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "name", "id", "photoURL", "emailId" ]
+        "required" : [ "emailId", "id", "name", "photoURL" ]
       },
       "reviewOwnersArray" : {
         "type" : [ "null", "array" ],
@@ -638,7 +701,7 @@
             "pattern" : "([a-zA-Z]{2,4}([-_][a-zA-Z]{2})?)"
           }
         },
-        "required" : [ "description", "name", "id", "permalink", "locale" ]
+        "required" : [ "description", "id", "locale", "name", "permalink" ]
       },
       "rootTreeTranslationResponseJsonArr" : {
         "type" : [ "null", "array" ],
@@ -673,6 +736,11 @@
         "type" : [ "null", "object" ],
         "additionalProperties" : false,
         "properties" : {
+          "publishedArticleTemplateCount" : {
+            "type" : [ "string", "null", "integer" ],
+            "format" : "int32",
+            "pattern" : "([0-9]+)"
+          },
           "isFollowing" : {
             "type" : [ "boolean", "null" ]
           },
@@ -752,7 +820,7 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "level", "name", "description", "logoUrl", "status", "order", "parentCategoryId", "visibility", "translations", "id", "isTrashed", "locale", "rootCategoryId", "children", "isFollowing" ]
+        "required" : [ "children", "description", "id", "isFollowing", "isTrashed", "level", "locale", "logoUrl", "name", "order", "parentCategoryId", "rootCategoryId", "status", "translations", "visibility" ]
       },
       "childArrayOfTree" : {
         "type" : [ "null", "array" ],
@@ -871,51 +939,14 @@
         "content" : {
           "application/json" : {
             "schema" : {
-              "allOf" : [ {
-                "type" : "object",
-                "properties" : {
-                  "data" : {
-                    "type" : "array",
-                    "items" : {
-                      "type" : "object",
-                      "properties" : {
-                        "publicArticlesCount" : {
-                          "type" : [ "string", "null", "integer" ],
-                          "format" : "int32",
-                          "pattern" : "([0-9]+)"
-                        },
-                        "allArticlesCount" : {
-                          "type" : [ "string", "null", "integer" ],
-                          "format" : "int32",
-                          "pattern" : "([0-9]+)"
-                        },
-                        "canCurrentUserReview" : {
-                          "type" : [ "boolean", "null" ]
-                        },
-                        "sectionsCount" : {
-                          "type" : [ "string", "null", "integer" ],
-                          "format" : "int32",
-                          "pattern" : "([0-9]+)"
-                        },
-                        "publishedArticleCount" : {
-                          "type" : [ "string", "null", "integer" ],
-                          "format" : "int32",
-                          "pattern" : "([0-9]+)"
-                        }
-                      }
-                    }
-                  }
+              "type" : [ "null", "object" ],
+              "additionalProperties" : false,
+              "properties" : {
+                "data" : {
+                  "$ref" : "#/components/schemas/data"
                 }
-              }, {
-                "type" : [ "null", "object" ],
-                "additionalProperties" : false,
-                "properties" : {
-                  "data" : {
-                    "$ref" : "#/components/schemas/data"
-                  }
-                },
-                "required" : [ "data" ]
-              } ]
+              },
+              "required" : [ "data" ]
             },
             "examples" : {
               "Valid responses Definitions" : {
@@ -982,6 +1013,7 @@
                     },
                     "associatedDepartmentIds" : [ "5000000063895" ],
                     "publicArticlesCount" : "3",
+                    "allArticleTemplateCount" : "4",
                     "encryptedWorkspaceId" : "04bd200bc14c4cac0c0026a0342c1f21263012407fa56109a37788e786a96ec0383c1eeb08849f9be78a6f7b8b8f31033dde60d41ad95443c6570636db1a9b20",
                     "createdBy" : {
                       "photoURL" : null,
@@ -1116,9 +1148,14 @@
                   "type" : [ "string", "null", "integer" ],
                   "format" : "int32",
                   "pattern" : "([0-9]+)"
+                },
+                "publishedArticleTemplateCount" : {
+                  "type" : [ "string", "null", "integer" ],
+                  "format" : "int32",
+                  "pattern" : "([0-9]+)"
                 }
               },
-              "required" : [ "level", "name", "status", "order", "parentCategoryId", "visibility", "translations", "id", "isTrashed", "locale", "rootCategoryId", "children", "isFollowing", "description", "logoUrl", "canCurrentUserModerate", "moderationType" ]
+              "required" : [ "canCurrentUserModerate", "children", "description", "id", "isFollowing", "isTrashed", "level", "locale", "logoUrl", "moderationType", "name", "order", "parentCategoryId", "rootCategoryId", "status", "translations", "visibility" ]
             },
             "examples" : {
               "Valid responses Definitions" : {
@@ -1206,6 +1243,8 @@
         "name" : "locale",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null" ],
           "enum" : [ "en", "ja", "zh", "es", "de", "fr", "tr", "ru", "pt", "it", "nl", "da", "sv", "pl", "ar", "he", "af", "cs", "fr-ca", "bg", "fi", "el", "hu", "id", "nb", "ro", "th", "uk", "vi", "ur", "hi", "te", "kn", "ta", "mr", "ko", "fa", "bn", "gu", "ms", "ml", "en-gb", "sk", "hr", "sl", "zh_TW", "zh-tw", "ca", "ka", "kk", "my", "km", "pt-br" ],
@@ -1218,6 +1257,8 @@
         "name" : "rootCategoryId",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -1258,18 +1299,21 @@
               "properties" : {
                 "articleViewType" : {
                   "type" : [ "string", "null" ],
+                  "description" : "View to apply while listing help articles. Values allowed are: LISTVIEW and OVERVIEW.",
                   "enum" : [ "LISTVIEW", "OVERVIEW" ],
                   "maxLength" : 100,
                   "minLength" : 0
                 },
                 "visibility" : {
                   "type" : [ "string", "null" ],
+                  "description" : "Visibility setting of the category. Values allowed are: AGENTS, GROUP_USERS, ALL_USERS, NONE, and PRIVATE_IP.",
                   "enum" : [ "ALL_USERS", "AGENTS", "GROUP_USERS", "PRIVATE_IP", "NONE" ],
                   "maxLength" : 100,
                   "minLength" : 0
                 },
                 "description" : {
                   "type" : [ "string", "null" ],
+                  "description" : "A brief description of the category",
                   "maxLength" : 100,
                   "minLength" : 0,
                   "pattern" : "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
@@ -1287,13 +1331,15 @@
                   "uniqueItems" : true
                 },
                 "isReviewEnabled" : {
-                  "type" : [ "boolean", "null" ]
+                  "type" : [ "boolean", "null" ],
+                  "description" : "Key that specifies whether the category must be reviewed or not"
                 },
                 "translations" : {
                   "$ref" : "#/components/schemas/addRootTranslationJsonArray"
                 },
                 "moderationType" : {
                   "type" : [ "string", "null" ],
+                  "description" : "Type of moderation applied to the category. Values allowed are: @NONE@, @ALL_ACTION@, @FIRST_ACTION@",
                   "enum" : [ "FIRST_ACTION", "ALL_ACTION", "NONE" ],
                   "maxLength" : 100,
                   "minLength" : 0
@@ -1309,6 +1355,7 @@
                 },
                 "name" : {
                   "type" : [ "string", "null" ],
+                  "description" : "Name of the category",
                   "maxLength" : 100,
                   "minLength" : 0
                 },
@@ -1325,15 +1372,18 @@
                 "primaryDepartmentId" : {
                   "type" : [ "string", "null", "integer" ],
                   "format" : "int64",
+                  "description" : "ID of the department to which the category belongs",
                   "pattern" : "([0-9]+)"
                 },
                 "logoId" : {
                   "type" : [ "string", "null", "integer" ],
                   "format" : "int64",
+                  "description" : "ID of the logo to set for the category",
                   "pattern" : "([0-9]+)"
                 },
                 "status" : {
                   "type" : [ "string", "null" ],
+                  "description" : "Activation status of the category",
                   "enum" : [ "SHOW_IN_HELPCENTER", "HIDE_IN_HELPCENTER" ],
                   "maxLength" : 100,
                   "minLength" : 0
@@ -1425,9 +1475,10 @@
               "properties" : {
                 "permalink" : {
                   "type" : [ "string", "null" ],
+                  "description" : "The permalink of Solution",
                   "maxLength" : 100,
                   "minLength" : 0,
-                  "pattern" : "[A-Za-z0-9%\\-+\\/=\\P{InBasicLatin}]+"
+                  "pattern" : "[a-zA-Z0-9%\\-_\\P{InBasicLatin}]+"
                 }
               },
               "required" : [ "permalink" ]
@@ -1450,13 +1501,15 @@
               "additionalProperties" : false,
               "properties" : {
                 "isOldPermalinkNeeded" : {
-                  "type" : [ "boolean", "null" ]
+                  "type" : [ "boolean", "null" ],
+                  "description" : "The variable that defines if permalink needs to be added to redirect list. By default, it is true"
                 },
                 "permalink" : {
                   "type" : [ "string", "null" ],
+                  "description" : "The permalink of Solution",
                   "maxLength" : 100,
                   "minLength" : 0,
-                  "pattern" : "[A-Za-z0-9%\\-+\\/=\\P{InBasicLatin}]+"
+                  "pattern" : "[a-zA-Z0-9%\\-_\\P{InBasicLatin}]+"
                 }
               },
               "required" : [ "isOldPermalinkNeeded", "permalink" ]
@@ -1500,8 +1553,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

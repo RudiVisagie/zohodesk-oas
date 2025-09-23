@@ -69,11 +69,13 @@
         }, {
           "name" : "businessHourIds",
           "in" : "query",
+          "description" : "The IDs of the BusinessHours to list separated by commas. You can pass upto 50 IDs.",
           "required" : false,
           "style" : "simple",
           "explode" : true,
           "schema" : {
             "type" : [ "null", "array" ],
+            "description" : "The IDs of the BusinessHours to list separated by commas. You can pass upto 50 IDs.",
             "items" : {
               "type" : [ "string", "null", "integer" ],
               "format" : "int64",
@@ -84,9 +86,13 @@
         }, {
           "name" : "status",
           "in" : "query",
+          "description" : "Activation status of the business hour sets. Values allowed are @ACTIVE@ and @INACTIVE@",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Activation status of the business hour sets. Values allowed are @ACTIVE@ and @INACTIVE@",
             "enum" : [ "ACTIVE", "INACTIVE" ],
             "maxLength" : 100,
             "minLength" : 0
@@ -181,7 +187,7 @@
             "pattern" : "SUNDAY|MONDAY|TUESDAY|WEDNESDAY|THURSDAY|FRIDAY|SATURDAY"
           }
         },
-        "required" : [ "startTime", "endTime", "day" ]
+        "required" : [ "day", "endTime", "startTime" ]
       },
       "businessTimesList" : {
         "type" : [ "null", "array" ],
@@ -211,7 +217,7 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "ruleType", "ruleName", "ruleId" ]
+        "required" : [ "ruleId", "ruleName", "ruleType" ]
       },
       "relatedRulesData" : {
         "type" : [ "null", "array" ],
@@ -319,7 +325,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "id", "name", "status", "type", "businessTimes", "associatedHolidayList", "timeZone", "modifiedTime", "modifiedBy", "createdTime", "createdBy" ]
+        "required" : [ "associatedHolidayList", "businessTimes", "createdBy", "createdTime", "id", "modifiedBy", "modifiedTime", "name", "status", "timeZone", "type" ]
       },
       "businessHourDataArray" : {
         "type" : [ "null", "array" ],
@@ -433,7 +439,7 @@
                   "minLength" : 0
                 }
               },
-              "required" : [ "id", "name", "status", "type", "businessTimes", "associatedHolidayList", "timeZone", "modifiedTime", "modifiedBy", "createdTime", "createdBy" ]
+              "required" : [ "associatedHolidayList", "businessTimes", "createdBy", "createdTime", "id", "modifiedBy", "modifiedTime", "name", "status", "timeZone", "type" ]
             },
             "examples" : {
               "Valid responses Definitions" : {
@@ -833,10 +839,14 @@
       "limit" : {
         "name" : "limit",
         "in" : "query",
+        "description" : "Number of business hour sets to list",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int32",
+          "description" : "Number of business hour sets to list",
           "maximum" : 50,
           "minimum" : 1,
           "pattern" : "([0-9]+)"
@@ -846,6 +856,8 @@
         "name" : "businessHourId",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -855,10 +867,14 @@
       "from" : {
         "name" : "from",
         "in" : "query",
+        "description" : "Index number, starting from which the business hour sets must be listed",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int32",
+          "description" : "Index number, starting from which the business hour sets must be listed",
           "pattern" : "([0-9]+)"
         }
       }
@@ -955,7 +971,7 @@
                   "minLength" : 0
                 }
               },
-              "required" : [ "name", "status", "timeZoneId", "type", "businessTimes" ]
+              "required" : [ "businessTimes", "name", "status", "timeZoneId", "type" ]
             },
             "examples" : {
               "Valid requestBody Definitions" : {
@@ -996,8 +1012,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

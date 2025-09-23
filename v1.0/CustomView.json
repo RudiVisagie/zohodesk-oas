@@ -161,9 +161,13 @@
         "parameters" : [ {
           "name" : "module",
           "in" : "query",
+          "description" : "Module Name (for which the view configured and need to be fetched)",
           "required" : true,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Module Name (for which the view configured and need to be fetched)",
             "enum" : [ "tickets", "contacts", "events", "activities", "tasks", "contracts", "accounts", "calls" ],
             "maxLength" : 100,
             "minLength" : 0
@@ -176,6 +180,8 @@
           "name" : "featureFlags",
           "in" : "header",
           "required" : false,
+          "style" : "simple",
+          "explode" : false,
           "schema" : {
             "type" : [ "string", "null" ],
             "enum" : [ "createdBy" ],
@@ -214,6 +220,8 @@
           "name" : "featureFlags",
           "in" : "header",
           "required" : false,
+          "style" : "simple",
+          "explode" : false,
           "schema" : {
             "type" : [ "string", "null" ],
             "enum" : [ "createdBy" ],
@@ -253,7 +261,9 @@
         "additionalProperties" : false,
         "properties" : {
           "createdBy" : {
-            "type" : [ "object", "null" ],
+            "type" : [ "string", "null", "integer" ],
+            "format" : "int64",
+            "pattern" : "([0-9]+)",
             "properties" : { }
           },
           "isCustomView" : {
@@ -274,9 +284,19 @@
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
             "pattern" : "([0-9]+)"
+          },
+          "deprecatedViewId" : {
+            "type" : [ "string", "null", "integer" ],
+            "format" : "int64",
+            "pattern" : "([0-9]+)"
+          },
+          "viewName" : {
+            "type" : [ "string", "null" ],
+            "maxLength" : 50,
+            "minLength" : 0
           }
         },
-        "required" : [ "isCustomView", "name", "id" ]
+        "required" : [ "deprecatedViewId", "id", "isCustomView", "name", "viewName" ]
       },
       "viewsJson" : {
         "type" : [ "null", "object" ],
@@ -300,9 +320,19 @@
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
             "pattern" : "([0-9]+)"
+          },
+          "deprecatedViewId" : {
+            "type" : [ "string", "null", "integer" ],
+            "format" : "int64",
+            "pattern" : "([0-9]+)"
+          },
+          "viewName" : {
+            "type" : [ "string", "null" ],
+            "maxLength" : 50,
+            "minLength" : 0
           }
         },
-        "required" : [ "isCustomView", "name", "id" ]
+        "required" : [ "isCustomView", "name", "id", "viewName" ]
       },
       "viewsData" : {
         "type" : [ "null", "array" ],
@@ -353,7 +383,7 @@
                   "pattern" : "[0-9a-zA-Z_\\-\\.\\$@%\\?\\,\\:\\'\\P{InBasicLatin}\\s&amp;&lt;&gt;\\+=]+"
                 }
               },
-              "required" : [ "id", "name", "preference", "sanitizedName", "displayLabel" ]
+              "required" : [ "displayLabel", "id", "name", "preference", "sanitizedName" ]
             },
             "examples" : {
               "Valid responses Definitions" : {
@@ -450,7 +480,7 @@
                   "minLength" : 0
                 }
               },
-              "required" : [ "starredViews", "module" ]
+              "required" : [ "module", "starredViews" ]
             },
             "examples" : {
               "Valid responses Definitions" : {
@@ -479,6 +509,8 @@
         "name" : "cvId",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -488,19 +520,27 @@
       "departmentId" : {
         "name" : "departmentId",
         "in" : "query",
+        "description" : "ID of the department in which the view(s) is (are) configured.",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
+          "description" : "ID of the department in which the view(s) is (are) configured.",
           "pattern" : "([0-9]+)"
         }
       },
       "module" : {
         "name" : "module",
         "in" : "query",
+        "description" : "Allowed values are : @tickets@, @tasks@,@contacts@, @accounts@,@contacts@, @products@ ,@activities@,@calls@,@events@.",
         "required" : true,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null" ],
+          "description" : "Allowed values are : @tickets@, @tasks@,@contacts@, @accounts@,@contacts@, @products@ ,@activities@,@calls@,@events@.",
           "enum" : [ "tickets" ],
           "maxLength" : 100,
           "minLength" : 0
@@ -536,8 +576,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

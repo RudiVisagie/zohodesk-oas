@@ -168,18 +168,26 @@
         "parameters" : [ {
           "name" : "limit",
           "in" : "query",
+          "description" : "Number of groups to list. The default value and the maximum value allowed is 50.",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int32",
+            "description" : "Number of groups to list. The default value and the maximum value allowed is 50.",
             "pattern" : "([0-9]+)"
           }
         }, {
           "name" : "searchBy",
           "in" : "query",
+          "description" : "Search keyword to use for finding a particular group The keyword must contain at least two characters.        Three types of search are supported: @keyword*@ (search for values that start with the keyword, @*keyword*@ (search for values that contain the keyword),          and @keyword@ (search for values that are exact matches of the keyword).",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Search keyword to use for finding a particular group The keyword must contain at least two characters.        Three types of search are supported: @keyword*@ (search for values that start with the keyword, @*keyword*@ (search for values that contain the keyword),          and @keyword@ (search for values that are exact matches of the keyword).",
             "maxLength" : 100,
             "minLength" : 0,
             "pattern" : "[0-9a-zA-Z_\\-\\&\\.\\$\\@\\^\\(\\)\\{\\}\\~\\=\\-\\|\\*\\+\\?\\[\\]\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s]+"
@@ -187,18 +195,26 @@
         }, {
           "name" : "from",
           "in" : "query",
+          "description" : "Index number, starting from which the groups must be fetched. The default value is 1. ",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int32",
+            "description" : "Index number, starting from which the groups must be fetched. The default value is 1. ",
             "pattern" : "([0-9]+)"
           }
         }, {
           "name" : "sortBy",
           "in" : "query",
+          "description" : "Key that sorts the list of groups by a particular attribute: -(@createdTime@, @modifiedTime@, @name@, or @count@)",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Key that sorts the list of groups by a particular attribute: -(@createdTime@, @modifiedTime@, @name@, or @count@)",
             "enum" : [ "name", "modifiedTime", "createdTime", "count" ],
             "maxLength" : 100,
             "minLength" : 0
@@ -206,21 +222,15 @@
         }, {
           "name" : "helpCenterId",
           "in" : "query",
+          "description" : "ID of the help center from which the resource must be fetched",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
+            "description" : "ID of the help center from which the resource must be fetched",
             "pattern" : "([0-9]+)"
-          }
-        }, {
-          "name" : "status",
-          "in" : "query",
-          "required" : false,
-          "schema" : {
-            "type" : [ "string", "null" ],
-            "enum" : [ "ACTIVE", "DISABLED" ],
-            "maxLength" : 100,
-            "minLength" : 0
           }
         }, {
           "$ref" : "./Common.json#/components/parameters/orgId"
@@ -330,7 +340,7 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "id", "photoUrl", "name" ]
+        "required" : [ "id", "name", "photoUrl" ]
       },
       "userDetailJson" : {
         "additionalProperties" : false,
@@ -392,7 +402,7 @@
               "minLength" : 0
             }
           },
-          "required" : [ "emailAddress", "userType", "status", "label", "addedTime", "creator" ]
+          "required" : [ "addedTime", "creator", "emailAddress", "label", "status", "userType" ]
         } ]
       },
       "data" : {
@@ -509,7 +519,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "id", "name", "description", "status", "logoUrl", "creator", "modifier", "modifiedTime", "createdTime", "helpCenterId", "count", "isAssociated" ]
+        "required" : [ "count", "createdTime", "creator", "description", "helpCenterId", "id", "isAssociated", "logoUrl", "modifiedTime", "modifier", "name", "status" ]
       },
       "groupsArray" : {
         "type" : [ "null", "array" ],
@@ -564,7 +574,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "id", "name", "logoUrl", "status", "helpCenterId", "addedTime" ]
+        "required" : [ "addedTime", "helpCenterId", "id", "logoUrl", "name", "status" ]
       }
     },
     "responses" : {
@@ -726,7 +736,7 @@
                   "minLength" : 0
                 }
               },
-              "required" : [ "id", "name", "description", "status", "logoUrl", "creator", "modifier", "modifiedTime", "createdTime", "helpCenterId", "count", "isAssociated" ]
+              "required" : [ "count", "createdTime", "creator", "description", "helpCenterId", "id", "isAssociated", "logoUrl", "modifiedTime", "modifier", "name", "status" ]
             },
             "examples" : {
               "Valid responses Definitions" : {
@@ -806,6 +816,8 @@
         "name" : "groupId",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -853,24 +865,22 @@
               "properties" : {
                 "name" : {
                   "type" : [ "string", "null" ],
+                  "description" : "Name of the group",
                   "maxLength" : 100,
                   "minLength" : 0,
                   "pattern" : "[0-9a-zA-Z_\\-\\&\\.\\$\\@\\^\\(\\)\\{\\}\\~\\=\\-\\|\\*\\+\\?\\[\\]\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s]+"
                 },
                 "description" : {
                   "type" : [ "string", "null" ],
+                  "description" : "A brief description of the group",
                   "maxLength" : 100,
                   "minLength" : 0
                 },
                 "logoId" : {
                   "type" : [ "string", "null", "integer" ],
                   "format" : "int64",
-                  "pattern" : "([0-9]+)",
-                  "description" : "ID of the logo to associate with the group"
-                },
-                "status" : {
-                  "type" : [ "string" ],
-                  "enum" : [ "ACTIVE", "DISABLED" ]
+                  "description" : "ID of the logo to associate with the group",
+                  "pattern" : "([0-9]+)"
                 }
               }
             },
@@ -896,30 +906,28 @@
               "properties" : {
                 "name" : {
                   "type" : [ "string", "null" ],
+                  "description" : "Name of the group",
                   "maxLength" : 100,
                   "minLength" : 0,
                   "pattern" : "[0-9a-zA-Z_\\-\\&\\.\\$\\@\\^\\(\\)\\{\\}\\~\\=\\-\\|\\*\\+\\?\\[\\]\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s]+"
                 },
                 "description" : {
                   "type" : [ "string", "null" ],
+                  "description" : "A brief description of the group",
                   "maxLength" : 100,
                   "minLength" : 0
                 },
                 "helpCenterId" : {
                   "type" : [ "string", "null", "integer" ],
                   "format" : "int64",
+                  "description" : "ID of the help center in which the group must be created",
                   "pattern" : "([0-9]+)"
                 },
                 "logoId" : {
                   "type" : [ "string", "null", "integer" ],
                   "format" : "int64",
+                  "description" : "ID of the logo to associate with the group",
                   "pattern" : "([0-9]+)"
-                },
-                "status" : {
-                  "type" : [ "string", "null" ],
-                  "enum" : [ "ACTIVE", "DISABLED" ],
-                  "maxLength" : 100,
-                  "minLength" : 0
                 }
               },
               "required" : [ "helpCenterId", "name" ]
@@ -1026,8 +1034,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

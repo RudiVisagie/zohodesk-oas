@@ -15,6 +15,8 @@
           "name" : "mailReplyAddressId",
           "in" : "path",
           "required" : true,
+          "style" : "simple",
+          "explode" : false,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
@@ -41,54 +43,54 @@
         "description" : "This API lists the mailReplyAddresses configured in your help desk portal.",
         "operationId" : "getReplyMailAddresses",
         "parameters" : [ {
-          "name" : "isVerified",
-          "in" : "query",
-          "required" : false,
-          "schema" : {
-            "type" : [ "boolean", "null" ]
-          }
-        }, {
           "name" : "departmentId",
           "in" : "query",
+          "description" : "ID of the Department from which the addresses need to be queried.",
           "required" : true,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
+            "description" : "ID of the Department from which the addresses need to be queried.",
             "pattern" : "([0-9]+)"
           }
         }, {
           "name" : "limit",
           "in" : "query",
+          "description" : "Number of mail addresses to fetch",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int32",
+            "description" : "Number of mail addresses to fetch",
             "pattern" : "([0-9]+)"
           }
         }, {
           "name" : "from",
           "in" : "query",
+          "description" : "Index number, starting from which the mail addresses must be fetched",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int32",
+            "description" : "Index number, starting from which the mail addresses must be fetched",
             "pattern" : "([0-9]+)"
           }
         }, {
           "name" : "isActive",
           "in" : "query",
+          "description" : "Key that returns if the mailReplyAddress is active or not",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
-            "type" : [ "boolean", "null" ]
-          }
-        }, {
-          "name" : "ticketId",
-          "in" : "query",
-          "required" : false,
-          "schema" : {
-            "type" : [ "string", "null", "integer" ],
-            "format" : "int64",
-            "pattern" : "([0-9]+)"
+            "type" : [ "boolean", "null" ],
+            "description" : "Key that returns if the mailReplyAddress is active or not"
           }
         }, {
           "$ref" : "./Common.json#/components/parameters/orgId"
@@ -173,7 +175,7 @@
             "pattern" : "^[a-zA-Z0-9\\_]([a-zA-Z0-9\\_\\+\\-\\.\\'&]*)@(?=.{4,256}$)(([a-zA-Z0-9]+)(([\\-\\_]*[a-zA-Z0-9])*)[\\.])+[a-zA-Z]{2,22}$"
           }
         },
-        "required" : [ "email", "photoURL", "id", "firstName", "lastName" ]
+        "required" : [ "email", "firstName", "id", "lastName", "photoURL" ]
       },
       "secondListViewJson" : {
         "type" : [ "null", "object" ],
@@ -240,7 +242,7 @@
             "pattern" : "ZohoSMTP|CustomSMTP|Outlook|Office"
           }
         },
-        "required" : [ "address", "isVerified", "displayName", "departmentId", "id", "isActive", "smtpDetails", "serviceProviderType", "createdBy", "modifiedBy", "createdTime", "modifiedTime" ]
+        "required" : [ "address", "createdBy", "createdTime", "departmentId", "displayName", "id", "isActive", "isVerified", "modifiedBy", "modifiedTime", "serviceProviderType", "smtpDetails" ]
       },
       "data" : {
         "type" : [ "null", "array" ],
@@ -366,8 +368,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

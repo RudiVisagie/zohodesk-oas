@@ -12,16 +12,6 @@
         "description" : "This API lists all webhooks configured in your help desk.",
         "operationId" : "getWebhooks",
         "parameters" : [ {
-          "name" : "include",
-          "in" : "query",
-          "required" : false,
-          "schema" : {
-            "type" : [ "string", "null" ],
-            "enum" : [ "extension" ],
-            "maxLength" : 100,
-            "minLength" : 0
-          }
-        }, {
           "$ref" : "./Common.json#/components/parameters/orgId"
         } ],
         "responses" : {
@@ -69,16 +59,6 @@
         "description" : "This API fetches a single webhook from your help desk.",
         "operationId" : "getWebhook",
         "parameters" : [ {
-          "name" : "include",
-          "in" : "query",
-          "required" : false,
-          "schema" : {
-            "type" : [ "string", "null" ],
-            "enum" : [ "extension" ],
-            "maxLength" : 100,
-            "minLength" : 0
-          }
-        }, {
           "$ref" : "#/components/parameters/webhookId"
         }, {
           "$ref" : "./Common.json#/components/parameters/orgId"
@@ -581,8 +561,7 @@
             "type" : [ "null", "object" ],
             "additionalProperties" : false
           }
-        },
-        "required" : [ ]
+        }
       },
       "webhookjson" : {
         "type" : [ "null", "object" ],
@@ -627,7 +606,7 @@
             "pattern" : "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
           }
         },
-        "required" : [ "ignoreSourceId", "url", "isEnabled", "subscriptions", "name", "description", "includeEventsFrom" ]
+        "required" : [ "description", "ignoreSourceId", "includeEventsFrom", "isEnabled", "name", "subscriptions", "url" ]
       },
       "listViewJSON" : {
         "additionalProperties" : false,
@@ -665,7 +644,7 @@
               "minLength" : 0
             }
           },
-          "required" : [ "id", "createdBy", "createdTime", "modifiedTime", "type" ]
+          "required" : [ "createdBy", "createdTime", "id", "modifiedTime", "type" ]
         } ]
       },
       "listViewData" : {
@@ -894,7 +873,7 @@
                     "minLength" : 0
                   }
                 },
-                "required" : [ "id", "createdBy", "createdTime", "modifiedTime", "type" ]
+                "required" : [ "createdBy", "createdTime", "id", "modifiedTime", "type" ]
               } ]
             },
             "examples" : {
@@ -911,6 +890,8 @@
         "name" : "webhookId",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -1060,8 +1041,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

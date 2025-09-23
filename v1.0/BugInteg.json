@@ -15,6 +15,8 @@
           "name" : "bugId",
           "in" : "path",
           "required" : true,
+          "style" : "simple",
+          "explode" : false,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
@@ -81,7 +83,7 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "id", "ticketNumber", "subject", "status", "dueDate", "commentCount" ]
+        "required" : [ "commentCount", "dueDate", "id", "status", "subject", "ticketNumber" ]
       },
       "ticketJsonResponseArr" : {
         "type" : [ "null", "array" ],
@@ -135,8 +137,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

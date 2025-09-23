@@ -90,9 +90,13 @@
         "parameters" : [ {
           "name" : "fileSize",
           "in" : "query",
+          "description" : "Size of the image file to download. Values allowed are @THUMBNAIL@ (image with reduced dimensions and size) and @ACTUAL@ (image with actual dimensions and size). The default value is @ACTUAL@.",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Size of the image file to download. Values allowed are @THUMBNAIL@ (image with reduced dimensions and size) and @ACTUAL@ (image with actual dimensions and size). The default value is @ACTUAL@.",
             "enum" : [ "THUMBNAIL", "ACTUAL" ],
             "maxLength" : 100,
             "minLength" : 0
@@ -231,11 +235,13 @@
         "parameters" : [ {
           "name" : "departmentIds",
           "in" : "query",
+          "description" : "Comma-separated array of department IDs. Maximum number of IDs allowed is 50.",
           "required" : true,
           "style" : "simple",
           "explode" : true,
           "schema" : {
             "type" : [ "null", "array" ],
+            "description" : "Comma-separated array of department IDs. Maximum number of IDs allowed is 50.",
             "items" : {
               "type" : [ "string", "null", "integer" ],
               "format" : "int64",
@@ -272,9 +278,13 @@
         "parameters" : [ {
           "name" : "fieldName",
           "in" : "query",
+          "description" : "Name of the field that must be used for searching and listing agents. Values allowed are: @firstName@, @lastName@, @name@, and @emailId@.",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Name of the field that must be used for searching and listing agents. Values allowed are: @firstName@, @lastName@, @name@, and @emailId@.",
             "enum" : [ "firstName", "lastName", "emailId", "name" ],
             "maxLength" : 100,
             "minLength" : 0
@@ -284,16 +294,24 @@
         }, {
           "name" : "isLightAgent",
           "in" : "query",
+          "description" : "Key that denotes if the agents must be light or non light.",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
-            "type" : [ "boolean", "null" ]
+            "type" : [ "boolean", "null" ],
+            "description" : "Key that denotes if the agents must be light or non light."
           }
         }, {
           "name" : "sortOrder",
           "in" : "query",
+          "description" : "To sort the available list of agents in either ascending or descending order. Values allowed are: @asc@ or @desc@",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "To sort the available list of agents in either ascending or descending order. Values allowed are: @asc@ or @desc@",
             "enum" : [ "asc", "desc" ],
             "maxLength" : 100,
             "minLength" : 0
@@ -305,16 +323,24 @@
         }, {
           "name" : "isConfirmed",
           "in" : "query",
+          "description" : "Key that denotes if the agents must be confirmed or unconfirmed.",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
-            "type" : [ "boolean", "null" ]
+            "type" : [ "boolean", "null" ],
+            "description" : "Key that denotes if the agents must be confirmed or unconfirmed."
           }
         }, {
           "name" : "status",
           "in" : "query",
+          "description" : "Key that filters agents, based on their activation status: @ACTIVE@ or @DISABLED@",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Key that filters agents, based on their activation status: @ACTIVE@ or @DISABLED@",
             "enum" : [ "ACTIVE", "DISABLED" ],
             "maxLength" : 100,
             "minLength" : 0
@@ -395,9 +421,13 @@
         "parameters" : [ {
           "name" : "chatStatus",
           "in" : "query",
+          "description" : "Key that filters departments based on their chat status. Values allowed are @AVAILABLE@, @DISABLED@, @NOT_CREATED@, and @${UNAVAILABLE}@. @${UNAVAILABLE}@ refers to departments which are not available for chat.",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Key that filters departments based on their chat status. Values allowed are @AVAILABLE@, @DISABLED@, @NOT_CREATED@, and @${UNAVAILABLE}@. @${UNAVAILABLE}@ refers to departments which are not available for chat.",
             "enum" : [ "AVAILABLE", "DISABLED", "NOT_CREATED", "${UNAVAILABLE}" ],
             "maxLength" : 100,
             "minLength" : 0
@@ -407,9 +437,13 @@
         }, {
           "name" : "isEnabled",
           "in" : "query",
+          "description" : "Key that filters departments based on their enabled status",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
-            "type" : [ "boolean", "null" ]
+            "type" : [ "boolean", "null" ],
+            "description" : "Key that filters departments based on their enabled status"
           }
         }, {
           "$ref" : "#/components/parameters/limit"
@@ -465,9 +499,13 @@
         "parameters" : [ {
           "name" : "departmentName",
           "in" : "query",
+          "description" : "Name of the department for which you want to check duplicate entries",
           "required" : true,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Name of the department for which you want to check duplicate entries",
             "maxLength" : 200,
             "minLength" : 0,
             "pattern" : "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
@@ -562,7 +600,7 @@
             "pattern" : "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
           }
         },
-        "required" : [ "hasLogo", "isVisibleInCustomerPortal", "isAssignToTeamEnabled", "isEnabled", "creatorId", "name", "description", "id", "nameInCustomerPortal", "isDefault", "chatStatus", "createdTime", "sanitizedName" ]
+        "required" : [ "chatStatus", "createdTime", "creatorId", "description", "hasLogo", "id", "isAssignToTeamEnabled", "isDefault", "isEnabled", "isVisibleInCustomerPortal", "name", "nameInCustomerPortal", "sanitizedName" ]
       },
       "data" : {
         "type" : [ "null", "array" ],
@@ -575,10 +613,12 @@
         "additionalProperties" : false,
         "properties" : {
           "isAssignToTeamEnabled" : {
-            "type" : [ "boolean", "null" ]
+            "type" : [ "boolean", "null" ],
+            "description" : "Key that denotes if the assign to team functionality is enabled or not"
           },
           "nameInCustomerPortal" : {
             "type" : [ "string", "null" ],
+            "description" : "Display name of the department in the help center",
             "maxLength" : 200,
             "minLength" : 0,
             "pattern" : "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
@@ -757,9 +797,13 @@
       "searchStr" : {
         "name" : "searchStr",
         "in" : "query",
+        "description" : "String to search for agents by first name, last name, or email ID. The string must contain at least one character. Three search methods are supported: 1) string* - Searches for agents whose first name, last name, or email ID start with the string, 2) *string* - Searches for agents whose first name, last name, or email ID contain the string, 3) string - Searches for agents whose first name, last name, or email ID is an exact match for the string",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null" ],
+          "description" : "String to search for agents by first name, last name, or email ID. The string must contain at least one character. Three search methods are supported: 1) string* - Searches for agents whose first name, last name, or email ID start with the string, 2) *string* - Searches for agents whose first name, last name, or email ID contain the string, 3) string - Searches for agents whose first name, last name, or email ID is an exact match for the string",
           "maxLength" : 100,
           "minLength" : 0
         }
@@ -768,6 +812,8 @@
         "name" : "departmentId",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -777,10 +823,14 @@
       "limit" : {
         "name" : "limit",
         "in" : "query",
+        "description" : "Number of agents to fetch; default value is 10 and maximum value is 200",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int32",
+          "description" : "Number of agents to fetch; default value is 10 and maximum value is 200",
           "maximum" : 200,
           "minimum" : 0,
           "pattern" : "([0-9]+)"
@@ -789,10 +839,14 @@
       "from" : {
         "name" : "from",
         "in" : "query",
+        "description" : "Index number, starting from which the agents must be listed",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int32",
+          "description" : "Index number, starting from which the agents must be listed",
           "minimum" : 0,
           "pattern" : "([0-9]+)"
         }
@@ -954,10 +1008,12 @@
               "additionalProperties" : false,
               "properties" : {
                 "isAssignToTeamEnabled" : {
-                  "type" : [ "boolean", "null" ]
+                  "type" : [ "boolean", "null" ],
+                  "description" : "Key that denotes if the assign to team functionality is enabled or not"
                 },
                 "nameInCustomerPortal" : {
                   "type" : [ "string", "null" ],
+                  "description" : "Display name of the department in the help center",
                   "maxLength" : 200,
                   "minLength" : 0,
                   "pattern" : "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
@@ -986,16 +1042,19 @@
                 "type" : [ "null", "object" ],
                 "properties" : {
                   "isVisibleInCustomerPortal" : {
-                    "type" : [ "boolean", "null" ]
+                    "type" : [ "boolean", "null" ],
+                    "description" : "Key that denotes if the department is visible in the help center or not"
                   },
                   "name" : {
                     "type" : [ "string", "null" ],
+                    "description" : "Name of the department",
                     "maxLength" : 200,
                     "minLength" : 0,
                     "pattern" : "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
                   },
                   "description" : {
                     "type" : [ "string", "null" ],
+                    "description" : "A short description of the department",
                     "maxLength" : 100,
                     "minLength" : 0
                   },
@@ -1034,8 +1093,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

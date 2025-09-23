@@ -14,10 +14,14 @@
         "parameters" : [ {
           "name" : "limit",
           "in" : "query",
+          "description" : "Number of holiday lists to list",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int32",
+            "description" : "Number of holiday lists to list",
             "maximum" : 50,
             "minimum" : 1,
             "pattern" : "([0-9]+)"
@@ -25,18 +29,26 @@
         }, {
           "name" : "from",
           "in" : "query",
+          "description" : "Index number, starting from which the holiday lists must be listed",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int32",
+            "description" : "Index number, starting from which the holiday lists must be listed",
             "pattern" : "([0-9]+)"
           }
         }, {
           "name" : "status",
           "in" : "query",
+          "description" : "Activation status of the holiday list. Values allowed are @ACTIVE@ and @INACTIVE@",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Activation status of the holiday list. Values allowed are @ACTIVE@ and @INACTIVE@",
             "enum" : [ "ACTIVE", "INACTIVE" ],
             "maxLength" : 100,
             "minLength" : 0
@@ -155,7 +167,7 @@
             "pattern" : "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
           }
         },
-        "required" : [ "businessHourId", "businessHourStatus", "businessHourName" ]
+        "required" : [ "businessHourId", "businessHourName", "businessHourStatus" ]
       },
       "associatedBusinessHoursArr" : {
         "type" : [ "null", "array" ],
@@ -210,7 +222,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "id", "name", "status", "associatedBusinessHours", "modifiedTime", "modifiedBy", "createdTime", "createdBy" ]
+        "required" : [ "associatedBusinessHours", "createdBy", "createdTime", "id", "modifiedBy", "modifiedTime", "name", "status" ]
       },
       "holidayListDataArray" : {
         "type" : [ "null", "array" ],
@@ -241,7 +253,7 @@
             "pattern" : "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
           }
         },
-        "required" : [ "holidayName", "from", "to" ]
+        "required" : [ "from", "holidayName", "to" ]
       },
       "holidayList" : {
         "type" : [ "null", "array" ],
@@ -393,6 +405,8 @@
         "name" : "holidayListId",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -509,8 +523,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

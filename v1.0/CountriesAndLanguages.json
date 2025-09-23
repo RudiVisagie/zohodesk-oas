@@ -17,6 +17,7 @@
             "$ref" : "#/components/responses/countriesCommonResponse"
           }
         },
+        "security" : [ { } ],
         "x-audience" : [ "external-public" ]
       }
     },
@@ -32,6 +33,7 @@
             "$ref" : "#/components/responses/languagesCommonResponse"
           }
         },
+        "security" : [ { } ],
         "x-audience" : [ "external-public" ]
       }
     },
@@ -47,6 +49,7 @@
             "$ref" : "#/components/responses/timeZoneCommonResponse"
           }
         },
+        "security" : [ { } ],
         "x-audience" : [ "external-public" ]
       }
     }
@@ -1540,7 +1543,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "Papua New Guinea", "Cambodia", "Kazakhstan", "Paraguay", "Syria", "Bahamas", "Solomon Islands", "Montserrat", "Mali", "Marshall Islands", "Guadeloupe", "Panama", "Laos", "Vatican", "Argentina", "Aruba", "Falkland Islands", "Virgin Islands", "Seychelles", "Belize", "Zambia", "Bahrain", "Congo", "Namibia", "Turkey", "Comoros", "Faroe Islands", "Finland", "Netherlands Antilles", "Georgia", "Yemen", "Eritrea", "Puerto Rico", "Madagascar", "Libya", "Sweden", "Malawi", "Andorra", "Liechtenstein", "Algerian", "Poland", "Bulgaria", "Jordan", "Tunisia", "Tuvalu", "United Arab Emirates", "Kenya", "French Polynesia", "Brunei", "Djibouti", "Lebanon", "Azerbaijan", "Cuba", "Czech Republic", "Mauritania", "Saint Lucia", "Mayotte", "Israel", "San Marino", "Tajikistan", "Myanmar", "Cameroon", "Gibraltar", "Cyprus", "Northern Mariana Islands", "Malaysia", "BelgiumFrench", "dIvoire", "Iceland", "Oman", "Armenia", "Gabon", "CanadaFrench", "Brazil", "Slovenia", "LuxembourgFrench", "Antigua and Barbuda", "Colombia", "Ecuador", "Moldova", "Vanuatu", "United States Minor Outlying Islands", "Cocos Islands", "Honduras", "Italy", "Antarctica", "Nauru", "SwitzerlandFrench", "Haiti", "Afghanistan", "Burundi", "CanadaEnglish", "Singapore", "French Guiana", "GuineaBissau", "American Samoa", "Christmas Island", "Russia", "Netherlands", "China", "Martinique", "The Democratic Republic Of Congo", "Kyrgyzstan", "Wallis And Futuna", "Reunion", "Saint Pierre And Miquelon", "Bhutan", "Romania", "Togo", "Philippines", "Uzbekistan", "Pitcairn", "British Virgin Islands", "Zimbabwe", "British Indian Ocean Territory", "Dominica", "Indonesia", "Benin", "Angola", "Sudan", "Portugal", "New Caledonia", "Grenada", "North Korea", "Cayman Islands", "Greece", "Latvia", "Mongolia", "Iran", "Morocco", "Guatemala", "Guyana", "Iraq", "Chile", "Nepal", "SpainCatalan", "Tanzania", "Ukraine", "Ghana", "Anguilla", "Saint Vincent And The Grenadines", "SwitzerlandItalian", "India", "Maldives", "Taiwan", "South Africa", "Trinidad and Tobago", "Bermuda", "Central African Republic", "Jamaica", "Peru", "Turkmenistan", "Germany", "Fiji", "Tokelau", "Hong Kong", "Guinea", "United States", "Chad", "Somalia", "Thailand", "Equatorial Guinea", "Kiribati", "Costa Rica", "Vietnam", "Kuwait", "Nigeria", "Croatia", "Sao Tome And Principe", "Cook Islands", "Sri Lanka", "Uruguay", "United Kingdom", "Samoa", "Palestine", "Liberia", "Venezuela", "Burkina Faso", "Australia", "Swaziland", "Palau", "Turks And Caicos Islands", "Estonia", "Niue", "Heard Island And McDonald Islands", "Svalbard And Jan Mayen", "BelgiumDutch", "SpainSpanish", "Austria", "South Korea", "Mozambique", "El Salvador", "Monaco", "Guam", "Lesotho", "Tonga", "Western Sahara", "Hungary", "land Islands", "Japan", "Belarus", "SwitzerlandGerman", "Mauritius", "Bouvet Island", "Norfolk Island", "New Zealand", "Senegal", "TimorLeste", "Macedonia", "Ethiopia", "Egypt", "Sierra Leone", "Bolivia", "LuxembourgGerman", "Malta", "Saudi Arabia", "Cape Verde", "South Georgia And The South Sandwich Islands", "Pakistan", "Gambia", "Ireland", "Qatar", "Serbia and Montenegro", "Slovakia", "France", "Lithuania", "Bosnia and Herzegovina", "Albanian", "Niger", "Rwanda", "Saint Kitts And Nevis", "French Southern Territories", "Bangladesh", "Barbados", "Nicaragua", "Norway", "Botswana", "Macao", "Denmark", "Dominican Republic", "Mexico", "Uganda", "Micronesia", "Suriname", "Greenland", "Saint Helena", "Kosovo" ]
+        "required" : [ "Afghanistan", "Albanian", "Algerian", "American Samoa", "Andorra", "Angola", "Anguilla", "Antarctica", "Antigua and Barbuda", "Argentina", "Armenia", "Aruba", "Australia", "Austria", "Azerbaijan", "Bahamas", "Bahrain", "Bangladesh", "Barbados", "Belarus", "BelgiumDutch", "BelgiumFrench", "Belize", "Benin", "Bermuda", "Bhutan", "Bolivia", "Bosnia and Herzegovina", "Botswana", "Bouvet Island", "Brazil", "British Indian Ocean Territory", "British Virgin Islands", "Brunei", "Bulgaria", "Burkina Faso", "Burundi", "Cambodia", "Cameroon", "CanadaEnglish", "CanadaFrench", "Cape Verde", "Cayman Islands", "Central African Republic", "Chad", "Chile", "China", "Christmas Island", "Cocos Islands", "Colombia", "Comoros", "Congo", "Cook Islands", "Costa Rica", "Croatia", "Cuba", "Cyprus", "Czech Republic", "Denmark", "Djibouti", "Dominica", "Dominican Republic", "Ecuador", "Egypt", "El Salvador", "Equatorial Guinea", "Eritrea", "Estonia", "Ethiopia", "Falkland Islands", "Faroe Islands", "Fiji", "Finland", "France", "French Guiana", "French Polynesia", "French Southern Territories", "Gabon", "Gambia", "Georgia", "Germany", "Ghana", "Gibraltar", "Greece", "Greenland", "Grenada", "Guadeloupe", "Guam", "Guatemala", "Guinea", "GuineaBissau", "Guyana", "Haiti", "Heard Island And McDonald Islands", "Honduras", "Hong Kong", "Hungary", "Iceland", "India", "Indonesia", "Iran", "Iraq", "Ireland", "Israel", "Italy", "Jamaica", "Japan", "Jordan", "Kazakhstan", "Kenya", "Kiribati", "Kosovo", "Kuwait", "Kyrgyzstan", "Laos", "Latvia", "Lebanon", "Lesotho", "Liberia", "Libya", "Liechtenstein", "Lithuania", "LuxembourgFrench", "LuxembourgGerman", "Macao", "Macedonia", "Madagascar", "Malawi", "Malaysia", "Maldives", "Mali", "Malta", "Marshall Islands", "Martinique", "Mauritania", "Mauritius", "Mayotte", "Mexico", "Micronesia", "Moldova", "Monaco", "Mongolia", "Montserrat", "Morocco", "Mozambique", "Myanmar", "Namibia", "Nauru", "Nepal", "Netherlands", "Netherlands Antilles", "New Caledonia", "New Zealand", "Nicaragua", "Niger", "Nigeria", "Niue", "Norfolk Island", "North Korea", "Northern Mariana Islands", "Norway", "Oman", "Pakistan", "Palau", "Palestine", "Panama", "Papua New Guinea", "Paraguay", "Peru", "Philippines", "Pitcairn", "Poland", "Portugal", "Puerto Rico", "Qatar", "Reunion", "Romania", "Russia", "Rwanda", "Saint Helena", "Saint Kitts And Nevis", "Saint Lucia", "Saint Pierre And Miquelon", "Saint Vincent And The Grenadines", "Samoa", "San Marino", "Sao Tome And Principe", "Saudi Arabia", "Senegal", "Serbia and Montenegro", "Seychelles", "Sierra Leone", "Singapore", "Slovakia", "Slovenia", "Solomon Islands", "Somalia", "South Africa", "South Georgia And The South Sandwich Islands", "South Korea", "SpainCatalan", "SpainSpanish", "Sri Lanka", "Sudan", "Suriname", "Svalbard And Jan Mayen", "Swaziland", "Sweden", "SwitzerlandFrench", "SwitzerlandGerman", "SwitzerlandItalian", "Syria", "Taiwan", "Tajikistan", "Tanzania", "Thailand", "The Democratic Republic Of Congo", "TimorLeste", "Togo", "Tokelau", "Tonga", "Trinidad and Tobago", "Tunisia", "Turkey", "Turkmenistan", "Turks And Caicos Islands", "Tuvalu", "Uganda", "Ukraine", "United Arab Emirates", "United Kingdom", "United States", "United States Minor Outlying Islands", "Uruguay", "Uzbekistan", "Vanuatu", "Vatican", "Venezuela", "Vietnam", "Virgin Islands", "Wallis And Futuna", "Western Sahara", "Yemen", "Zambia", "Zimbabwe", "dIvoire", "land Islands" ]
       },
       "countriesResponseObject" : {
         "type" : [ "null", "object" ],
@@ -1567,7 +1570,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "name", "id", "currencySymbol", "currencyCode" ]
+        "required" : [ "currencyCode", "currencySymbol", "id", "name" ]
       },
       "countriesResponseArray" : {
         "type" : [ "null", "array" ],
@@ -1742,7 +1745,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "English", "Japanese", "Chinese (Traditional)", "Chinese (Simplified)", "Spanish", "German", "French", "Turkish", "Russian", "Portuguese", "Italian", "Dutch", "Danish", "Polish", "Swedish", "Indonesian", "Hindi", "Romanian", "Tamil", "Telugu", "Vietnamese", "Korean", "Arabic", "Hebrew", "Kazakh", "Icelandic", "Thai" ]
+        "required" : [ "Arabic", "Chinese (Simplified)", "Chinese (Traditional)", "Danish", "Dutch", "English", "French", "German", "Hebrew", "Hindi", "Icelandic", "Indonesian", "Italian", "Japanese", "Kazakh", "Korean", "Polish", "Portuguese", "Romanian", "Russian", "Spanish", "Swedish", "Tamil", "Telugu", "Thai", "Turkish", "Vietnamese" ]
       },
       "timeZoneResponseObject" : {
         "type" : [ "null", "object" ],
@@ -1761,7 +1764,7 @@
             "pattern" : "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
           }
         },
-        "required" : [ "name", "id" ]
+        "required" : [ "id", "name" ]
       },
       "timeZoneResponseArray" : {
         "type" : [ "null", "array" ],
@@ -5222,11 +5225,14 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "jwt-oauth" : {
         "$ref" : "./Common.json#/components/securitySchemes/jwt-oauth"
       },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

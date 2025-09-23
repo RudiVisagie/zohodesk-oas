@@ -8,11 +8,11 @@
   "components" : {
     "schemas" : {
       "massActionResponse" : {
-        "type" : [ "object" ],
+        "type" : "object",
         "additionalProperties" : false,
         "properties" : {
           "success" : {
-            "type" : [ "boolean" ]
+            "type" : "boolean"
           },
           "id" : {
             "type" : [ "string", "integer" ],
@@ -23,10 +23,10 @@
             "$ref" : "./MassActionError.json#/components/schemas/massActionErrorResponse"
           }
         },
-        "required" : [ "id", "success", "errors" ]
+        "required" : [ "errors", "id", "success" ]
       },
       "results" : {
-        "type" : [ "array" ],
+        "type" : "array",
         "items" : {
           "$ref" : "#/components/schemas/massActionResponse"
         }
@@ -38,7 +38,7 @@
         "content" : {
           "application/json" : {
             "schema" : {
-              "type" : [ "object" ],
+              "type" : "object",
               "additionalProperties" : false,
               "properties" : {
                 "results" : {
@@ -73,8 +73,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

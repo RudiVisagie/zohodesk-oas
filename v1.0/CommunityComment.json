@@ -114,9 +114,13 @@
         }, {
           "name" : "status",
           "in" : "query",
+          "description" : "Moderation status of the comments. Values allowed are: @AWAITINGAPPROVAL@, @SPAM@, and @TRASHED@.",
           "required" : true,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Moderation status of the comments. Values allowed are: @AWAITINGAPPROVAL@, @SPAM@, and @TRASHED@.",
             "enum" : [ "SPAM", "TRASHED", "AWAITINGAPPROVAL" ],
             "maxLength" : 100,
             "minLength" : 0
@@ -176,18 +180,26 @@
         "parameters" : [ {
           "name" : "viewId",
           "in" : "query",
+          "description" : "ID of a view for which you need to get the count",
           "required" : true,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
+            "description" : "ID of a view for which you need to get the count",
             "pattern" : "([0-9]+)"
           }
         }, {
           "name" : "type",
           "in" : "query",
+          "description" : "Type of topics to list. Values allowed are: @ANNOUNCEMENT@, @DISCUSSION@, @IDEA@, @PROBLEM@, and @QUESTION@.",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Type of topics to list. Values allowed are: @ANNOUNCEMENT@, @DISCUSSION@, @IDEA@, @PROBLEM@, and @QUESTION@.",
             "enum" : [ "QUESTION", "IDEA", "ANNOUNCEMENT", "PROBLEM", "DISCUSSION" ],
             "maxLength" : 100,
             "minLength" : 0
@@ -358,6 +370,8 @@
           "name" : "parentCommentId",
           "in" : "path",
           "required" : true,
+          "style" : "simple",
+          "explode" : false,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
@@ -447,6 +461,8 @@
           "name" : "userId",
           "in" : "path",
           "required" : true,
+          "style" : "simple",
+          "explode" : false,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
@@ -551,9 +567,13 @@
         "parameters" : [ {
           "name" : "latestCommentsFirst",
           "in" : "query",
+          "description" : "Key that defines the listing order of the comments. Setting @TRUE@ lists the latest comments first (descending order) and setting @FALSE@ lists the oldest comments first (ascending order).",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
-            "type" : [ "boolean", "null" ]
+            "type" : [ "boolean", "null" ],
+            "description" : "Key that defines the listing order of the comments. Setting @TRUE@ lists the latest comments first (descending order) and setting @FALSE@ lists the oldest comments first (ascending order)."
           }
         }, {
           "$ref" : "#/components/parameters/limit"
@@ -665,7 +685,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "photoUrl", "name", "id", "type", "label", "contactId" ]
+        "required" : [ "contactId", "id", "label", "name", "photoUrl", "type" ]
       },
       "getModertionComments" : {
         "type" : [ "null", "object" ],
@@ -736,7 +756,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "id", "createdTime", "creator", "summary", "topicPermalink", "subject", "topicId", "status", "categoryId", "trashedBy", "mentions", "topicType", "trashedTime" ]
+        "required" : [ "categoryId", "createdTime", "creator", "id", "mentions", "status", "subject", "summary", "topicId", "topicPermalink", "topicType", "trashedBy", "trashedTime" ]
       },
       "getModerationCommentsData" : {
         "type" : [ "null", "array" ],
@@ -770,7 +790,7 @@
             "pattern" : "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
           }
         },
-        "required" : [ "size", "name", "id", "href" ]
+        "required" : [ "href", "id", "name", "size" ]
       },
       "attachments" : {
         "type" : [ "null", "array" ],
@@ -828,7 +848,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "id", "content", "createdTime", "modifiedTime", "creator", "modifiedBy", "attachments", "status", "mentions", "parentCommentId" ]
+        "required" : [ "attachments", "content", "createdTime", "creator", "id", "mentions", "modifiedBy", "modifiedTime", "parentCommentId", "status" ]
       },
       "repliesResponseArray" : {
         "type" : [ "null", "array" ],
@@ -887,7 +907,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "id", "content", "createdTime", "modifiedTime", "creator", "modifiedBy", "attachments", "status", "mentions", "topicType" ]
+        "required" : [ "attachments", "content", "createdTime", "creator", "id", "mentions", "modifiedBy", "modifiedTime", "status", "topicType" ]
       },
       "getUserComments" : {
         "type" : [ "null", "object" ],
@@ -951,7 +971,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "topicId", "parentCommentId", "createdTime", "status", "summary", "creator", "id", "topicPermalink", "categoryId", "subject", "topicType" ]
+        "required" : [ "categoryId", "createdTime", "creator", "id", "parentCommentId", "status", "subject", "summary", "topicId", "topicPermalink", "topicType" ]
       },
       "getUserCommentsData" : {
         "type" : [ "null", "array" ],
@@ -1193,7 +1213,7 @@
                   "minLength" : 0
                 }
               },
-              "required" : [ "id", "content", "createdTime", "modifiedTime", "creator", "modifiedBy", "attachments", "status", "mentions", "parentCommentId" ]
+              "required" : [ "attachments", "content", "createdTime", "creator", "id", "mentions", "modifiedBy", "modifiedTime", "parentCommentId", "status" ]
             },
             "examples" : {
               "Valid responses Definitions" : {
@@ -1403,6 +1423,8 @@
         "name" : "topicId",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -1412,10 +1434,14 @@
       "limit" : {
         "name" : "limit",
         "in" : "query",
+        "description" : "Number of comments to list",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int32",
+          "description" : "Number of comments to list",
           "maximum" : 100,
           "minimum" : 1,
           "pattern" : "([0-9]+)"
@@ -1425,6 +1451,8 @@
         "name" : "replyId",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -1435,6 +1463,8 @@
         "name" : "commentId",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -1444,19 +1474,27 @@
       "from" : {
         "name" : "from",
         "in" : "query",
+        "description" : "Index number, starting from which the comments must be listed",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int32",
+          "description" : "Index number, starting from which the comments must be listed",
           "pattern" : "([0-9]+)"
         }
       },
       "startTime" : {
         "name" : "startTime",
         "in" : "query",
+        "description" : "Starting time of the time range in which the comments should have been created. The value must be expressed according to the GMT time zone.",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null" ],
+          "description" : "Starting time of the time range in which the comments should have been created. The value must be expressed according to the GMT time zone.",
           "maxLength" : 100,
           "minLength" : 0,
           "pattern" : "(((19|20)\\d\\d)[-/.]{1}(0?[1-9]|1[012])[-/.]{1}(0?[1-9]|[12][0-9]|3[01])(T)([01]?[0-9]|2[0-3]):[0-5]?[0-9]:[0-5]?[0-9]([/.][\\d]{0,3})?(Z))"
@@ -1465,9 +1503,13 @@
       "endTime" : {
         "name" : "endTime",
         "in" : "query",
+        "description" : "Ending time of the time range in which the comments should have been created. The value must be expressed according to the GMT time zone.",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null" ],
+          "description" : "Ending time of the time range in which the comments should have been created. The value must be expressed according to the GMT time zone.",
           "maxLength" : 100,
           "minLength" : 0,
           "pattern" : "(((19|20)\\d\\d)[-/.]{1}(0?[1-9]|1[012])[-/.]{1}(0?[1-9]|[12][0-9]|3[01])(T)([01]?[0-9]|2[0-3]):[0-5]?[0-9]:[0-5]?[0-9]([/.][\\d]{0,3})?(Z))"
@@ -1476,10 +1518,14 @@
       "categoryId" : {
         "name" : "categoryId",
         "in" : "query",
+        "description" : "ID of the community category from which the comments must be fetched",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
+          "description" : "ID of the community category from which the comments must be fetched",
           "pattern" : "([0-9]+)"
         }
       }
@@ -1494,6 +1540,7 @@
               "properties" : {
                 "reason" : {
                   "type" : [ "string", "null" ],
+                  "description" : "Reason for marking the comment as spam",
                   "maxLength" : 1000,
                   "minLength" : 0
                 },
@@ -1599,11 +1646,13 @@
                 },
                 "content" : {
                   "type" : [ "string", "null" ],
+                  "description" : "Content of the comment/reply",
                   "maxLength" : 50000,
                   "minLength" : 0
                 },
                 "notifyMentions" : {
-                  "type" : [ "boolean", "null" ]
+                  "type" : [ "boolean", "null" ],
+                  "description" : "whether to notify mentioned user while updateing content."
                 }
               }
             },
@@ -1666,6 +1715,7 @@
                 },
                 "content" : {
                   "type" : [ "string", "null" ],
+                  "description" : "Content of the reply",
                   "maxLength" : 50000,
                   "minLength" : 0
                 }
@@ -1701,11 +1751,13 @@
                 },
                 "content" : {
                   "type" : [ "string", "null" ],
+                  "description" : "Content of the comment/reply",
                   "maxLength" : 50000,
                   "minLength" : 0
                 },
                 "notifyMentions" : {
-                  "type" : [ "boolean", "null" ]
+                  "type" : [ "boolean", "null" ],
+                  "description" : "whether to notify mentioned user while updateing content."
                 }
               }
             },
@@ -1768,6 +1820,7 @@
                 },
                 "content" : {
                   "type" : [ "string", "null" ],
+                  "description" : "Content of the comment",
                   "maxLength" : 50000,
                   "minLength" : 0
                 }
@@ -1790,8 +1843,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

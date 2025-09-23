@@ -12,63 +12,9 @@
         "description" : "This API fetches a specific number of articles from your knowledge base, based on the limit defined.",
         "operationId" : "getArticles",
         "parameters" : [ {
-          "name" : "unAvailableLocales",
-          "in" : "query",
-          "required" : false,
-          "style" : "simple",
-          "explode" : true,
-          "schema" : {
-            "type" : [ "null", "array" ],
-            "items" : {
-              "type" : [ "string", "null" ],
-              "enum" : [ "en", "ja", "zh", "es", "de", "fr", "tr", "ru", "pt", "it", "nl", "da", "sv", "pl", "ar", "he", "af", "cs", "fr-ca", "bg", "fi", "el", "hu", "id", "nb", "ro", "th", "uk", "vi", "ur", "hi", "te", "kn", "ta", "mr", "ko", "fa", "bn", "gu", "ms", "ml", "en-gb", "sk", "hr", "sl", "zh_TW", "zh-tw", "ca", "ka", "kk", "my", "km", "pt-br" ],
-              "maxLength" : 100,
-              "minLength" : 0,
-              "pattern" : "([a-zA-Z]{2,4}([-_][a-zA-Z]{2})?)"
-            },
-            "uniqueItems" : false
-          }
-        }, {
-          "name" : "createdTimeRange",
-          "in" : "query",
-          "required" : false,
-          "schema" : {
-            "type" : [ "string", "null" ],
-            "maxLength" : 100,
-            "minLength" : 0,
-            "pattern" : "(((19|20)\\d\\d)[-/.]{1}(0?[1-9]|1[012])[-/.]{1}(0?[1-9]|[12][0-9]|3[01])(T)([01]?[0-9]|2[0-3]):[0-5]?[0-9]:[0-5]?[0-9]([/.][\\d]{0,3})?(Z)),(((19|20)\\d\\d)[-/.]{1}(0?[1-9]|1[012])[-/.]{1}(0?[1-9]|[12][0-9]|3[01])(T)([01]?[0-9]|2[0-3]):[0-5]?[0-9]:[0-5]?[0-9]([/.][\\d]{0,3})?(Z))|null"
-          }
-        }, {
           "$ref" : "#/components/parameters/permission"
         }, {
           "$ref" : "#/components/parameters/authorId"
-        }, {
-          "name" : "translationState",
-          "in" : "query",
-          "required" : false,
-          "style" : "simple",
-          "explode" : true,
-          "schema" : {
-            "type" : [ "null", "array" ],
-            "items" : {
-              "type" : [ "string", "null" ],
-              "enum" : [ "OUTDATED", "UP-TO-DATE" ],
-              "maxLength" : 100,
-              "minLength" : 0
-            },
-            "uniqueItems" : true
-          }
-        }, {
-          "name" : "sourceLocale",
-          "in" : "query",
-          "required" : false,
-          "schema" : {
-            "type" : [ "string", "null" ],
-            "enum" : [ "en", "ja", "zh", "es", "de", "fr", "tr", "ru", "pt", "it", "nl", "da", "sv", "pl", "ar", "he", "af", "cs", "fr-ca", "bg", "fi", "el", "hu", "id", "nb", "ro", "th", "uk", "vi", "ur", "hi", "te", "kn", "ta", "mr", "ko", "fa", "bn", "gu", "ms", "ml", "en-gb", "sk", "hr", "sl", "zh_TW", "zh-tw", "ca", "ka", "kk", "my", "km", "pt-br" ],
-            "maxLength" : 100,
-            "minLength" : 0,
-            "pattern" : "([a-zA-Z]{2,4}([-_][a-zA-Z]{2})?)"
-          }
         }, {
           "$ref" : "#/components/parameters/limit"
         }, {
@@ -76,39 +22,39 @@
         }, {
           "name" : "sortBy",
           "in" : "query",
+          "description" : "Key that sorts the articles based on a specific attribute: !@createdTime,@! or !@modifiedTime@! or     !@likeCount@! or !@viewCount@! or !@feedbackCount@! or !@dislikeCount@! or !@positionArticle@!",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
-            "type" : [ "string", "null" ],
-            "enum" : [ "createdTime", "modifiedTime", "likeCount", "viewCount", "feedbackCount", "dislikeCount", "-createdTime", "-modifiedTime", "-likeCount", "-viewCount", "-feedbackCount", "-dislikeCount" ],
-            "maxLength" : 100,
-            "minLength" : 0
+            "type" : "string",
+            "description" : "Key that sorts the articles based on a specific attribute: !@createdTime,@! or !@modifiedTime@! or     !@likeCount@! or !@viewCount@! or !@feedbackCount@! or !@dislikeCount@! or !@positionArticle@!",
+            "enum" : [ "createdTime", "modifiedTime", "likeCount", "viewCount", "feedbackCount", "dislikeCount", "-createdTime", "-modifiedTime", "-likeCount", "-viewCount", "-feedbackCount", "-dislikeCount" ]
           }
         }, {
           "name" : "modifiedTimeRange",
           "in" : "query",
+          "description" : "Key that filters articles modified within a specific date and time range. Enter the dates in the ISO date format of 'yyyy-MM-ddThh:mm:ss.SSSZ,yyyy-MM-ddThh:mm:ss.SSSZ'",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Key that filters articles modified within a specific date and time range. Enter the dates in the ISO date format of 'yyyy-MM-ddThh:mm:ss.SSSZ,yyyy-MM-ddThh:mm:ss.SSSZ'",
             "maxLength" : 100,
             "minLength" : 0,
             "pattern" : "(((19|20)\\d\\d)[-/.]{1}(0?[1-9]|1[012])[-/.]{1}(0?[1-9]|[12][0-9]|3[01])(T)([01]?[0-9]|2[0-3]):[0-5]?[0-9]:[0-5]?[0-9]([/.][\\d]{0,3})?(Z)),(((19|20)\\d\\d)[-/.]{1}(0?[1-9]|1[012])[-/.]{1}(0?[1-9]|[12][0-9]|3[01])(T)([01]?[0-9]|2[0-3]):[0-5]?[0-9]:[0-5]?[0-9]([/.][\\d]{0,3})?(Z))|null"
           }
         }, {
-          "name" : "tag",
-          "in" : "query",
-          "required" : false,
-          "schema" : {
-            "type" : [ "string", "null" ],
-            "maxLength" : 100,
-            "minLength" : 0,
-            "pattern" : "[a-z0-9_\\-+%\\P{InBasicLatin}\\s]+"
-          }
-        }, {
           "name" : "expiryTimeRange",
           "in" : "query",
+          "description" : "Key that filters articles which will expire within a specific date and time range. Enter the dates in the ISO date format of 'yyyy-MM-ddThh:mm:ss.SSSZ,yyyy-MM-ddThh:mm:ss.SSSZ'",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Key that filters articles which will expire within a specific date and time range. Enter the dates in the ISO date format of 'yyyy-MM-ddThh:mm:ss.SSSZ,yyyy-MM-ddThh:mm:ss.SSSZ'",
             "maxLength" : 100,
             "minLength" : 0,
             "pattern" : "(((19|20)\\d\\d)[-/.]{1}(0?[1-9]|1[012])[-/.]{1}(0?[1-9]|[12][0-9]|3[01])(T)([01]?[0-9]|2[0-3]):[0-5]?[0-9]:[0-5]?[0-9]([/.][\\d]{0,3})?(Z)),(((19|20)\\d\\d)[-/.]{1}(0?[1-9]|1[012])[-/.]{1}(0?[1-9]|[12][0-9]|3[01])(T)([01]?[0-9]|2[0-3]):[0-5]?[0-9]:[0-5]?[0-9]([/.][\\d]{0,3})?(Z))|null"
@@ -140,6 +86,8 @@
         "operationId" : "createArticle",
         "parameters" : [ {
           "$ref" : "./Common.json#/components/parameters/orgId"
+        }, {
+          "$ref" : "#/components/parameters/templateId"
         } ],
         "requestBody" : {
           "$ref" : "#/components/requestBodies/addArticleJson"
@@ -165,27 +113,15 @@
         "description" : "This API fetches an article from your knowledge base.",
         "operationId" : "getArticle",
         "parameters" : [ {
-          "name" : "include",
-          "in" : "query",
-          "required" : false,
-          "style" : "simple",
-          "explode" : true,
-          "schema" : {
-            "type" : [ "null", "array" ],
-            "items" : {
-              "type" : [ "string", "null" ],
-              "enum" : [ "secondaryTitles", "quickEdit" ],
-              "maxLength" : 100,
-              "minLength" : 0
-            },
-            "uniqueItems" : true
-          }
-        }, {
           "name" : "version",
           "in" : "query",
+          "description" : "Version number of the article",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
-            "type" : [ "string", "null" ],
+            "type" : "string",
+            "description" : "Version number of the article",
             "maxLength" : 100,
             "minLength" : 0
           }
@@ -210,16 +146,11 @@
         "description" : "This API updates an existing article.",
         "operationId" : "updateArticle",
         "parameters" : [ {
-          "name" : "createVersion",
-          "in" : "query",
-          "required" : false,
-          "schema" : {
-            "type" : [ "boolean", "null" ]
-          }
-        }, {
           "$ref" : "#/components/parameters/id"
         }, {
           "$ref" : "./Common.json#/components/parameters/orgId"
+        }, {
+          "$ref" : "#/components/parameters/templateId"
         } ],
         "requestBody" : {
           "$ref" : "#/components/requestBodies/updateArticleJson"
@@ -353,10 +284,14 @@
         "parameters" : [ {
           "name" : "departmentId",
           "in" : "query",
+          "description" : "ID of the department to which the help article belongs. If you want to include help articles from all departments, pass 0 as the value of this key",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
+            "description" : "ID of the department to which the help article belongs. If you want to include help articles from all departments, pass 0 as the value of this key",
             "pattern" : "([0-9]+)"
           }
         }, {
@@ -367,6 +302,8 @@
           "name" : "ticketId",
           "in" : "path",
           "required" : true,
+          "style" : "simple",
+          "explode" : false,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
@@ -418,7 +355,7 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "id", "webUrl", "title", "authorId" ]
+        "required" : [ "authorId", "id", "title", "webUrl" ]
       },
       "repositioningData" : {
         "type" : [ "null", "array" ],
@@ -496,7 +433,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "latestPublishedVersion", "latestVersion", "href", "locale", "translationState", "isTrashed", "translationId", "authorId", "latestVersionStatus", "status", "isLocked" ]
+        "required" : [ "authorId", "href", "isLocked", "isTrashed", "latestPublishedVersion", "latestVersion", "latestVersionStatus", "locale", "status", "translationId", "translationState" ]
       },
       "availableLocaleTranslationsNew" : {
         "type" : [ "null", "array" ],
@@ -527,7 +464,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "keywords", "description", "title", "isEnabled" ]
+        "required" : [ "description", "isEnabled", "keywords", "title" ]
       },
       "metrics" : {
         "type" : [ "null", "object" ],
@@ -581,7 +518,7 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "feedbackCount", "unlikeCount", "lastUsageTime", "likeCount", "viewCount", "lastActivityTime", "usageCount", "dislikeCount" ]
+        "required" : [ "dislikeCount", "feedbackCount", "lastActivityTime", "lastUsageTime", "likeCount", "templateUsageCount", "unlikeCount", "usageCount", "viewCount" ]
       },
       "getArticleNewJson" : {
         "type" : [ "null", "object" ],
@@ -630,6 +567,9 @@
             "minLength" : 0
           },
           "isTrashed" : {
+            "type" : [ "boolean", "null" ]
+          },
+          "isTemplate" : {
             "type" : [ "boolean", "null" ]
           },
           "isLocked" : {
@@ -716,6 +656,22 @@
           },
           "metrics" : {
             "$ref" : "./Article.json#/components/schemas/metrics"
+          },
+          "templateUsageCount" : {
+            "type" : [ "string", "null", "integer" ],
+            "format" : "int64",
+            "pattern" : "([0-9]+)"
+          },
+          "templateUsedUsersCount" : {
+            "type" : [ "string", "null", "integer" ],
+            "format" : "int64",
+            "pattern" : "([0-9]+)"
+          },
+          "templateLastUpdatedTime" : {
+            "type" : [ "string", "null" ],
+            "maxLength" : 100,
+            "minLength" : 0,
+            "pattern" : "(((19|20)\\d\\d)[-/.]{1}(0?[1-9]|1[012])[-/.]{1}(0?[1-9]|[12][0-9]|3[01])(T)([01]?[0-9]|2[0-3]):[0-5]?[0-9]:[0-5]?[0-9]([/.][\\d]{0,3})?(Z))"
           },
           "permalink" : {
             "type" : [ "string", "null" ],
@@ -848,7 +804,7 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "author", "availableLocaleTranslations", "categoryId", "creatorId", "dislikeCount", "likeCount", "commentCount", "attachmentCount", "feedbackCount", "translationState", "locale", "modifierId", "portalUrl", "sourceLocale", "translationState", "usageCount", "viewCount", "isTrashed", "translationId", "myVote", "owner", "ownerId", "rootCategoryId", "translationSource", "isLocked", "position", "isFollowing", "departmentId", "answer", "attachments", "tags", "createdBy", "modifiedBy", "reviewedBy", "category", "seo", "metrics", "reviewedTime", "expiryDate", "attachmentCount", "commentCount", "currentVersion", "status", "latestVersionStatus", "latestVersion", "summary", "permission", "id", "title", "permalink", "latestPublishedVersion", "webUrl", "createdTime", "modifiedTime", "authorId", "latestVersionModifierId", "latestVersionModifiedBy" ]
+        "required" : [ "answer", "attachmentCount", "attachmentCount", "attachments", "author", "authorId", "availableLocaleTranslations", "category", "categoryId", "commentCount", "commentCount", "createdBy", "createdTime", "creatorId", "currentVersion", "departmentId", "dislikeCount", "expiryDate", "feedbackCount", "id", "isFollowing", "isLocked", "isTemplate", "isTrashed", "latestPublishedVersion", "latestVersion", "latestVersionModifiedBy", "latestVersionModifierId", "latestVersionStatus", "likeCount", "locale", "metrics", "modifiedBy", "modifiedTime", "modifierId", "myVote", "owner", "ownerId", "permalink", "permission", "portalUrl", "position", "reviewedBy", "reviewedTime", "rootCategoryId", "seo", "sourceLocale", "status", "summary", "tags", "templateLastUpdatedTime", "templateUsageCount", "templateUsedUsersCount", "title", "translationId", "translationSource", "translationState", "translationState", "usageCount", "viewCount", "webUrl" ]
       },
       "articleCommonJson" : {
         "type" : [ "null", "object" ],
@@ -927,7 +883,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "status", "latestVersionStatus", "latestVersion", "summary", "permission", "id", "title", "permalink", "latestPublishedVersion", "webUrl", "createdTime", "modifiedTime", "authorId" ]
+        "required" : [ "authorId", "createdTime", "id", "latestPublishedVersion", "latestVersion", "latestVersionStatus", "modifiedTime", "permalink", "permission", "status", "summary", "title", "webUrl" ]
       },
       "articleNewJson" : {
         "additionalProperties" : false,
@@ -986,6 +942,25 @@
             },
             "isTrashed" : {
               "type" : [ "boolean", "null" ]
+            },
+            "isTemplate" : {
+              "type" : [ "boolean", "null" ]
+            },
+            "templateUsageCount" : {
+              "type" : [ "string", "null", "integer" ],
+              "format" : "int64",
+              "pattern" : "([0-9]+)"
+            },
+            "templateUsedUsersCount" : {
+              "type" : [ "string", "null", "integer" ],
+              "format" : "int64",
+              "pattern" : "([0-9]+)"
+            },
+            "templateLastUpdatedTime" : {
+              "type" : [ "string", "null" ],
+              "maxLength" : 100,
+              "minLength" : 0,
+              "pattern" : "(((19|20)\\d\\d)[-/.]{1}(0?[1-9]|1[012])[-/.]{1}(0?[1-9]|[12][0-9]|3[01])(T)([01]?[0-9]|2[0-3]):[0-5]?[0-9]:[0-5]?[0-9]([/.][\\d]{0,3})?(Z))"
             },
             "isLocked" : {
               "type" : [ "boolean", "null" ]
@@ -1073,7 +1048,7 @@
               "$ref" : "./ArticleTranslation.json#/components/schemas/modifiedBy"
             }
           },
-          "required" : [ "creatorId", "modifierId", "dislikeCount", "likeCount", "portalUrl", "viewCount", "categoryId", "usageCount", "category", "author", "availableLocaleTranslations", "category", "createdBy", "departmentId", "modifiedBy", "sourceLocale", "translationId", "isTrashed", "locale", "attachmentCount", "commentCount", "feedbackCount", "translationState", "owner", "ownerId", "rootCategoryId", "isLocked", "position", "translationSource", "latestVersionModifierId", "latestVersionModifiedBy" ]
+          "required" : [ "attachmentCount", "author", "availableLocaleTranslations", "category", "category", "categoryId", "commentCount", "createdBy", "creatorId", "departmentId", "dislikeCount", "feedbackCount", "isLocked", "isTemplate", "isTrashed", "latestVersionModifiedBy", "latestVersionModifierId", "likeCount", "locale", "modifiedBy", "modifierId", "owner", "ownerId", "portalUrl", "position", "rootCategoryId", "sourceLocale", "templateLastUpdatedTime", "templateUsageCount", "templateUsedUsersCount", "translationId", "translationSource", "translationState", "usageCount", "viewCount" ]
         } ]
       },
       "datanew" : {
@@ -1139,6 +1114,7 @@
             "examples" : {
               "Valid responses Definitions" : {
                 "value" : {
+                  "isTemplate" : false,
                   "modifiedTime" : 1592999203000,
                   "departmentId" : "24073000000006907",
                   "dislikeCount" : "0",
@@ -1261,7 +1237,10 @@
                     "id" : "4000000017287",
                     "locale" : "en"
                   },
-                  "categoryId" : "22372000000094160"
+                  "categoryId" : "22372000000094160",
+                  "templateUsageCount" : "2",
+                  "templateUsedUsersCount" : "2",
+                  "templateLastUpdatedTime" : "2019-12-31T09:45:52.000Z"
                 }
               }
             }
@@ -1385,6 +1364,9 @@
                   "isTrashed" : {
                     "type" : [ "boolean", "null" ]
                   },
+                  "isTemplate" : {
+                    "type" : [ "boolean", "null" ]
+                  },
                   "isLocked" : {
                     "type" : [ "boolean", "null" ]
                   },
@@ -1469,6 +1451,22 @@
                   },
                   "metrics" : {
                     "$ref" : "./Article.json#/components/schemas/metrics"
+                  },
+                  "templateUsageCount" : {
+                    "type" : [ "string", "null", "integer" ],
+                    "format" : "int64",
+                    "pattern" : "([0-9]+)"
+                  },
+                  "templateUsedUsersCount" : {
+                    "type" : [ "string", "null", "integer" ],
+                    "format" : "int64",
+                    "pattern" : "([0-9]+)"
+                  },
+                  "templateLastUpdatedTime" : {
+                    "type" : [ "string", "null" ],
+                    "maxLength" : 100,
+                    "minLength" : 0,
+                    "pattern" : "(((19|20)\\d\\d)[-/.]{1}(0?[1-9]|1[012])[-/.]{1}(0?[1-9]|[12][0-9]|3[01])(T)([01]?[0-9]|2[0-3]):[0-5]?[0-9]:[0-5]?[0-9]([/.][\\d]{0,3})?(Z))"
                   },
                   "permalink" : {
                     "type" : [ "string", "null" ],
@@ -1601,7 +1599,7 @@
                     "pattern" : "([0-9]+)"
                   }
                 },
-                "required" : [ "author", "availableLocaleTranslations", "categoryId", "creatorId", "dislikeCount", "likeCount", "commentCount", "attachmentCount", "feedbackCount", "translationState", "locale", "modifierId", "portalUrl", "sourceLocale", "translationState", "usageCount", "viewCount", "isTrashed", "translationId", "myVote", "owner", "ownerId", "rootCategoryId", "translationSource", "isLocked", "position", "isFollowing", "departmentId", "answer", "attachments", "tags", "createdBy", "modifiedBy", "reviewedBy", "category", "seo", "metrics", "reviewedTime", "expiryDate", "attachmentCount", "commentCount", "currentVersion", "status", "latestVersionStatus", "latestVersion", "summary", "permission", "id", "title", "permalink", "latestPublishedVersion", "webUrl", "createdTime", "modifiedTime", "authorId", "latestVersionModifierId", "latestVersionModifiedBy" ]
+                "required" : [ "answer", "attachmentCount", "attachmentCount", "attachments", "author", "authorId", "availableLocaleTranslations", "category", "categoryId", "commentCount", "commentCount", "createdBy", "createdTime", "creatorId", "currentVersion", "departmentId", "dislikeCount", "expiryDate", "feedbackCount", "id", "isFollowing", "isLocked", "isTemplate", "isTrashed", "latestPublishedVersion", "latestVersion", "latestVersionModifiedBy", "latestVersionModifierId", "latestVersionStatus", "likeCount", "locale", "metrics", "modifiedBy", "modifiedTime", "modifierId", "myVote", "owner", "ownerId", "permalink", "permission", "portalUrl", "position", "reviewedBy", "reviewedTime", "rootCategoryId", "seo", "sourceLocale", "status", "summary", "tags", "templateLastUpdatedTime", "templateUsageCount", "templateUsedUsersCount", "title", "translationId", "translationSource", "translationState", "translationState", "usageCount", "viewCount", "webUrl" ]
               } ]
             },
             "examples" : {
@@ -1616,6 +1614,7 @@
                   "ownerId" : "4000000000059",
                   "translationState" : "UP-TO-DATE",
                   "isTrashed" : false,
+                  "isTemplate" : false,
                   "quickEdit" : {
                     "modifierId" : "24073000007464062",
                     "modifiedBy" : {
@@ -1653,6 +1652,9 @@
                   "feedbackCount" : "0",
                   "latestPublishedVersion" : "1.0",
                   "position" : "6",
+                  "templateUsageCount" : "2",
+                  "templateUsedUsersCount" : "2",
+                  "templateLastUpdatedTime" : "2019-12-31T09:45:52.000Z",
                   "metrics" : {
                     "feedbackCount" : "2",
                     "unlikeCount" : "2",
@@ -1661,7 +1663,8 @@
                     "likeCount" : "1",
                     "viewCount" : "257",
                     "lastActivityTime" : 1676985967000,
-                    "usageCount" : "0"
+                    "usageCount" : "0",
+                    "templateUsageCount" : "2"
                   },
                   "permalink" : "answering-your-first-ticket",
                   "latestVersionModifiedBy" : {
@@ -1855,6 +1858,7 @@
                     "title" : "Answering your first ticket.",
                     "translationState" : "UP-TO-DATE",
                     "isTrashed" : false,
+                    "isTemplate" : false,
                     "createdTime" : 1592999203000,
                     "modifiedBy" : {
                       "photoURL" : "https://desk.zoho.com/api/v1/agents/24073000000095005/photo?orgId=54325703",
@@ -1885,6 +1889,9 @@
                     "permission" : "AGENTS",
                     "authorId" : "4000000000059",
                     "usageCount" : "0",
+                    "templateUsageCount" : "2",
+                    "templateUsedUsersCount" : "2",
+                    "templateLastUpdatedTime" : "2019-12-31T09:45:52.000Z",
                     "commentCount" : "0",
                     "rootCategoryId" : "4000000017276",
                     "sourceLocale" : "en",
@@ -1998,12 +2005,30 @@
       }
     },
     "parameters" : {
+      "templateId" : {
+        "name" : "templateId",
+        "in" : "header",
+        "description" : "ID of the template mapped with the article",
+        "required" : false,
+        "style" : "simple",
+        "explode" : false,
+        "schema" : {
+          "type" : [ "string", "null", "integer" ],
+          "format" : "int64",
+          "pattern" : "([0-9]+)"
+        }
+      },
       "limit" : {
         "name" : "limit",
         "in" : "query",
+        "description" : "Number of tags to fetch",
+        "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int32",
+          "description" : "Number of articles to fetch",
           "maximum" : 50,
           "minimum" : 1,
           "pattern" : "([0-9]+)"
@@ -2012,9 +2037,14 @@
       "from" : {
         "name" : "from",
         "in" : "query",
+        "description" : "Index number starting from which the tags must be fetched",
+        "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int32",
+          "description" : "Index number starting from which the articles must be fetched.",
           "minimum" : 1,
           "pattern" : "([0-9]+)"
         }
@@ -2022,16 +2052,16 @@
       "permission" : {
         "name" : "permission",
         "in" : "query",
+        "description" : "Permission of the article.Values allowed are <br>ALL</br><br>REGISTEREDUSERS</br><br>AGENTS",
         "required" : false,
         "style" : "simple",
         "explode" : true,
         "schema" : {
-          "type" : [ "null", "array" ],
+          "type" : "array",
+          "description" : "Access permission for the article. Values allowed are: @ALL@, @REGISTEREDUSERS@, and @AGENTS@",
           "items" : {
-            "type" : [ "string", "null" ],
-            "enum" : [ "ALL", "REGISTEREDUSERS", "AGENTS" ],
-            "maxLength" : 100,
-            "minLength" : 0
+            "type" : "string",
+            "enum" : [ "ALL", "REGISTEREDUSERS", "AGENTS" ]
           },
           "uniqueItems" : true
         }
@@ -2040,6 +2070,8 @@
         "name" : "id",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -2049,36 +2081,44 @@
       "authorId" : {
         "name" : "authorId",
         "in" : "query",
+        "description" : "ID of article owner",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
+          "description" : "ID of article owner",
           "pattern" : "([0-9]+)"
         }
       },
       "categoryId" : {
         "name" : "categoryId",
         "in" : "query",
+        "description" : "ID of the category to which the article belongs",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
+          "description" : "ID of the category to which the article belongs",
           "pattern" : "([0-9]+)"
         }
       },
       "status" : {
         "name" : "status",
         "in" : "query",
+        "description" : "Publishing status of the article. Values allowed are Draft, Published, Review, Expired, Unpublished",
         "required" : false,
         "style" : "simple",
         "explode" : true,
         "schema" : {
-          "type" : [ "null", "array" ],
+          "type" : "array",
+          "description" : "Publishing status of the article. Values allowed are @Draft@, @Published@, @Review@, @Expired@, @Unpublished@",
           "items" : {
-            "type" : [ "string", "null" ],
-            "enum" : [ "Draft", "Published", "Review", "Expired", "Unpublished" ],
-            "maxLength" : 100,
-            "minLength" : 0
+            "type" : "string",
+            "enum" : [ "Draft", "Published", "Review", "Expired", "Unpublished" ]
           },
           "uniqueItems" : true
         }
@@ -2140,45 +2180,38 @@
               "properties" : {
                 "seoDescription" : {
                   "type" : [ "string", "null" ],
+                  "description" : "SEO description of article",
                   "maxLength" : 100,
                   "minLength" : 0
                 },
                 "permission" : {
                   "type" : [ "string", "null" ],
+                  "description" : "Permission of the article.Values allowed are !@ALL@!  !@REGISTEREDUSERS@! !@AGENTS@!",
                   "enum" : [ "ALL", "REGISTEREDUSERS", "AGENTS" ],
                   "maxLength" : 100,
                   "minLength" : 0
                 },
                 "title" : {
                   "type" : [ "string", "null" ],
+                  "description" : "The title of article",
                   "maxLength" : 500,
                   "minLength" : 0
                 },
                 "authorId" : {
                   "type" : [ "string", "null", "integer" ],
                   "format" : "int64",
+                  "description" : "The owner of the article",
                   "pattern" : "([0-9]+)"
                 },
                 "seoTitle" : {
                   "type" : [ "string", "null" ],
+                  "description" : "SEO title of the article",
                   "maxLength" : 100,
                   "minLength" : 0
                 },
                 "seoKeywords" : {
                   "type" : [ "string", "null" ],
-                  "maxLength" : 100,
-                  "minLength" : 0
-                },
-                "locale" : {
-                  "type" : [ "string", "null" ],
-                  "enum" : [ "en", "ja", "zh", "es", "de", "fr", "tr", "ru", "pt", "it", "nl", "da", "sv", "pl", "ar", "he", "af", "cs", "fr-ca", "bg", "fi", "el", "hu", "id", "nb", "ro", "th", "uk", "vi", "ur", "hi", "te", "kn", "ta", "mr", "ko", "fa", "bn", "gu", "ms", "ml", "en-gb", "sk", "hr", "sl", "zh_TW", "zh-tw", "ca", "ka", "kk", "my", "km", "pt-br" ],
-                  "maxLength" : 100,
-                  "minLength" : 0,
-                  "pattern" : "([a-zA-Z]{2,4}([-_][a-zA-Z]{2})?)"
-                },
-                "translationState" : {
-                  "type" : [ "string", "null" ],
-                  "enum" : [ "OUTDATED", "UP-TO-DATE" ],
+                  "description" : "SEO keywords of the article",
                   "maxLength" : 100,
                   "minLength" : 0
                 },
@@ -2194,15 +2227,23 @@
                 },
                 "expiryDate" : {
                   "type" : [ "string", "null" ],
+                  "description" : "Schedule the expiry date of the article. format : (YYYY-MM-DD HH:MM)",
                   "maxLength" : 100,
                   "minLength" : 0,
                   "pattern" : "(((19|20)\\d\\d)[-/.]{1}(0?[1-9]|1[012])[-/.]{1}(0?[1-9]|[12][0-9]|3[01])(T)([01]?[0-9]|2[0-3]):[0-5]?[0-9]:[0-5]?[0-9]([/.][\\d]{0,3})?(Z))"
                 },
                 "isSEOEnabled" : {
-                  "type" : [ "boolean", "null" ]
+                  "type" : [ "boolean", "null" ],
+                  "description" : "SEO enabled status of an article"
+                },
+                "isTemplate" : {
+                  "type" : "boolean",
+                  "default" : false,
+                  "description" : "Is it a template"
                 },
                 "answer" : {
                   "type" : [ "string", "null" ],
+                  "description" : "The answer part of article",
                   "maxLength" : 16777215,
                   "minLength" : 0
                 },
@@ -2218,6 +2259,7 @@
                 },
                 "permalink" : {
                   "type" : [ "string", "null" ],
+                  "description" : "The permalink of article",
                   "maxLength" : 100,
                   "minLength" : 0,
                   "pattern" : "[a-zA-Z0-9%\\-._/?\\P{InBasicLatin}]*"
@@ -2225,16 +2267,18 @@
                 "categoryId" : {
                   "type" : [ "string", "null", "integer" ],
                   "format" : "int64",
+                  "description" : "The Category",
                   "pattern" : "([0-9]+)"
                 },
                 "status" : {
                   "type" : [ "string", "null" ],
+                  "description" : "Status of the article !@Draft@! !@Published@! !@Review@! ",
                   "enum" : [ "Draft", "Published", "Review" ],
                   "maxLength" : 100,
                   "minLength" : 0
                 }
               },
-              "required" : [ "answer", "authorId", "categoryId", "locale", "permission", "status", "title", "translationState" ]
+              "required" : [ "answer", "categoryId", "locale", "status", "title" ]
             },
             "examples" : {
               "Valid requestBody Definitions" : {
@@ -2267,38 +2311,38 @@
               "properties" : {
                 "seoDescription" : {
                   "type" : [ "string", "null" ],
+                  "description" : "SEO Description of the article",
                   "maxLength" : 100,
                   "minLength" : 0
                 },
                 "permission" : {
                   "type" : [ "string", "null" ],
+                  "description" : "Permission of the article.Values allowed are !@ALL@!  !@REGISTEREDUSERS@! !@AGENTS@!",
                   "enum" : [ "ALL", "REGISTEREDUSERS", "AGENTS" ],
                   "maxLength" : 100,
                   "minLength" : 0
                 },
                 "title" : {
                   "type" : [ "string", "null" ],
+                  "description" : "The title of Article",
                   "maxLength" : 500,
                   "minLength" : 0
                 },
                 "authorId" : {
                   "type" : [ "string", "null", "integer" ],
                   "format" : "int64",
+                  "description" : "The owner of the article",
                   "pattern" : "([0-9]+)"
                 },
                 "seoTitle" : {
                   "type" : [ "string", "null" ],
+                  "description" : "SEO Title of article",
                   "maxLength" : 100,
                   "minLength" : 0
                 },
                 "seoKeywords" : {
                   "type" : [ "string", "null" ],
-                  "maxLength" : 100,
-                  "minLength" : 0
-                },
-                "translationState" : {
-                  "type" : [ "string", "null" ],
-                  "enum" : [ "OUTDATED", "UP-TO-DATE" ],
+                  "description" : "SEO Keywords of the article",
                   "maxLength" : 100,
                   "minLength" : 0
                 },
@@ -2314,20 +2358,24 @@
                 },
                 "expiryDate" : {
                   "type" : [ "string", "null" ],
+                  "description" : "Schedule the expiry date of the article. format : (YYYY-MM-DD HH:MM)",
                   "maxLength" : 100,
                   "minLength" : 0,
                   "pattern" : "(((19|20)\\d\\d)[-/.]{1}(0?[1-9]|1[012])[-/.]{1}(0?[1-9]|[12][0-9]|3[01])(T)([01]?[0-9]|2[0-3]):[0-5]?[0-9]:[0-5]?[0-9]([/.][\\d]{0,3})?(Z))"
                 },
                 "isSEOEnabled" : {
-                  "type" : [ "boolean", "null" ]
+                  "type" : [ "boolean", "null" ],
+                  "description" : "SEO enabled status of the article"
                 },
                 "answer" : {
                   "type" : [ "string", "null" ],
+                  "description" : "The answer part of the article",
                   "maxLength" : 16777215,
                   "minLength" : 0
                 },
                 "permalink" : {
                   "type" : [ "string", "null" ],
+                  "description" : "The permalink of the article",
                   "maxLength" : 500,
                   "minLength" : 0,
                   "pattern" : "[a-zA-Z0-9%\\-._/?\\P{InBasicLatin}]*"
@@ -2335,10 +2383,12 @@
                 "categoryId" : {
                   "type" : [ "string", "null", "integer" ],
                   "format" : "int64",
+                  "description" : "The Category",
                   "pattern" : "([0-9]+)"
                 },
                 "status" : {
                   "type" : [ "string", "null" ],
+                  "description" : "Status of the article !@Draft@! !@Published@! !@Review@! !@Unpublished@!",
                   "enum" : [ "Draft", "Published", "Review", "Unpublished" ],
                   "maxLength" : 100,
                   "minLength" : 0
@@ -2375,12 +2425,14 @@
               "properties" : {
                 "permalink" : {
                   "type" : [ "string", "null" ],
+                  "description" : "The permalink of Solution",
                   "maxLength" : 100,
                   "minLength" : 0,
                   "pattern" : "[A-Za-z0-9%\\-+\\/=\\P{InBasicLatin}]+"
                 },
                 "locale" : {
                   "type" : [ "string", "null" ],
+                  "description" : "Language",
                   "enum" : [ "en", "ja", "zh", "es", "de", "fr", "tr", "ru", "pt", "it", "nl", "da", "sv", "pl", "ar", "he", "af", "cs", "fr-ca", "bg", "fi", "el", "hu", "id", "nb", "ro", "th", "uk", "vi", "ur", "hi", "te", "kn", "ta", "mr", "ko", "fa", "bn", "gu", "ms", "ml", "en-gb", "sk", "hr", "sl", "zh_TW", "zh-tw", "ca", "ka", "kk", "my", "km", "pt-br" ],
                   "maxLength" : 100,
                   "minLength" : 0,
@@ -2408,11 +2460,13 @@
               "properties" : {
                 "answer" : {
                   "type" : [ "string", "null" ],
+                  "description" : "The answer part of article",
                   "maxLength" : 16777215,
                   "minLength" : 0
                 },
                 "title" : {
                   "type" : [ "string", "null" ],
+                  "description" : "The title of article",
                   "maxLength" : 500,
                   "minLength" : 0
                 }
@@ -2458,8 +2512,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

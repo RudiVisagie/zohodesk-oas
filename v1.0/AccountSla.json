@@ -9,7 +9,7 @@
       "post" : {
         "tags" : [ "AccountSla" ],
         "summary" : "Associate or dissociate SLA from account",
-        "description" : "This API associates or dissociates an SLA from an account. ",
+        "description" : "This API associates or dissociates an SLA from an account.",
         "operationId" : "associateAndDisassociateSlaInAccount",
         "parameters" : [ {
           "$ref" : "#/components/parameters/accountId"
@@ -17,6 +17,8 @@
           "name" : "slaId",
           "in" : "path",
           "required" : true,
+          "style" : "simple",
+          "explode" : false,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
@@ -51,19 +53,27 @@
         "parameters" : [ {
           "name" : "departmentId",
           "in" : "query",
+          "description" : "ID of the department from which the SLAs must be fetched. If you do not pass this parameter in the API request, SLAs from all permitted departments will be listed.",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
+            "description" : "ID of the department from which the SLAs must be fetched. If you do not pass this parameter in the API request, SLAs from all permitted departments will be listed.",
             "pattern" : "([0-9]+)"
           }
         }, {
           "name" : "limit",
           "in" : "query",
+          "description" : "Number of SLAs to list",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int32",
+            "description" : "Number of SLAs to list",
             "maximum" : 100,
             "minimum" : 1,
             "pattern" : "([0-9]+)"
@@ -71,19 +81,27 @@
         }, {
           "name" : "from",
           "in" : "query",
+          "description" : "Index number, starting from which the SLAs must be fetched",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int32",
+            "description" : "Index number, starting from which the SLAs must be fetched",
             "minimum" : 0,
             "pattern" : "([0-9]+)"
           }
         }, {
           "name" : "status",
           "in" : "query",
+          "description" : "Activation status of the SLAs. Values allowed are: @ACTIVE@ and @INACTIVE@",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Activation status of the SLAs. Values allowed are: @ACTIVE@ and @INACTIVE@",
             "enum" : [ "ACTIVE", "INACTIVE" ],
             "maxLength" : 100,
             "minLength" : 0
@@ -149,7 +167,7 @@
             "type" : [ "boolean", "null" ]
           }
         },
-        "required" : [ "name", "department", "isActive", "id" ]
+        "required" : [ "department", "id", "isActive", "name" ]
       },
       "slaData" : {
         "type" : [ "null", "array" ],
@@ -213,6 +231,8 @@
         "name" : "accountId",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -249,8 +269,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

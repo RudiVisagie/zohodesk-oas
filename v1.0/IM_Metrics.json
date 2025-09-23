@@ -14,9 +14,13 @@
         "parameters" : [ {
           "name" : "duration",
           "in" : "query",
+          "description" : "Duration to filter the metrics. Available values are @LAST24HOURS@, @TODAY@, @YESTERDAY@, @LAST_7_DAYS@, @LAST_30_DAYS@, @THIS_WEEK@, @LAST_WEEK@, @THIS_MONTH@, @LAST_MONTH@, @CUSTOM_IN_DATE@, @LAST_1_HOUR@",
           "required" : true,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Duration to filter the metrics. Available values are @LAST24HOURS@, @TODAY@, @YESTERDAY@, @LAST_7_DAYS@, @LAST_30_DAYS@, @THIS_WEEK@, @LAST_WEEK@, @THIS_MONTH@, @LAST_MONTH@, @CUSTOM_IN_DATE@, @LAST_1_HOUR@",
             "enum" : [ "LAST24HOURS", "TODAY", "YESTERDAY", "LAST_30_DAYS", "LAST_7_DAYS" ],
             "maxLength" : 100,
             "minLength" : 0
@@ -24,18 +28,26 @@
         }, {
           "name" : "agentIds",
           "in" : "query",
+          "description" : "To filter Agent Metrics only for particular Agents. It's a Optional Param",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
+            "description" : "To filter Agent Metrics only for particular Agents. It's a Optional Param",
             "pattern" : "([0-9]+)"
           }
         }, {
           "name" : "attributeGroup",
           "in" : "query",
+          "description" : "Denotes which attribute group data is required. Eg: RESPONSIVENESS - AVG_RESPONSE_TIME comes under responsiveness group. It's Mandatory Param. Available value is @RESPONSIVENESS@",
           "required" : true,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Denotes which attribute group data is required. Eg: RESPONSIVENESS - AVG_RESPONSE_TIME comes under responsiveness group. It's Mandatory Param. Available value is @RESPONSIVENESS@",
             "enum" : [ "RESPONSIVENESS" ],
             "maxLength" : 100,
             "minLength" : 0
@@ -43,18 +55,26 @@
         }, {
           "name" : "departmentId",
           "in" : "query",
+          "description" : "Filter agent metrics in given department Id",
           "required" : true,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
+            "description" : "Filter agent metrics in given department Id",
             "pattern" : "([0-9]+)"
           }
         }, {
           "name" : "attributes",
           "in" : "query",
+          "description" : "Denotes which metrics are required in the response. Its a mandatory Param. Eg: AVG_RESPONSE_TIME of agent.This is a list-based parameter you can pass all the values or the rquired ones. Available values are @ATTENDED_CHATS@, @AVG_PICKUP_TIME@, @AVG_FIRST_RESPONSE_TIME@, @AVG_RESPONSE_TIME@",
           "required" : true,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Denotes which metrics are required in the response. Its a mandatory Param. Eg: AVG_RESPONSE_TIME of agent.This is a list-based parameter you can pass all the values or the rquired ones. Available values are @ATTENDED_CHATS@, @AVG_PICKUP_TIME@, @AVG_FIRST_RESPONSE_TIME@, @AVG_RESPONSE_TIME@",
             "enum" : [ "AVG_RESPONSE_TIME", "AVG_FIRST_RESPONSE_TIME", "AVG_PICKUP_TIME", "ATTENDED_CHATS" ],
             "maxLength" : 100,
             "minLength" : 0
@@ -62,9 +82,13 @@
         }, {
           "name" : "integrationService",
           "in" : "query",
+          "description" : "Agent metrics for a particular integration service. Available values are @TELEGRAM@, @TWILIO@, @LINE@, @WECHAT@, @WHATSAPP@, @FACEBOOKMESSENGER@, @INSTAGRAM@",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Agent metrics for a particular integration service. Available values are @TELEGRAM@, @TWILIO@, @LINE@, @WECHAT@, @WHATSAPP@, @FACEBOOKMESSENGER@, @INSTAGRAM@",
             "enum" : [ "TELEGRAM", "TWILIO", "IM_TALK", "LINE", "WECHAT", "WHATSAPP", "FACEBOOKMESSENGER" ],
             "maxLength" : 100,
             "minLength" : 0
@@ -72,10 +96,14 @@
         }, {
           "name" : "channelIds",
           "in" : "query",
+          "description" : "To filter Agent Metrics only on a list of channelIds. It's a Optional Param",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
+            "description" : "To filter Agent Metrics only on a list of channelIds. It's a Optional Param",
             "pattern" : "([0-9]+)"
           }
         }, {
@@ -140,7 +168,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "values", "id" ]
+        "required" : [ "id", "values" ]
       },
       "IMMetricsRowList" : {
         "type" : [ "null", "array" ],
@@ -388,8 +416,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

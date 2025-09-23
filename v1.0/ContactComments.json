@@ -14,11 +14,13 @@
         "parameters" : [ {
           "name" : "include",
           "in" : "query",
+          "description" : "Secondary information related to the comments. Value allowed is @mentions@, which returns the details of users mentioned in the comments.",
           "required" : false,
           "style" : "simple",
           "explode" : true,
           "schema" : {
             "type" : [ "null", "array" ],
+            "description" : "Secondary information related to the comments. Value allowed is @mentions@, which returns the details of users mentioned in the comments.",
             "items" : {
               "type" : [ "string", "null" ],
               "enum" : [ "mentions" ],
@@ -30,10 +32,14 @@
         }, {
           "name" : "limit",
           "in" : "query",
+          "description" : "No. of comments to fetch",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int32",
+            "description" : "No. of comments to fetch",
             "maximum" : 100,
             "minimum" : 1,
             "pattern" : "([0-9]+)"
@@ -41,18 +47,26 @@
         }, {
           "name" : "from",
           "in" : "query",
+          "description" : "Index number starting from which the comments must be fetched",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int32",
+            "description" : "Index number starting from which the comments must be fetched",
             "pattern" : "([0-9]+)"
           }
         }, {
           "name" : "sortBy",
           "in" : "query",
+          "description" : "sortby can be @commentedTime@. default order : commentedTime in descending order , prefix @-@ denotes desc",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "sortby can be @commentedTime@. default order : commentedTime in descending order , prefix @-@ denotes desc",
             "enum" : [ "commentedTime" ],
             "maxLength" : 100,
             "minLength" : 0
@@ -108,11 +122,13 @@
         "parameters" : [ {
           "name" : "include",
           "in" : "query",
+          "description" : "Secondary information related to the comments. Value allowed is @mentions@, which returns the details of users mentioned in the comments.",
           "required" : false,
           "style" : "simple",
           "explode" : true,
           "schema" : {
             "type" : [ "null", "array" ],
+            "description" : "Secondary information related to the comments. Value allowed is @mentions@, which returns the details of users mentioned in the comments.",
             "items" : {
               "type" : [ "string", "null" ],
               "enum" : [ "mentions" ],
@@ -298,7 +314,7 @@
             "pattern" : "^[a-zA-Z0-9\\_]([a-zA-Z0-9\\_\\+\\-\\.\\'&]*)@(?=.{4,256}$)(([a-zA-Z0-9]+)(([\\-\\_]*[a-zA-Z0-9])*)[\\.])+[a-zA-Z]{2,22}$"
           }
         },
-        "required" : [ "photoURL", "name", "type", "email", "id", "roleName", "firstName", "lastName" ]
+        "required" : [ "email", "firstName", "id", "lastName", "name", "photoURL", "roleName", "type" ]
       },
       "contactCommentCommonResponse" : {
         "type" : [ "null", "object" ],
@@ -349,7 +365,7 @@
             "$ref" : "./TicketComment.json#/components/schemas/impersonatedUser"
           }
         },
-        "required" : [ "modifiedTime", "commentedTime", "id", "contentType", "commenterId", "content", "commenter", "encodedContent", "impersonatedUser" ]
+        "required" : [ "commentedTime", "commenter", "commenterId", "content", "contentType", "encodedContent", "id", "impersonatedUser", "modifiedTime" ]
       },
       "dataArr" : {
         "type" : [ "null", "array" ],
@@ -511,6 +527,8 @@
         "name" : "contactId",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -521,6 +539,8 @@
         "name" : "commentId",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -590,8 +610,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

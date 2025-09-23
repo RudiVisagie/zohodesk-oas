@@ -15,6 +15,8 @@
           "name" : "channelId",
           "in" : "path",
           "required" : true,
+          "style" : "simple",
+          "explode" : false,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
@@ -52,9 +54,13 @@
         "parameters" : [ {
           "name" : "channel_id",
           "in" : "path",
+          "description" : "",
           "required" : true,
+          "style" : "simple",
+          "explode" : false,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "",
             "maxLength" : 100,
             "minLength" : 0,
             "pattern" : "([a-zA-Z0-9_\\-]+)"
@@ -70,7 +76,8 @@
                 "properties" : {
                   "photo" : {
                     "type" : "string",
-                    "format" : "binary"
+                    "format" : "binary",
+                    "description" : ""
                   }
                 },
                 "required" : [ "photo" ]
@@ -143,7 +150,7 @@
               "minLength" : 0
             }
           },
-          "required" : [ "RATING_STAR", "REACTION", "GC_TRANSFERRED", "GC_SELECTED", "GC_SKIPPED", "BOT_REPLY_STATUS", "DESK_KB_ARTICLE_TRANSLATION_ID", "COST" ]
+          "required" : [ "BOT_REPLY_STATUS", "COST", "DESK_KB_ARTICLE_TRANSLATION_ID", "GC_SELECTED", "GC_SKIPPED", "GC_TRANSFERRED", "RATING_STAR", "REACTION" ]
         } ]
       },
       "attachment" : {
@@ -178,7 +185,7 @@
             "pattern" : "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
           }
         },
-        "required" : [ "id", "type", "url", "size", "name" ]
+        "required" : [ "id", "name", "size", "type", "url" ]
       },
       "infoMessageTarget" : {
         "additionalProperties" : false,
@@ -225,7 +232,7 @@
             "$ref" : "./IM_Message.json#/components/schemas/infoMessageTargets"
           }
         },
-        "required" : [ "actor", "action", "sessionStatus", "targets" ]
+        "required" : [ "action", "actor", "sessionStatus", "targets" ]
       },
       "location" : {
         "type" : [ "null", "object" ],
@@ -284,7 +291,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "id", "createdTime", "summary", "owner", "title", "webUrl", "translationId" ]
+        "required" : [ "createdTime", "id", "owner", "summary", "title", "translationId", "webUrl" ]
       },
       "getMessage_listview_main" : {
         "type" : [ "null", "object" ],
@@ -381,7 +388,7 @@
             "$ref" : "./IM_Message.json#/components/schemas/info"
           }
         },
-        "required" : [ "sessionId", "displayMessage", "direction", "status", "contentType", "createdTime", "statusUpdatedTime", "index", "isRead", "fullContentURL", "id", "type", "meta", "attachment", "actor", "info", "location", "kbArticle", "ticketWebUrl" ]
+        "required" : [ "actor", "attachment", "contentType", "createdTime", "direction", "displayMessage", "fullContentURL", "id", "index", "info", "isRead", "kbArticle", "location", "meta", "sessionId", "status", "statusUpdatedTime", "ticketWebUrl", "type" ]
       },
       "replyToMessage" : {
         "additionalProperties" : false,
@@ -443,11 +450,13 @@
               "properties" : {
                 "receiverId" : {
                   "type" : [ "string", "null" ],
+                  "description" : "ID to which Message Has to be sent",
                   "maxLength" : 100,
                   "minLength" : 0
                 },
                 "receiverType" : {
                   "type" : [ "string", "null" ],
+                  "description" : "Specifies receiverID type. Allowed value @PHONENUMBER@",
                   "enum" : [ "PHONENUMBER" ],
                   "maxLength" : 100,
                   "minLength" : 0
@@ -458,16 +467,19 @@
                 "cannedMessageId" : {
                   "type" : [ "string", "null", "integer" ],
                   "format" : "int64",
+                  "description" : "TemplateMessageId to send that template",
                   "pattern" : "([0-9]+)"
                 },
                 "language" : {
                   "type" : [ "string", "null" ],
+                  "description" : "Language of Translation. Enter this input in ISO language code. For example @en@, @fr@, @de@, @bn@, @ta@ etc",
                   "maxLength" : 100,
                   "minLength" : 0,
                   "pattern" : "af|sq|ar|az|bn|bg|ca|zh_CN|zh_HK|zh_TW|hr|cs|da|nl|en_GB|en_US|et|fil|fi|fr|ka|de|el|gu|ha|he|hi|hu|id|ga|it|ja|kn|kk|rw_RW|ko|ky_KG|lo|lv|lt|mk|ms|ml|mr|nb|fa|pl|pt_BR|pt_PT|pa|ro|ru|sr|sk|sl|es|es_AR|es_ES|es_MX|sw|sv|ta|te|th|tr|uk|ur|uz|vi|zu|en"
                 },
                 "message" : {
                   "type" : [ "string", "null" ],
+                  "description" : "Content of the message",
                   "maxLength" : 65535,
                   "minLength" : 0
                 }
@@ -493,8 +505,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

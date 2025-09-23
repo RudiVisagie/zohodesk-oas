@@ -169,8 +169,8 @@
           },
           "billingType" : {
             "type" : [ "string", "null" ],
-            "enum" : [ "FIXED_COST_FOR_TICKETS", "FIXED_COST_FOR_AGENTS", "SPECIFIC_COST_PER_AGENT", "SPECIFIC_COST_PER_PROFILE", null ],
-            "description" : "Type of billing configured. Values supported are @FIXED_COST_FOR_TICKETS@ @FIXED_COST_FOR_AGENTS@ @SPECIFIC_COST_PER_AGENT@ and @SPECIFIC_COST_PER_PROFILE@ "
+            "description" : "Type of billing configured. Values supported are @FIXED_COST_FOR_TICKETS@ @FIXED_COST_FOR_AGENTS@ @SPECIFIC_COST_PER_AGENT@ and @SPECIFIC_COST_PER_PROFILE@ ",
+            "enum" : [ "FIXED_COST_FOR_TICKETS", "FIXED_COST_FOR_AGENTS", "SPECIFIC_COST_PER_AGENT", "SPECIFIC_COST_PER_PROFILE", null ]
           },
           "activityPreference" : {
             "type" : [ "null", "object" ],
@@ -220,7 +220,7 @@
             "additionalProperties" : false
           }
         },
-        "required" : [ "depId", "isTimeTracking", "ticketPreference", "activityPreference", "isBillable", "billingType", "fixedCost", "agents", "profiles" ]
+        "required" : [ "activityPreference", "agents", "billingType", "depId", "fixedCost", "isBillable", "isTimeTracking", "profiles", "ticketPreference" ]
       },
       "getBillingTypeChangedHistory" : {
         "type" : [ "null", "object" ],
@@ -256,7 +256,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "newValue", "modifiedTime", "name", "modifiedBy", "oldValue" ]
+        "required" : [ "modifiedBy", "modifiedTime", "name", "newValue", "oldValue" ]
       },
       "getBillingPreferenceEnabledHistory" : {
         "type" : [ "null", "object" ],
@@ -280,7 +280,7 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "modifiedTime", "name", "modifiedBy" ]
+        "required" : [ "modifiedBy", "modifiedTime", "name" ]
       },
       "getFixedCostEditedHistory" : {
         "type" : [ "null", "object" ],
@@ -312,7 +312,7 @@
             "format" : "double"
           }
         },
-        "required" : [ "newValue", "modifiedTime", "name", "modifiedBy", "oldValue" ]
+        "required" : [ "modifiedBy", "modifiedTime", "name", "newValue", "oldValue" ]
       },
       "data" : {
         "type" : [ "null", "array" ],
@@ -342,8 +342,8 @@
                   "depId" : {
                     "type" : [ "string", "null", "integer" ],
                     "format" : "int64",
-                    "pattern" : "([0-9]+)",
-                    "description" : "ID of the department"
+                    "description" : "ID of the department",
+                    "pattern" : "([0-9]+)"
                   }
                 },
                 "required" : [ "depId" ]
@@ -538,10 +538,14 @@
       "depId" : {
         "name" : "depId",
         "in" : "query",
+        "description" : "ID of the department",
         "required" : true,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
+          "description" : "ID of the department",
           "pattern" : "([0-9]+)"
         }
       }
@@ -567,54 +571,63 @@
                       "minProperties" : 9,
                       "properties" : {
                         "fieldUpdate" : {
-                          "type" : [ "boolean", "null" ]
-                        },
-                        "onRemoteAssist" : {
-                          "type" : [ "boolean", "null" ]
+                          "type" : [ "boolean", "null" ],
+                          "description" : "Whether to create timeentry when upaating field in a ticket in auto track mode"
                         },
                         "onChatComplete" : {
-                          "type" : [ "boolean", "null" ]
+                          "type" : [ "boolean", "null" ],
+                          "description" : "Whether to create timeentry when closing a chat for a ticket in auto track mode"
                         },
                         "commentActions" : {
-                          "type" : [ "boolean", "null" ]
+                          "type" : [ "boolean", "null" ],
+                          "description" : "Whether to create timeentry when commenting in a ticket in auto track mode"
                         },
                         "approvalActions" : {
-                          "type" : [ "boolean", "null" ]
+                          "type" : [ "boolean", "null" ],
+                          "description" : "Whether to create timeentry while create, edit, delete approvals in a ticket in auto track mode"
                         },
                         "sendReply" : {
-                          "type" : [ "boolean", "null" ]
+                          "type" : [ "boolean", "null" ],
+                          "description" : "Whether to create timeentry when replying in a ticket in auto track mode"
                         },
                         "manualDraft" : {
-                          "type" : [ "boolean", "null" ]
+                          "type" : [ "boolean", "null" ],
+                          "description" : "Whether to create timeentry when saving draft manually in a ticket in auto track mode"
                         },
                         "resolutionActions" : {
-                          "type" : [ "boolean", "null" ]
+                          "type" : [ "boolean", "null" ],
+                          "description" : "Whether to create timeentry when create, edit, delete resolution in a ticket in auto track mode"
                         },
                         "attachmentActions" : {
-                          "type" : [ "boolean", "null" ]
+                          "type" : [ "boolean", "null" ],
+                          "description" : "Whether to create timeentry while create, edit, delete attachments in a ticket in auto track mode"
                         }
                       },
                       "required" : [ "approvalActions", "attachmentActions", "commentActions", "fieldUpdate", "manualDraft", "onChatComplete", "onRemoteAssist", "resolutionActions", "sendReply" ]
                     },
                     "isReviewTime" : {
-                      "type" : [ "boolean", "null" ]
+                      "type" : [ "boolean", "null" ],
+                      "description" : "Type of track preference (either Manual  Automatic)"
                     },
                     "isAutoPause" : {
-                      "type" : [ "boolean", "null" ]
+                      "type" : [ "boolean", "null" ],
+                      "description" : "Type of track preference (either Manual  Automatic)"
                     },
                     "isHideTimeTracking" : {
-                      "type" : [ "boolean", "null" ]
+                      "type" : [ "boolean", "null" ],
+                      "description" : "Type of track preference (either Manual  Automatic)"
                     },
                     "isAutoTimer" : {
-                      "type" : [ "boolean", "null" ]
+                      "type" : [ "boolean", "null" ],
+                      "description" : "Type of track preference (either Manual  Automatic)"
                     }
                   },
                   "required" : [ "autoTrackAction", "isAutoPause", "isAutoTimer", "isHideTimeTracking", "isReviewTime" ]
                 },
                 "billingType" : {
                   "type" : [ "string", "null" ],
-                  "enum" : [ "FIXED_COST_FOR_TICKETS", "FIXED_COST_FOR_AGENTS", "SPECIFIC_COST_PER_AGENT", "SPECIFIC_COST_PER_PROFILE", null ],
-                  "description" : "Type of billing configured. Values supported are @FIXED_COST_FOR_TICKETS@ @FIXED_COST_FOR_AGENTS@ @SPECIFIC_COST_PER_AGENT@ and @SPECIFIC_COST_PER_PROFILE@ "
+                  "description" : "Type of billing configured. Values supported are @FIXED_COST_FOR_TICKETS@ @FIXED_COST_FOR_AGENTS@ @SPECIFIC_COST_PER_AGENT@ and @SPECIFIC_COST_PER_PROFILE@ ",
+                  "enum" : [ "FIXED_COST_FOR_TICKETS", "FIXED_COST_FOR_AGENTS", "SPECIFIC_COST_PER_AGENT", "SPECIFIC_COST_PER_PROFILE", null ]
                 },
                 "activityPreference" : {
                   "type" : [ "null", "object" ],
@@ -623,16 +636,20 @@
                   "minProperties" : 4,
                   "properties" : {
                     "isTasksEnabled" : {
-                      "type" : [ "boolean", "null" ]
+                      "type" : [ "boolean", "null" ],
+                      "description" : "To enable time tracking for tasks in manual mode"
                     },
                     "isEventsEnabled" : {
-                      "type" : [ "boolean", "null" ]
+                      "type" : [ "boolean", "null" ],
+                      "description" : "To enable time tracking for events in manual mode"
                     },
                     "canAutoTrackCalls" : {
-                      "type" : [ "boolean", "null" ]
+                      "type" : [ "boolean", "null" ],
+                      "description" : "To enable time tracking for calls in auto mode"
                     },
                     "trackMode" : {
                       "type" : [ "string", "null" ],
+                      "description" : "Track Mode for activity. Supported values arw @CONSECUTIVE@ @CONCURRENT@",
                       "enum" : [ "CONSECUTIVE", "CONCURRENT" ],
                       "maxLength" : 100,
                       "minLength" : 0
@@ -652,8 +669,8 @@
                 "depId" : {
                   "type" : [ "string", "null", "integer" ],
                   "format" : "int64",
-                  "pattern" : "([0-9]+)",
-                  "description" : "ID of the department in which time tracking must be enabled or disabled."
+                  "description" : "ID of the department in which time tracking must be enabled or disabled.",
+                  "pattern" : "([0-9]+)"
                 },
                 "isTimeTracking" : {
                   "type" : [ "boolean", "null" ],
@@ -742,54 +759,63 @@
                       "minProperties" : 9,
                       "properties" : {
                         "fieldUpdate" : {
-                          "type" : [ "boolean", "null" ]
-                        },
-                        "onRemoteAssist" : {
-                          "type" : [ "boolean", "null" ]
+                          "type" : [ "boolean", "null" ],
+                          "description" : "Whether to create timeentry when upaating field in a ticket in auto track mode"
                         },
                         "onChatComplete" : {
-                          "type" : [ "boolean", "null" ]
+                          "type" : [ "boolean", "null" ],
+                          "description" : "Whether to create timeentry when closing a chat for a ticket in auto track mode"
                         },
                         "commentActions" : {
-                          "type" : [ "boolean", "null" ]
+                          "type" : [ "boolean", "null" ],
+                          "description" : "Whether to create timeentry when commenting in a ticket in auto track mode"
                         },
                         "approvalActions" : {
-                          "type" : [ "boolean", "null" ]
+                          "type" : [ "boolean", "null" ],
+                          "description" : "Whether to create timeentry while create, edit, delete approvals in a ticket in auto track mode"
                         },
                         "sendReply" : {
-                          "type" : [ "boolean", "null" ]
+                          "type" : [ "boolean", "null" ],
+                          "description" : "Whether to create timeentry when replying in a ticket in auto track mode"
                         },
                         "manualDraft" : {
-                          "type" : [ "boolean", "null" ]
+                          "type" : [ "boolean", "null" ],
+                          "description" : "Whether to create timeentry when saving draft manually in a ticket in auto track mode"
                         },
                         "resolutionActions" : {
-                          "type" : [ "boolean", "null" ]
+                          "type" : [ "boolean", "null" ],
+                          "description" : "Whether to create timeentry when create, edit, delete resolution in a ticket in auto track mode"
                         },
                         "attachmentActions" : {
-                          "type" : [ "boolean", "null" ]
+                          "type" : [ "boolean", "null" ],
+                          "description" : "Whether to create timeentry while create, edit, delete attachments in a ticket in auto track mode"
                         }
                       },
                       "required" : [ "approvalActions", "attachmentActions", "commentActions", "fieldUpdate", "manualDraft", "onChatComplete", "onRemoteAssist", "resolutionActions", "sendReply" ]
                     },
                     "isReviewTime" : {
-                      "type" : [ "boolean", "null" ]
+                      "type" : [ "boolean", "null" ],
+                      "description" : "Type of track preference (either Manual  Automatic)"
                     },
                     "isAutoPause" : {
-                      "type" : [ "boolean", "null" ]
+                      "type" : [ "boolean", "null" ],
+                      "description" : "Type of track preference (either Manual  Automatic)"
                     },
                     "isHideTimeTracking" : {
-                      "type" : [ "boolean", "null" ]
+                      "type" : [ "boolean", "null" ],
+                      "description" : "Type of track preference (either Manual  Automatic)"
                     },
                     "isAutoTimer" : {
-                      "type" : [ "boolean", "null" ]
+                      "type" : [ "boolean", "null" ],
+                      "description" : "Type of track preference (either Manual  Automatic)"
                     }
                   },
                   "required" : [ "autoTrackAction", "isAutoPause", "isAutoTimer", "isHideTimeTracking", "isReviewTime" ]
                 },
                 "billingType" : {
                   "type" : [ "string", "null" ],
-                  "enum" : [ "FIXED_COST_FOR_TICKETS", "FIXED_COST_FOR_AGENTS", "SPECIFIC_COST_PER_AGENT", "SPECIFIC_COST_PER_PROFILE", null ],
-                  "description" : "Type of billing configured. Values supported are @FIXED_COST_FOR_TICKETS@ @FIXED_COST_FOR_AGENTS@ @SPECIFIC_COST_PER_AGENT@ and @SPECIFIC_COST_PER_PROFILE@ "
+                  "description" : "Type of billing configured. Values supported are @FIXED_COST_FOR_TICKETS@ @FIXED_COST_FOR_AGENTS@ @SPECIFIC_COST_PER_AGENT@ and @SPECIFIC_COST_PER_PROFILE@ ",
+                  "enum" : [ "FIXED_COST_FOR_TICKETS", "FIXED_COST_FOR_AGENTS", "SPECIFIC_COST_PER_AGENT", "SPECIFIC_COST_PER_PROFILE", null ]
                 },
                 "activityPreference" : {
                   "type" : [ "null", "object" ],
@@ -798,16 +824,20 @@
                   "minProperties" : 4,
                   "properties" : {
                     "isTasksEnabled" : {
-                      "type" : [ "boolean", "null" ]
+                      "type" : [ "boolean", "null" ],
+                      "description" : "To enable time tracking for tasks in manual mode"
                     },
                     "isEventsEnabled" : {
-                      "type" : [ "boolean", "null" ]
+                      "type" : [ "boolean", "null" ],
+                      "description" : "To enable time tracking for events in manual mode"
                     },
                     "canAutoTrackCalls" : {
-                      "type" : [ "boolean", "null" ]
+                      "type" : [ "boolean", "null" ],
+                      "description" : "To enable time tracking for calls in auto mode"
                     },
                     "trackMode" : {
                       "type" : [ "string", "null" ],
+                      "description" : "Track Mode for activity. Supported values arw @CONSECUTIVE@ @CONCURRENT@",
                       "enum" : [ "CONSECUTIVE", "CONCURRENT" ],
                       "maxLength" : 100,
                       "minLength" : 0
@@ -817,7 +847,8 @@
                 },
                 "fixedCost" : {
                   "type" : [ "number", "string", "null" ],
-                  "format" : "double"
+                  "format" : "double",
+                  "description" : "Cost fixed for either billing category - by ticket or by agent."
                 },
                 "profiles" : {
                   "type" : [ "null", "object" ],
@@ -826,13 +857,16 @@
                 "depId" : {
                   "type" : [ "string", "null", "integer" ],
                   "format" : "int64",
+                  "description" : "ID of the department in which time tracking must be enabled or disabled.",
                   "pattern" : "([0-9]+)"
                 },
                 "isTimeTracking" : {
-                  "type" : [ "boolean", "null" ]
+                  "type" : [ "boolean", "null" ],
+                  "description" : "Time tracking refers to the process of recording the time agents take to resolve tickets. This information can be recorded manually or automatically, based on your organization's requirement and preference. APIs related to this endpoint help you configure the settings for automated time tracking."
                 },
                 "isBillable" : {
-                  "type" : [ "boolean", "null" ]
+                  "type" : [ "boolean", "null" ],
+                  "description" : "Key that returns if the time tracked is billable or not."
                 },
                 "agents" : {
                   "type" : [ "null", "object" ],
@@ -897,8 +931,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

@@ -15,6 +15,8 @@
           "name" : "departmentId",
           "in" : "path",
           "required" : true,
+          "style" : "simple",
+          "explode" : false,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
@@ -138,6 +140,8 @@
           "name" : "role_id",
           "in" : "path",
           "required" : true,
+          "style" : "simple",
+          "explode" : false,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
@@ -167,6 +171,8 @@
           "name" : "agentId",
           "in" : "path",
           "required" : true,
+          "style" : "simple",
+          "explode" : false,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
@@ -195,11 +201,13 @@
         "parameters" : [ {
           "name" : "include",
           "in" : "query",
+          "description" : "Secondary information related to the team. Values allowed are @profile@, @role@. You can include all two values by separating them with commas in the API request.",
           "required" : false,
           "style" : "simple",
           "explode" : true,
           "schema" : {
             "type" : [ "null", "array" ],
+            "description" : "Secondary information related to the team. Values allowed are @profile@, @role@. You can include all two values by separating them with commas in the API request.",
             "items" : {
               "type" : [ "string", "null" ],
               "enum" : [ "profile", "role" ],
@@ -327,7 +335,7 @@
             "uniqueItems" : true
           }
         },
-        "required" : [ "name", "description", "subTeams", "agents", "roles", "departmentId" ]
+        "required" : [ "agents", "departmentId", "description", "name", "roles", "subTeams" ]
       },
       "teamJson" : {
         "additionalProperties" : false,
@@ -377,7 +385,7 @@
               "pattern" : "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
             }
           },
-          "required" : [ "id", "derivedAgents", "logoUrl" ]
+          "required" : [ "derivedAgents", "id", "logoUrl" ]
         } ]
       },
       "teamResponseArray" : {
@@ -440,7 +448,7 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "firstName", "lastName", "photoURL", "roleId", "profileId", "emailId", "id", "zuid" ]
+        "required" : [ "emailId", "firstName", "id", "lastName", "photoURL", "profileId", "roleId", "zuid" ]
       },
       "teamMembersDetailsList" : {
         "type" : [ "null", "array" ],
@@ -470,7 +478,7 @@
             "pattern" : "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
           }
         },
-        "required" : [ "id", "name", "logoUrl" ]
+        "required" : [ "id", "logoUrl", "name" ]
       }
     },
     "responses" : {
@@ -552,7 +560,7 @@
                     "pattern" : "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
                   }
                 },
-                "required" : [ "id", "derivedAgents", "logoUrl" ]
+                "required" : [ "derivedAgents", "id", "logoUrl" ]
               } ]
             },
             "examples" : {
@@ -698,6 +706,8 @@
         "name" : "teamId",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -708,6 +718,8 @@
         "name" : "team_id",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -896,8 +908,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

@@ -126,22 +126,6 @@
         "description" : "The API fetches all the modules.",
         "operationId" : "getModules",
         "parameters" : [ {
-          "name" : "moduleAPIname",
-          "in" : "query",
-          "required" : false,
-          "style" : "simple",
-          "explode" : true,
-          "schema" : {
-            "type" : [ "null", "array" ],
-            "items" : {
-              "type" : [ "string", "null" ],
-              "maxLength" : 100,
-              "minLength" : 0,
-              "pattern" : "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
-            },
-            "uniqueItems" : true
-          }
-        }, {
           "$ref" : "#/components/parameters/featureFlags"
         }, {
           "$ref" : "./Common.json#/components/parameters/orgId"
@@ -202,16 +186,22 @@
         "parameters" : [ {
           "name" : "viewId",
           "in" : "query",
+          "description" : "ID of the view from which the record count needs to be fetched.",
           "required" : true,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
+            "description" : "ID of the view from which the record count needs to be fetched.",
             "pattern" : "([0-9]+)"
           }
         }, {
           "name" : "customModuleApiName",
           "in" : "path",
           "required" : true,
+          "style" : "simple",
+          "explode" : false,
           "schema" : {
             "type" : [ "string", "null" ],
             "maxLength" : 100,
@@ -276,7 +266,7 @@
             "pattern" : "^[a-zA-Z0-9\\_]([a-zA-Z0-9\\_\\+\\-\\.\\'&]*)@(?=.{4,256}$)(([a-zA-Z0-9]+)(([\\-\\_]*[a-zA-Z0-9])*)[\\.])+[a-zA-Z]{2,22}$"
           }
         },
-        "required" : [ "photoURL", "firstName", "lastName", "id", "email" ]
+        "required" : [ "email", "firstName", "id", "lastName", "photoURL" ]
       },
       "moduleJsonIncludingCustomModuleforList" : {
         "type" : [ "null", "object" ],
@@ -355,7 +345,7 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "displayLabel", "modifiedTime", "apiName", "modifier", "description", "nameField", "pluralLabel", "singularLabel", "createdBy", "isCustomModule", "createdTime", "isDeptSpecific", "modifiedBy", "id", "hasRecycleBin" ]
+        "required" : [ "apiName", "createdBy", "createdTime", "description", "displayLabel", "hasRecycleBin", "id", "isCustomModule", "isDeptSpecific", "modifiedBy", "modifiedTime", "modifier", "nameField", "pluralLabel", "singularLabel" ]
       },
       "moduleJson" : {
         "type" : [ "null", "object" ],
@@ -399,7 +389,7 @@
             "pattern" : "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
           }
         },
-        "required" : [ "displayLabel", "apiKey", "isEnabled", "pluralLabel", "id", "singularLabel", "nameField" ]
+        "required" : [ "apiKey", "displayLabel", "id", "isEnabled", "nameField", "pluralLabel", "singularLabel" ]
       },
       "listOfModules" : {
         "type" : [ "null", "array" ],
@@ -452,7 +442,7 @@
             "pattern" : "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
           }
         },
-        "required" : [ "displayLabel", "apiKey", "isEnabled", "pluralLabel", "id", "singularLabel", "nameField", "isMigratedModule" ]
+        "required" : [ "apiKey", "displayLabel", "id", "isEnabled", "isMigratedModule", "nameField", "pluralLabel", "singularLabel" ]
       },
       "modulesWithNameField" : {
         "type" : [ "null", "array" ],
@@ -495,7 +485,7 @@
               "type" : [ "boolean", "null" ]
             }
           },
-          "required" : [ "sanitizedName", "isCustomModule", "singularI18NLabel", "i18NLabel", "isDeptSpecific", "isMigratedModule" ]
+          "required" : [ "i18NLabel", "isCustomModule", "isDeptSpecific", "isMigratedModule", "sanitizedName", "singularI18NLabel" ]
         } ]
       },
       "listOfModulesWithCustomModuleData" : {
@@ -587,7 +577,7 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "displayLabel", "modifiedTime", "apiName", "modifier", "nameField", "description", "pluralLabel", "singularLabel", "createdBy", "isCustomModule", "createdTime", "isDeptSpecific", "modifiedBy", "id", "hasRecycleBin" ]
+        "required" : [ "apiName", "createdBy", "createdTime", "description", "displayLabel", "hasRecycleBin", "id", "isCustomModule", "isDeptSpecific", "modifiedBy", "modifiedTime", "modifier", "nameField", "pluralLabel", "singularLabel" ]
       },
       "organizationModuleArrayOfResponses" : {
         "type" : [ "null", "array" ],
@@ -627,7 +617,7 @@
                     "uniqueItems" : false
                   }
                 },
-                "required" : [ "profileIds", "departmentIds" ]
+                "required" : [ "departmentIds", "profileIds" ]
               } ]
             },
             "examples" : {
@@ -1253,6 +1243,8 @@
         "name" : "moduleId",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -1263,6 +1255,8 @@
         "name" : "featureFlags",
         "in" : "header",
         "required" : false,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null" ],
           "enum" : [ "customModule" ],
@@ -1399,8 +1393,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

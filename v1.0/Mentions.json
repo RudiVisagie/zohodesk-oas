@@ -22,12 +22,12 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "offset", "length" ]
+        "required" : [ "length", "offset" ]
       },
       "offsetArray" : {
         "type" : [ "null", "array" ],
         "items" : {
-          "$ref" : "./Mentions.json#/components/schemas/offsetDetails"
+          "$ref" : "#/components/schemas/offsetDetails"
         }
       },
       "mentionedUserDetails" : {
@@ -41,7 +41,7 @@
             "pattern" : "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
           },
           "offsets" : {
-            "$ref" : "./Mentions.json#/components/schemas/offsetArray"
+            "$ref" : "#/components/schemas/offsetArray"
           },
           "name" : {
             "type" : [ "string", "null" ],
@@ -72,12 +72,12 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "photoUrl", "name", "id", "type", "zuid", "offsets", "mentionStatus" ]
+        "required" : [ "id", "mentionStatus", "name", "offsets", "photoUrl", "type", "zuid" ]
       },
       "getMentionsUserDataArray" : {
         "type" : [ "null", "array" ],
         "items" : {
-          "$ref" : "./Mentions.json#/components/schemas/mentionedUserDetails"
+          "$ref" : "#/components/schemas/mentionedUserDetails"
         }
       },
       "mentionedGroupDetails" : {
@@ -85,7 +85,7 @@
         "additionalProperties" : false,
         "properties" : {
           "offsets" : {
-            "$ref" : "./Mentions.json#/components/schemas/offsetArray"
+            "$ref" : "#/components/schemas/offsetArray"
           },
           "name" : {
             "type" : [ "string", "null" ],
@@ -111,12 +111,12 @@
             "pattern" : "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
           }
         },
-        "required" : [ "logoUrl", "name", "id", "offsets", "mentionStatus" ]
+        "required" : [ "id", "logoUrl", "mentionStatus", "name", "offsets" ]
       },
       "getMentionsGroupDataArray" : {
         "type" : [ "null", "array" ],
         "items" : {
-          "$ref" : "./Mentions.json#/components/schemas/mentionedGroupDetails"
+          "$ref" : "#/components/schemas/mentionedGroupDetails"
         }
       },
       "mentionedObj" : {
@@ -124,21 +124,24 @@
         "additionalProperties" : false,
         "properties" : {
           "groups" : {
-            "$ref" : "./Mentions.json#/components/schemas/getMentionsGroupDataArray"
+            "$ref" : "#/components/schemas/getMentionsGroupDataArray"
           },
           "users" : {
-            "$ref" : "./Mentions.json#/components/schemas/getMentionsUserDataArray"
+            "$ref" : "#/components/schemas/getMentionsUserDataArray"
           }
         },
-        "required" : [ "users", "groups" ]
+        "required" : [ "groups", "users" ]
       }
     },
     "securitySchemes" : {
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

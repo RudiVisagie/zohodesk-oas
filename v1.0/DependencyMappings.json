@@ -87,7 +87,7 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "displayLabel", "allowedValues", "id" ]
+        "required" : [ "allowedValues", "displayLabel", "id" ]
       },
       "picklistJSONArr" : {
         "type" : [ "null", "array" ],
@@ -142,7 +142,7 @@
             "$ref" : "./DependencyMappings.json#/components/schemas/picklistJSON"
           }
         },
-        "required" : [ "parent", "mappings", "id", "childId", "layoutId", "parentId", "child" ]
+        "required" : [ "child", "childId", "id", "layoutId", "mappings", "parent", "parentId" ]
       },
       "dependencyJSONArr" : {
         "type" : [ "null", "array" ],
@@ -308,12 +308,15 @@
       "layoutId" : {
         "name" : "layoutId",
         "in" : "query",
+        "description" : "ID of the layout in which the dependency is mapped",
         "required" : true,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
-          "pattern" : "([0-9]+)",
-          "description" : "ID of the layout in which the dependency is mapped"
+          "description" : "ID of the layout in which the dependency is mapped",
+          "pattern" : "([0-9]+)"
         }
       }
     },
@@ -321,8 +324,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

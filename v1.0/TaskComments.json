@@ -66,27 +66,39 @@
         "parameters" : [ {
           "name" : "limit",
           "in" : "query",
+          "description" : "No. of comments to fetch",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int32",
+            "description" : "No. of comments to fetch",
             "pattern" : "([0-9]+)"
           }
         }, {
           "name" : "from",
           "in" : "query",
+          "description" : "Index number starting from which the comments must be fetched",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int32",
+            "description" : "Index number starting from which the comments must be fetched",
             "pattern" : "([0-9]+)"
           }
         }, {
           "name" : "sortBy",
           "in" : "query",
+          "description" : "Sort comments by the @commentedTime@ attribute. The default sorting order is ascending. A @-@ prefix denotes descending order of sorting.",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Sort comments by the @commentedTime@ attribute. The default sorting order is ascending. A @-@ prefix denotes descending order of sorting.",
             "maxLength" : 100,
             "minLength" : 0,
             "pattern" : "-?(commentedTime)"
@@ -193,7 +205,7 @@
             "$ref" : "./TicketComment.json#/components/schemas/impersonatedUser"
           }
         },
-        "required" : [ "modifiedTime", "attachments", "commentedTime", "id", "contentType", "content", "commenterId", "commenter", "encodedContent", "impersonatedUser" ]
+        "required" : [ "attachments", "commentedTime", "commenter", "commenterId", "content", "contentType", "encodedContent", "id", "impersonatedUser", "modifiedTime" ]
       },
       "data" : {
         "type" : [ "null", "array" ],
@@ -264,7 +276,7 @@
                   "$ref" : "./TicketComment.json#/components/schemas/impersonatedUser"
                 }
               },
-              "required" : [ "modifiedTime", "attachments", "commentedTime", "id", "contentType", "content", "commenterId", "commenter", "encodedContent", "impersonatedUser" ]
+              "required" : [ "attachments", "commentedTime", "commenter", "commenterId", "content", "contentType", "encodedContent", "id", "impersonatedUser", "modifiedTime" ]
             },
             "examples" : {
               "Valid responses Definitions" : {
@@ -366,6 +378,8 @@
         "name" : "commentId",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -376,6 +390,8 @@
         "name" : "entityId",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -451,8 +467,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

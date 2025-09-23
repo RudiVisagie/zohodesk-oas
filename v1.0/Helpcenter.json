@@ -129,7 +129,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "locale", "status", "type", "name" ]
+        "required" : [ "locale", "name", "status", "type" ]
       },
       "helpcenterLocaleList" : {
         "type" : [ "null", "array" ],
@@ -209,7 +209,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "id", "name", "url", "logoUrl", "isDefault", "status", "departmentIds", "helpCenterLocales", "isMultilingualEnabled", "locales", "primaryLocale", "isEncodedPermalinkAllowed" ]
+        "required" : [ "departmentIds", "helpCenterLocales", "id", "isDefault", "isEncodedPermalinkAllowed", "isMultilingualEnabled", "locales", "logoUrl", "name", "primaryLocale", "status", "url" ]
       },
       "data" : {
         "type" : [ "null", "array" ],
@@ -331,7 +331,7 @@
                     "pattern" : "([0-9]+)"
                   }
                 },
-                "required" : [ "favIconUrl", "logoLinkBackUrl", "domains", "siteMapUpdatedTime", "translateMode", "autoTranslateSettings", "activeThemeId" ]
+                "required" : [ "activeThemeId", "autoTranslateSettings", "domains", "favIconUrl", "logoLinkBackUrl", "siteMapUpdatedTime", "translateMode" ]
               } ]
             },
             "examples" : {
@@ -379,6 +379,8 @@
         "name" : "helpcenterId",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -390,8 +392,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

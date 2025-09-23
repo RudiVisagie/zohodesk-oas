@@ -113,7 +113,7 @@
             "pattern" : "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
           }
         },
-        "required" : [ "criteriaValues", "staticFieldName", "fieldType", "i18nLabel", "tableName", "columnName", "displayValue", "fieldName", "value", "condition", "fieldModule" ]
+        "required" : [ "columnName", "condition", "criteriaValues", "displayValue", "fieldModule", "fieldName", "fieldType", "i18nLabel", "staticFieldName", "tableName", "value" ]
       },
       "fieldConditionsArrayForTransitionResponse" : {
         "type" : [ "null", "array" ],
@@ -135,7 +135,7 @@
             "pattern" : "[andor()0-9\\s]*"
           }
         },
-        "required" : [ "pattern", "fieldConditions" ]
+        "required" : [ "fieldConditions", "pattern" ]
       },
       "fieldConditionsObjectForResponse" : {
         "type" : [ "null", "object" ],
@@ -165,7 +165,7 @@
             "$ref" : "./blueprintCriteria.json#/components/schemas/valueArray"
           }
         },
-        "required" : [ "displayValue", "fieldName", "value", "condition", "fieldModule" ]
+        "required" : [ "condition", "displayValue", "fieldModule", "fieldName", "value" ]
       },
       "fieldConditionsArrayForResponse" : {
         "type" : [ "null", "array" ],
@@ -213,7 +213,7 @@
             "$ref" : "./blueprintCriteria.json#/components/schemas/valueArray"
           }
         },
-        "required" : [ "fieldName", "value", "condition", "fieldModule" ]
+        "required" : [ "condition", "fieldModule", "fieldName", "value" ]
       },
       "fieldConditionsArray" : {
         "type" : [ "null", "array" ],
@@ -242,8 +242,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

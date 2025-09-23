@@ -73,7 +73,7 @@
                   "pattern" : "([0-9]+)"
                 }
               },
-              "required" : [ "totalTickets", "openTickets", "overdueTickets", "escalatedTickets", "spamTickets", "channelWiseCount", "resolutionTime", "firstResponseTime", "responseTime", "customerHappiness", "onholdTickets", "closedTickets" ]
+              "required" : [ "channelWiseCount", "closedTickets", "customerHappiness", "escalatedTickets", "firstResponseTime", "onholdTickets", "openTickets", "overdueTickets", "resolutionTime", "responseTime", "spamTickets", "totalTickets" ]
             },
             "examples" : {
               "Valid responses Definitions" : {
@@ -109,8 +109,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

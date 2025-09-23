@@ -83,11 +83,14 @@
         }, {
           "name" : "sortBy",
           "in" : "query",
+          "description" : "Sort by a specific attribute: @accountName@ or @createdTime@ or @mappingType@ . The default sorting order is ascending. A @-@ prefix denotes descending order of sorting.",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
-            "enum" : [ "accountName", "createdTime", "mappingType" ],
-            "description" : "Sort by a specific attribute: @accountName@ or @createdTime@ or @mappingType@ . The default sorting order is ascending. A @-@ prefix denotes descending order of sorting."
+            "description" : "Sort by a specific attribute: @accountName@ or @createdTime@ or @mappingType@ . The default sorting order is ascending. A @-@ prefix denotes descending order of sorting.",
+            "enum" : [ "accountName", "createdTime", "mappingType" ]
           }
         }, {
           "$ref" : "#/components/parameters/startsWith"
@@ -118,16 +121,6 @@
         "operationId" : "getAccountStatistics",
         "parameters" : [ {
           "$ref" : "#/components/parameters/departmentId"
-        }, {
-          "name" : "timeRange",
-          "in" : "query",
-          "required" : false,
-          "schema" : {
-            "type" : [ "string", "null" ],
-            "maxLength" : 100,
-            "minLength" : 0,
-            "pattern" : "(((19|20)\\d\\d)[-/.]{1}(0?[1-9]|1[012])[-/.]{1}(0?[1-9]|[12][0-9]|3[01])(T)([01]?[0-9]|2[0-3]):[0-5]?[0-9]:[0-5]?[0-9]([/.][\\d]{0,3})?(Z)),(((19|20)\\d\\d)[-/.]{1}(0?[1-9]|1[012])[-/.]{1}(0?[1-9]|[12][0-9]|3[01])(T)([01]?[0-9]|2[0-3]):[0-5]?[0-9]:[0-5]?[0-9]([/.][\\d]{0,3})?(Z))|null"
-          }
         }, {
           "$ref" : "#/components/parameters/accountId"
         }, {
@@ -162,11 +155,13 @@
         "parameters" : [ {
           "name" : "include",
           "in" : "query",
+          "description" : "Additional information related to the tickets. Values allowed are: contacts, products, departments, team, isRead and assignee. You can pass multiple values by separating them with a comma in the API request.",
           "required" : false,
           "style" : "simple",
           "explode" : true,
           "schema" : {
             "type" : [ "null", "array" ],
+            "description" : "Additional information related to the tickets. Values allowed are: @contacts@, @products@, @departments@, @team@, @isRead@ and @assignee@. You can pass multiple values by separating them with a comma in the API request.",
             "items" : {
               "type" : [ "string", "null" ],
               "enum" : [ "contacts", "products", "departments", "team", "assignee", "isRead" ],
@@ -176,23 +171,17 @@
             "uniqueItems" : true
           }
         }, {
-          "name" : "statusType",
-          "in" : "query",
-          "required" : false,
-          "schema" : {
-            "type" : [ "string", "null" ],
-            "enum" : [ "Open", "Closed" ],
-            "maxLength" : 100,
-            "minLength" : 0
-          }
-        }, {
           "$ref" : "#/components/parameters/departmentId"
         }, {
           "name" : "dueDate",
           "in" : "query",
+          "description" : "Filter by ticket duedate. Values allowed are @overdue@, @tomorrow@, @currentWeek@, @currentMonth@ and @today@. You can include both values by separating them with a comma",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Filter by ticket duedate. Values allowed are @overdue@, @tomorrow@, @currentWeek@, @currentMonth@ and @today@. You can include both values by separating them with a comma",
             "enum" : [ "overdue", "tomorrow", "currentWeek", "currentMonth", "today" ],
             "maxLength" : 100,
             "minLength" : 0
@@ -204,9 +193,13 @@
         }, {
           "name" : "sortBy",
           "in" : "query",
+          "description" : "Sort by a specific attribute: @createdTime@ or @modifiedTime@. The default sorting order is ascending. A @-@ prefix denotes descending order of sorting.",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Sort by a specific attribute: @createdTime@ or @modifiedTime@. The default sorting order is ascending. A @-@ prefix denotes descending order of sorting.",
             "enum" : [ "createdTime", "modifiedTime" ],
             "maxLength" : 100,
             "minLength" : 0
@@ -214,9 +207,13 @@
         }, {
           "name" : "isSpam",
           "in" : "query",
+          "description" : "Filters Spam tickets",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
-            "type" : [ "boolean", "null" ]
+            "type" : [ "boolean", "null" ],
+            "description" : "Filters Spam tickets"
           }
         }, {
           "$ref" : "#/components/parameters/accountId"
@@ -251,6 +248,8 @@
           "name" : "sortBy",
           "in" : "query",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
             "enum" : [ "website", "email", "phone", "accountName", "createdTime", "modifiedTime" ],
@@ -307,28 +306,34 @@
         "parameters" : [ {
           "name" : "contractStatus",
           "in" : "query",
+          "description" : "Contract Status,Indicates the Current Status of the Contract, Values are @ACTIVE@, @EXPIRED@, @FUTURE@",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Contract Status,Indicates the Current Status of the Contract, Values are @ACTIVE@, @EXPIRED@, @FUTURE@",
             "enum" : [ "ACTIVE", "EXPIRED", "FUTURE" ],
             "maxLength" : 100,
-            "minLength" : 0,
-            "description" : "Contract Status,Indicates the Current Status of the Contract, Values are @ACTIVE@, @EXPIRED@, @FUTURE@"
+            "minLength" : 0
           }
         }, {
           "$ref" : "#/components/parameters/departmentId"
         }, {
           "name" : "limit",
           "in" : "query",
+          "description" : "Number of contracts to fetch, Ranges from 1-50, DEFAULT 50",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int32",
+            "default" : 50,
+            "description" : "Number of accounts to list",
             "maximum" : 50,
             "minimum" : 1,
-            "default" : 50,
-            "pattern" : "([0-9]+)",
-            "description" : "Number of accounts to list"
+            "pattern" : "([0-9]+)"
           }
         }, {
           "$ref" : "#/components/parameters/from"
@@ -357,11 +362,13 @@
         "parameters" : [ {
           "name" : "include",
           "in" : "query",
+          "description" : "Allowed values are :  @owner@",
           "required" : false,
           "style" : "simple",
           "explode" : true,
           "schema" : {
             "type" : [ "null", "array" ],
+            "description" : "Allowed values are :  @owner@",
             "items" : {
               "type" : [ "string", "null" ],
               "enum" : [ "owner" ],
@@ -387,6 +394,8 @@
       },
       "patch" : {
         "tags" : [ "Account" ],
+        "summary" : "Update Account",
+        "description" : "This API updates details of an existing account.",
         "operationId" : "updateAccount",
         "parameters" : [ {
           "$ref" : "#/components/parameters/accountId"
@@ -419,10 +428,14 @@
         "parameters" : [ {
           "name" : "agentId",
           "in" : "query",
+          "description" : "Key that filters ticket activities performed by a particular agent",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
+            "description" : " Key that filters ticket activities performed by a particular agent",
             "pattern" : "([0-9]+)"
           }
         }, {
@@ -454,46 +467,6 @@
         },
         "security" : [ {
           "iam-oauth2-schema" : [ "Desk.contacts.READ", "Desk.tickets.READ" ]
-        } ],
-        "x-audience" : [ "external-public" ]
-      }
-    },
-    "/api/v1/accounts/count" : {
-      "get" : {
-        "tags" : [ "Account" ],
-        "summary" : "List all accounts count",
-        "description" : "Get accounts count",
-        "operationId" : "getAccountsCount",
-        "parameters" : [ {
-          "name" : "viewId",
-          "in" : "query",
-          "required" : true,
-          "schema" : {
-            "type" : [ "string", "integer" ],
-            "format" : "int64",
-            "pattern" : "([0-9]+)"
-          }
-        }, {
-          "$ref" : "#/components/parameters/startsWith"
-        }, {
-          "$ref" : "./Common.json#/components/parameters/orgId"
-        } ],
-        "responses" : {
-          "404" : {
-            "$ref" : "./Common.json#/components/responses/urlNotFoundErrorResponse"
-          },
-          "200" : {
-            "$ref" : "#/components/responses/getCountResponse"
-          },
-          "422" : {
-            "$ref" : "./Common.json#/components/responses/multipleUnprocessEntityResponse"
-          },
-          "403" : {
-            "$ref" : "./Common.json#/components/responses/forbiddenErrorResponse"
-          }
-        },
-        "security" : [ {
-          "iam-oauth2-schema" : [ "Desk.contacts.READ" ]
         } ],
         "x-audience" : [ "external-public" ]
       }
@@ -537,9 +510,13 @@
         }, {
           "name" : "sortBy",
           "in" : "query",
+          "description" : "Key that sorts the accounts by a specific attribute: @accountName@ or @createdTime@.The default sorting order is ascending. A @-@ prefix denotes descending order of sorting",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Key that sorts the accounts by a specific attribute: @accountName@ or @createdTime@.The default sorting order is ascending. A @-@ prefix denotes descending order of sorting",
             "enum" : [ "website", "email", "phone", "accountName", "createdTime", "modifiedTime" ],
             "maxLength" : 100,
             "minLength" : 0
@@ -548,6 +525,8 @@
           "name" : "productId",
           "in" : "path",
           "required" : true,
+          "style" : "simple",
+          "explode" : false,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
@@ -617,29 +596,33 @@
         "properties" : {
           "website" : {
             "type" : [ "string", "null" ],
+            "description" : "Website of the account",
             "maxLength" : 120,
             "minLength" : 0,
             "pattern" : "^(ht|f)tp(s?)\\:\\/\\/[-.\\w]*(\\/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'\\/\\\\+=&%\\$#_@]*)?$"
           },
           "accountName" : {
             "type" : [ "string", "null" ],
+            "description" : "Name of the account",
             "maxLength" : 200,
             "minLength" : 0
           },
           "phone" : {
             "type" : [ "string", "null" ],
+            "description" : "Phone number of the account",
             "maxLength" : 30,
             "minLength" : 0,
             "pattern" : "[0-9a-zA-Z_\\+\\-\\.\\(\\)\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s]+"
           },
           "email" : {
             "type" : [ "string", "null" ],
+            "description" : "Email ID of the account",
             "maxLength" : 255,
             "minLength" : 0,
             "pattern" : "^[a-zA-Z0-9\\_]([a-zA-Z0-9\\_\\+\\-\\.\\'\\&\\~]*)@(?=.{4,256}$)(([a-zA-Z0-9]+)(([\\-\\_]*[a-zA-Z0-9])*)[\\.])+[a-zA-Z]{2,22}$"
           }
         },
-        "required" : [ "accountName", "phone", "email" ]
+        "required" : [ "accountName", "email", "phone" ]
       },
       "accountjson" : {
         "additionalProperties" : false,
@@ -727,7 +710,7 @@
               "pattern" : "[0-9a-zA-Z_\\+\\-\\.\\(\\)\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s]+"
             }
           },
-          "required" : [ "country", "code", "city", "customFields", "cf", "description", "industry", "ownerId", "street", "annualrevenue", "state", "fax" ]
+          "required" : [ "annualrevenue", "cf", "city", "code", "country", "customFields", "description", "fax", "industry", "ownerId", "state", "street" ]
         } ]
       },
       "sourceValues" : {
@@ -817,7 +800,7 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "description", "industry", "phone", "annualrevenue", "street", "state", "fax", "email", "country", "website", "code", "city", "customFields", "cf" ]
+        "required" : [ "annualrevenue", "cf", "city", "code", "country", "customFields", "description", "email", "fax", "industry", "phone", "state", "street", "website" ]
       },
       "mappingInfo" : {
         "type" : [ "null", "object" ],
@@ -838,7 +821,7 @@
             "type" : [ "boolean", "null" ]
           }
         },
-        "required" : [ "mappingId", "mappingType", "isAccountTicketsViewable" ]
+        "required" : [ "isAccountTicketsViewable", "mappingId", "mappingType" ]
       },
       "accountListViewObject" : {
         "additionalProperties" : false,
@@ -871,7 +854,7 @@
               "$ref" : "./Contact.json#/components/schemas/customerHappiness"
             }
           },
-          "required" : [ "id", "webUrl", "createdTime", "customerHappiness", "zohoCRMAccount" ]
+          "required" : [ "createdTime", "customerHappiness", "id", "webUrl", "zohoCRMAccount" ]
         } ]
       },
       "accountListWithMappingInfo" : {
@@ -920,7 +903,7 @@
               "pattern" : "([0-9]+)"
             }
           },
-          "required" : [ "category", "subCategory", "layoutId" ]
+          "required" : [ "category", "layoutId", "subCategory" ]
         } ]
       },
       "getTicketsByAccountArr" : {
@@ -989,7 +972,7 @@
             "pattern" : "^([12][0-9]{3})-(0?[1-9]|1[012])-(0?[1-9]|[12][0-9]|3[01])$"
           }
         },
-        "required" : [ "departmentId", "contractName", "contractNumber", "accountId", "contractStatus", "slaName", "id", "associatedSLAId", "startDate", "endDate" ]
+        "required" : [ "accountId", "associatedSLAId", "contractName", "contractNumber", "contractStatus", "departmentId", "endDate", "id", "slaName", "startDate" ]
       },
       "contractsForAccountData" : {
         "type" : [ "null", "array" ],
@@ -1123,7 +1106,7 @@
                       "required" : [ "id", "layoutName" ]
                     }
                   },
-                  "required" : [ "modifiedTime", "id", "createdTime", "isDeleted", "isTrashed", "isFollowing", "webUrl", "associatedSLAIds", "zohoCRMAccount", "layoutId", "layoutDetails" ]
+                  "required" : [ "associatedSLAIds", "createdTime", "id", "isDeleted", "isFollowing", "isTrashed", "layoutDetails", "layoutId", "modifiedTime", "webUrl", "zohoCRMAccount" ]
                 } ]
               } ]
             },
@@ -1519,32 +1502,6 @@
           }
         }
       },
-      "getCountResponse" : {
-        "description" : "getCountResponse template definitions",
-        "content" : {
-          "application/json" : {
-            "schema" : {
-              "type" : [ "null", "object" ],
-              "additionalProperties" : false,
-              "properties" : {
-                "count" : {
-                  "type" : [ "string", "null", "integer" ],
-                  "format" : "int64",
-                  "pattern" : "([0-9]+)"
-                }
-              },
-              "required" : [ "count" ]
-            },
-            "examples" : {
-              "Valid responses Definitions" : {
-                "value" : {
-                  "count" : "10"
-                }
-              }
-            }
-          }
-        }
-      },
       "accountListArray" : {
         "description" : "accountListArray template definitions",
         "content" : {
@@ -1720,7 +1677,10 @@
       "accountId" : {
         "name" : "accountId",
         "in" : "path",
+        "description" : "Unique ID of the account",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -1730,56 +1690,74 @@
       "contactId" : {
         "name" : "contactId",
         "in" : "path",
+        "description" : "Unique ID of the contact",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
+          "description" : "Key that filters ticket activities related to a particular contact",
           "pattern" : "([0-9]+)"
         }
       },
       "departmentId" : {
         "name" : "departmentId",
         "in" : "query",
+        "description" : "Unique ID of the department",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
+          "description" : "ID of the department from which the statistics must be fetched. If you do not pass this parameter in the API request, statistics from all permitted departments will be fetched.",
           "pattern" : "([0-9]+)"
         }
       },
       "limit" : {
         "name" : "limit",
         "in" : "query",
+        "description" : "Number of accounts to fetch",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int32",
+          "description" : "Number of accounts to list",
           "maximum" : 99,
           "minimum" : 1,
-          "pattern" : "([0-9]+)",
-          "description" : "Number of accounts to list"
+          "pattern" : "([0-9]+)"
         }
       },
       "from" : {
         "name" : "from",
         "in" : "query",
+        "description" : "Index number, starting from which the accounts must be fetched",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
-          "type" : [ "integer" ],
+          "type" : "integer",
           "format" : "int32",
-          "minimum" : 1,
-          "default" : 1
+          "default" : 1,
+          "description" : "Index number, starting from which the accounts must be fetched",
+          "minimum" : 1
         }
       },
       "startsWith" : {
         "name" : "startsWith",
         "in" : "query",
+        "description" : "Letter with which the names of the accounts must start",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null" ],
+          "description" : "Letter with which the names of the accounts must start",
           "maxLength" : 100,
-          "minLength" : 0,
-          "description" : "Letter with which the names of the accounts must start"
+          "minLength" : 0
         }
       }
     },
@@ -1884,11 +1862,13 @@
                 "properties" : {
                   "country" : {
                     "type" : [ "string", "null" ],
+                    "description" : "Country in which the account is based",
                     "maxLength" : 30,
                     "minLength" : 0
                   },
                   "code" : {
                     "type" : [ "string", "null" ],
+                    "description" : "Zip code",
                     "maxLength" : 30,
                     "minLength" : 0,
                     "pattern" : "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
@@ -1907,6 +1887,7 @@
                   },
                   "city" : {
                     "type" : [ "string", "null" ],
+                    "description" : "City in which the account is based",
                     "maxLength" : 30,
                     "minLength" : 0
                   },
@@ -1924,38 +1905,45 @@
                   },
                   "street" : {
                     "type" : [ "string", "null" ],
+                    "description" : "Address of the account",
                     "maxLength" : 250,
                     "minLength" : 0
                   },
                   "annualrevenue" : {
                     "type" : [ "string", "null" ],
+                    "description" : "Annual revenue of the account",
                     "maxLength" : 100,
                     "minLength" : 0,
                     "pattern" : "([0-9]{1,13}(\\.[0-9]*)?)"
                   },
                   "description" : {
                     "type" : [ "string", "null" ],
+                    "description" : "A short description of the account",
                     "maxLength" : 65535,
                     "minLength" : 0
                   },
                   "industry" : {
                     "type" : [ "string", "null" ],
+                    "description" : "Industry in which the account operates",
                     "maxLength" : 120,
                     "minLength" : 0,
                     "pattern" : "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
                   },
                   "state" : {
                     "type" : [ "string", "null" ],
+                    "description" : "State in which the account is based",
                     "maxLength" : 30,
                     "minLength" : 0
                   },
                   "ownerId" : {
                     "type" : [ "string", "null", "integer" ],
                     "format" : "int64",
+                    "description" : "ID of account owner",
                     "pattern" : "([0-9]+)"
                   },
                   "fax" : {
                     "type" : [ "string", "null" ],
+                    "description" : "Fax number of the account",
                     "maxLength" : 30,
                     "minLength" : 0,
                     "pattern" : "[0-9a-zA-Z_\\+\\-\\.\\(\\)\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s]+"
@@ -1989,11 +1977,13 @@
                 "properties" : {
                   "country" : {
                     "type" : [ "string", "null" ],
+                    "description" : "Country in which the account is based",
                     "maxLength" : 30,
                     "minLength" : 0
                   },
                   "code" : {
                     "type" : [ "string", "null" ],
+                    "description" : "Zip code",
                     "maxLength" : 30,
                     "minLength" : 0,
                     "pattern" : "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
@@ -2012,6 +2002,7 @@
                   },
                   "city" : {
                     "type" : [ "string", "null" ],
+                    "description" : "City in which the account is based",
                     "maxLength" : 30,
                     "minLength" : 0
                   },
@@ -2029,38 +2020,45 @@
                   },
                   "street" : {
                     "type" : [ "string", "null" ],
+                    "description" : "Address of the account",
                     "maxLength" : 250,
                     "minLength" : 0
                   },
                   "annualrevenue" : {
                     "type" : [ "string", "null" ],
+                    "description" : "Annual revenue of the account",
                     "maxLength" : 100,
                     "minLength" : 0,
                     "pattern" : "([0-9]{1,13}(\\.[0-9]*)?)"
                   },
                   "description" : {
                     "type" : [ "string", "null" ],
+                    "description" : "A short description of the account",
                     "maxLength" : 65535,
                     "minLength" : 0
                   },
                   "industry" : {
                     "type" : [ "string", "null" ],
+                    "description" : "Industry in which the account operates",
                     "maxLength" : 120,
                     "minLength" : 0,
                     "pattern" : "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
                   },
                   "state" : {
                     "type" : [ "string", "null" ],
+                    "description" : "State in which the account is based",
                     "maxLength" : 30,
                     "minLength" : 0
                   },
                   "ownerId" : {
                     "type" : [ "string", "null", "integer" ],
                     "format" : "int64",
+                    "description" : "ID of account owner",
                     "pattern" : "([0-9]+)"
                   },
                   "fax" : {
                     "type" : [ "string", "null" ],
+                    "description" : "Fax number of the account",
                     "maxLength" : 30,
                     "minLength" : 0,
                     "pattern" : "[0-9a-zA-Z_\\+\\-\\.\\(\\)\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s]+"
@@ -2151,8 +2149,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

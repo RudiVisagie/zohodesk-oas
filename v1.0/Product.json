@@ -14,11 +14,13 @@
         "parameters" : [ {
           "name" : "include",
           "in" : "query",
+          "description" : "Key that fetches secondary information related to the product. Values allowed are: @departments@ and @owner@. You can pass multiple values by separating them with commas.",
           "required" : false,
           "style" : "simple",
           "explode" : true,
           "schema" : {
             "type" : [ "null", "array" ],
+            "description" : "Key that fetches secondary information related to the product. Values allowed are: @departments@ and @owner@. You can pass multiple values by separating them with commas.",
             "items" : {
               "type" : [ "string", "null" ],
               "enum" : [ "departments", "owner" ],
@@ -45,6 +47,8 @@
       "patch" : {
         "tags" : [ "Product" ],
         "operationId" : "updateProduct",
+        "summary" : "Update product",
+        "description" : "This API updates details of a product in your help desk portal.",
         "parameters" : [ {
           "$ref" : "#/components/parameters/productId"
         }, {
@@ -76,11 +80,13 @@
         "parameters" : [ {
           "name" : "include",
           "in" : "query",
+          "description" : "Secondary information related to the contact.Value supported is @owner@.",
           "required" : false,
           "style" : "simple",
           "explode" : true,
           "schema" : {
             "type" : [ "null", "array" ],
+            "description" : "Secondary information related to the contact.Value supported is @owner@.",
             "items" : {
               "type" : [ "string", "null" ],
               "enum" : [ "owner" ]
@@ -98,11 +104,14 @@
         }, {
           "name" : "sortBy",
           "in" : "query",
+          "description" : "Sort by a specific attribute : @productName@, @productCode@, @unitPrice@, @createdTime@ or @modifiedTime@. The default sorting order is ascending. A @-@ prefix denotes descending order of sorting.",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
-            "enum" : [ "productName", "productCode", "unitPrice", "createdTime", "modifiedTime" ],
-            "description" : "Sort by a specific attribute : @productName@, @productCode@, @unitPrice@, @createdTime@ or @modifiedTime@. The default sorting order is ascending. A @-@ prefix denotes descending order of sorting."
+            "description" : "Sort by a specific attribute : @productName@, @productCode@, @unitPrice@, @createdTime@ or @modifiedTime@. The default sorting order is ascending. A @-@ prefix denotes descending order of sorting.",
+            "enum" : [ "productName", "productCode", "unitPrice", "createdTime", "modifiedTime" ]
           }
         }, {
           "$ref" : "#/components/parameters/ownerId"
@@ -272,9 +281,13 @@
         }, {
           "name" : "productCode",
           "in" : "query",
+          "description" : "Code of the product !@wildcard search@! !@empty check@! !@not empty check@!",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Code of the product !@wildcard search@! !@empty check@! !@not empty check@!",
             "maxLength" : 100,
             "minLength" : 3,
             "pattern" : "[0-9a-zA-Z\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s]{4,}"
@@ -322,11 +335,13 @@
           "name" : "accountId",
           "in" : "path",
           "required" : true,
+          "style" : "simple",
+          "explode" : false,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
-            "pattern" : "([0-9]+)",
-            "description" : "ID of the account associated with the product !@exact match@!"
+            "description" : "ID of the account associated with the product !@exact match@!",
+            "pattern" : "([0-9]+)"
           }
         }, {
           "$ref" : "./Common.json#/components/parameters/orgId"
@@ -361,11 +376,13 @@
           "name" : "contactId",
           "in" : "path",
           "required" : true,
+          "style" : "simple",
+          "explode" : false,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
-            "pattern" : "([0-9]+)",
-            "description" : "ID of the contact associated with the product !@exact match@! "
+            "description" : "ID of the contact associated with the product !@exact match@! ",
+            "pattern" : "([0-9]+)"
           }
         }, {
           "$ref" : "./Common.json#/components/parameters/orgId"
@@ -408,7 +425,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "unitPrice", "productCode", "productName" ]
+        "required" : [ "productCode", "productName", "unitPrice" ]
       },
       "curdCommonJson" : {
         "additionalProperties" : false,
@@ -481,7 +498,7 @@
               "x-dynamic-enum" : true
             }
           },
-          "required" : [ "ownerId", "productCategory", "manufacturer", "customFields", "cf", "description" ]
+          "required" : [ "cf", "customFields", "description", "manufacturer", "ownerId", "productCategory" ]
         } ]
       },
       "productCommonKeysWithIdJson" : {
@@ -541,7 +558,7 @@
               "pattern" : "([0-9]+)"
             }
           },
-          "required" : [ "createdBy", "modifiedTime", "createdTime", "modifiedBy", "id" ]
+          "required" : [ "createdBy", "createdTime", "id", "modifiedBy", "modifiedTime" ]
         } ]
       },
       "searchData" : {
@@ -641,7 +658,7 @@
                     "required" : [ "id", "layoutName" ]
                   }
                 },
-                "required" : [ "createdBy", "modifiedTime", "createdTime", "modifiedBy", "id", "isDeleted", "layoutId", "layoutDetails" ]
+                "required" : [ "createdBy", "createdTime", "id", "isDeleted", "layoutDetails", "layoutId", "modifiedBy", "modifiedTime" ]
               } ]
             },
             "examples" : {
@@ -714,7 +731,7 @@
                   "pattern" : "([0-9]+)"
                 }
               },
-              "required" : [ "data", "count" ]
+              "required" : [ "count", "data" ]
             },
             "examples" : {
               "Valid responses Definitions" : {
@@ -836,21 +853,28 @@
       "accountId" : {
         "name" : "accountId",
         "in" : "query",
+        "description" : "ID of the account associated with the product !@exact match@!",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
-          "pattern" : "([0-9]+)",
-          "description" : "ID of the account associated with the product !@exact match@!"
+          "description" : "ID of the account associated with the product !@exact match@!",
+          "pattern" : "([0-9]+)"
         }
       },
       "viewId" : {
         "name" : "viewId",
         "in" : "query",
+        "description" : "Custom view Id",
         "required" : true,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
+          "description" : "Custom view Id",
           "pattern" : "([0-9]+)"
         }
       },
@@ -858,6 +882,8 @@
         "name" : "productId",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -867,31 +893,42 @@
       "contactId" : {
         "name" : "contactId",
         "in" : "query",
+        "description" : "ID of the contact associated with the product !@exact match@! ",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
-          "pattern" : "([0-9]+)",
-          "description" : "ID of the contact associated with the product !@exact match@! "
+          "description" : "ID of the contact associated with the product !@exact match@! ",
+          "pattern" : "([0-9]+)"
         }
       },
       "departmentId" : {
         "name" : "departmentId",
         "in" : "query",
+        "description" : "ID of the department from which the products count must be computed. If you want to count of the products configured in all accessible departments, pass the value 0.",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
+          "description" : "ID of the department from which the products count must be computed. If you want to count of the products configured in all accessible departments, pass the value 0.",
           "pattern" : "([0-9]+)"
         }
       },
       "limit" : {
         "name" : "limit",
         "in" : "query",
+        "description" : "No. of products to fetch",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int32",
+          "description" : "No. of products to fetch",
           "maximum" : 100,
           "minimum" : 1,
           "pattern" : "([0-9]+)"
@@ -900,29 +937,41 @@
       "from" : {
         "name" : "from",
         "in" : "query",
+        "description" : "Index number, starting from which the products must be fetched",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int32",
+          "description" : "Index number, starting from which the products must be fetched",
           "pattern" : "([0-9]+)"
         }
       },
       "ownerId" : {
         "name" : "ownerId",
         "in" : "query",
+        "description" : "Displays the number of products of only a particular owner",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
+          "description" : "Displays the number of products of only a particular owner",
           "pattern" : "([0-9]+)"
         }
       },
       "productName" : {
         "name" : "productName",
         "in" : "query",
+        "description" : "Name of the product, used as the keyword for the search",
         "required" : true,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null" ],
+          "description" : "Name of the product, used as the keyword for the search",
           "maxLength" : 200,
           "minLength" : 0
         }
@@ -1173,8 +1222,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

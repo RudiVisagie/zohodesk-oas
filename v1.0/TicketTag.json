@@ -112,6 +112,8 @@
           "name" : "currentTagId",
           "in" : "path",
           "required" : true,
+          "style" : "simple",
+          "explode" : false,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
@@ -155,9 +157,13 @@
         }, {
           "name" : "sortBy",
           "in" : "query",
+          "description" : "Key that sorts tags by a specific attribute: createdTime or count. The default sorting order is descending.",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Key that sorts tags by a specific attribute: createdTime or count. The default sorting order is descending.",
             "enum" : [ "createdTime", "count" ],
             "maxLength" : 100,
             "minLength" : 0
@@ -216,9 +222,13 @@
         "parameters" : [ {
           "name" : "searchVal",
           "in" : "query",
+          "description" : "Search keyword related to the tag.",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Search keyword related to the tag.",
             "maxLength" : 100,
             "minLength" : 0,
             "pattern" : "[a-z0-9\\_\\-\\+\\%\\P{InBasicLatin}\\s]+"
@@ -255,9 +265,13 @@
         "parameters" : [ {
           "name" : "include",
           "in" : "query",
+          "description" : "Additional information related to the tickets. Values allowed are: @contacts@, @products@, @departments@, @team@, @isRead@ and @assignee@. You can pass multiple values by separating them with commas.",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Additional information related to the tickets. Values allowed are: @contacts@, @products@, @departments@, @team@, @isRead@ and @assignee@. You can pass multiple values by separating them with commas.",
             "enum" : [ "contacts", "isRead", "products", "assignee" ],
             "maxLength" : 100,
             "minLength" : 0
@@ -269,9 +283,13 @@
         }, {
           "name" : "sortBy",
           "in" : "query",
+          "description" : "Key that sorts the tickets by a specific attribute: @dueDate@, @recentThread@, @createdTime@, or @ticketNumber@. The default sorting order is ascending. A - prefix denotes a descending order of sorting.",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Key that sorts the tickets by a specific attribute: @dueDate@, @recentThread@, @createdTime@, or @ticketNumber@. The default sorting order is ascending. A - prefix denotes a descending order of sorting.",
             "enum" : [ "createdTime", "modifiedTime" ],
             "maxLength" : 100,
             "minLength" : 0
@@ -320,7 +338,7 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "name", "id", "tagType" ]
+        "required" : [ "id", "name", "tagType" ]
       },
       "data" : {
         "type" : [ "null", "array" ],
@@ -355,7 +373,7 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "ticketCount", "name", "id", "tagType" ]
+        "required" : [ "id", "name", "tagType", "ticketCount" ]
       },
       "getTicketTagData" : {
         "type" : [ "null", "array" ],
@@ -799,6 +817,8 @@
         "name" : "tagId",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -808,30 +828,42 @@
       "departmentId" : {
         "name" : "departmentId",
         "in" : "query",
+        "description" : "ID of the department from which the tags must be fetched",
         "required" : true,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
+          "description" : "ID of the department from which the tags must be fetched",
           "pattern" : "([0-9]+)"
         }
       },
       "limit" : {
         "name" : "limit",
         "in" : "query",
+        "description" : "Number of tags to fetch",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int32",
+          "description" : "Number of tags to fetch",
           "pattern" : "([0-9]+)"
         }
       },
       "from" : {
         "name" : "from",
         "in" : "query",
+        "description" : "Index number, starting from which the tags must be fetched",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int32",
+          "description" : "Index number, starting from which the tags must be fetched",
           "pattern" : "([0-9]+)"
         }
       },
@@ -839,6 +871,8 @@
         "name" : "ticketId",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -887,6 +921,7 @@
                 "id" : {
                   "type" : [ "string", "null", "integer" ],
                   "format" : "int64",
+                  "description" : "Tag ID of the Replacing Tag",
                   "pattern" : "([0-9]+)"
                 }
               },
@@ -937,8 +972,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

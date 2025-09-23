@@ -15,6 +15,8 @@
           "name" : "id",
           "in" : "path",
           "required" : true,
+          "style" : "simple",
+          "explode" : false,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
@@ -52,18 +54,26 @@
         "parameters" : [ {
           "name" : "departmentId",
           "in" : "query",
+          "description" : "Department ID for which the canned messages to be fetched",
           "required" : true,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
+            "description" : "Department ID for which the canned messages to be fetched",
             "pattern" : "([0-9]+)"
           }
         }, {
           "name" : "type",
           "in" : "query",
+          "description" : "Filter by MessageType. Allowed values are @TEMPLATE@",
           "required" : true,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Filter by MessageType. Allowed values are @TEMPLATE@",
             "enum" : [ "TEMPLATE" ],
             "maxLength" : 100,
             "minLength" : 0
@@ -164,7 +174,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "actor", "contactId", "modifiedTime", "displayMessage", "translations", "departmentId", "id", "title", "message", "type", "isActive", "tags", "status" ]
+        "required" : [ "actor", "contactId", "departmentId", "displayMessage", "id", "isActive", "message", "modifiedTime", "status", "tags", "title", "translations", "type" ]
       },
       "listofTemplateMessages" : {
         "type" : [ "null", "array" ],
@@ -251,7 +261,7 @@
                   "minLength" : 0
                 }
               },
-              "required" : [ "actor", "contactId", "modifiedTime", "displayMessage", "translations", "departmentId", "id", "title", "message", "type", "isActive", "tags", "status" ]
+              "required" : [ "actor", "contactId", "departmentId", "displayMessage", "id", "isActive", "message", "modifiedTime", "status", "tags", "title", "translations", "type" ]
             },
             "examples" : {
               "Valid responses Definitions" : {
@@ -465,8 +475,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

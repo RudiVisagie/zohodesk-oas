@@ -120,18 +120,26 @@
         }, {
           "name" : "departmentId",
           "in" : "query",
+          "description" : "Get the rules of the department",
           "required" : true,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
+            "description" : "Get the rules of the department",
             "pattern" : "([0-9]+)"
           }
         }, {
           "name" : "module",
           "in" : "query",
+          "description" : "Name of the module for which you want to fetch the layout rules. Allowed values are tickets, contacts, accounts, tasks, timeEntry, contracts, products, calls, events",
           "required" : true,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Name of the module for which you want to fetch the layout rules. Allowed values are tickets, contacts, accounts, tasks, timeEntry, contracts, products, calls, events",
             "enum" : [ "tickets", "contacts", "accounts", "tasks", "calls", "events", "timeEntry", "products" ],
             "maxLength" : 100,
             "minLength" : 0
@@ -145,9 +153,13 @@
         }, {
           "name" : "activeRules",
           "in" : "query",
+          "description" : "Get the rules that are active in the layout",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
-            "type" : [ "boolean", "null" ]
+            "type" : [ "boolean", "null" ],
+            "description" : "Get the rules that are active in the layout"
           }
         }, {
           "$ref" : "./Common.json#/components/parameters/orgId"
@@ -209,7 +221,7 @@
             "uniqueItems" : false
           }
         },
-        "required" : [ "displayValue", "displayLabel", "condition", "fieldName", "value" ]
+        "required" : [ "condition", "displayLabel", "displayValue", "fieldName", "value" ]
       },
       "conditionsArr" : {
         "type" : [ "null", "array" ],
@@ -262,7 +274,7 @@
             "$ref" : "./LayoutRules.json#/components/schemas/LayoutRuleActionFieldArray"
           }
         },
-        "required" : [ "showSections", "showFields", "setMandatoryFields" ]
+        "required" : [ "setMandatoryFields", "showFields", "showSections" ]
       },
       "fieldConditions" : {
         "type" : [ "null", "object" ],
@@ -285,7 +297,7 @@
             "$ref" : "./LayoutRules.json#/components/schemas/actions"
           }
         },
-        "required" : [ "pattern", "name", "conditions", "actions" ]
+        "required" : [ "actions", "conditions", "name", "pattern" ]
       },
       "fieldConditionsArr" : {
         "type" : [ "null", "array" ],
@@ -362,7 +374,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "layoutId", "status", "modifiedBy", "createdTime", "description", "name", "createdBy", "fieldName", "modifiedTime", "fieldConditions", "displayLabel", "executeInHelpCentre", "systemGenerated" ]
+        "required" : [ "createdBy", "createdTime", "description", "displayLabel", "executeInHelpCentre", "fieldConditions", "fieldName", "layoutId", "modifiedBy", "modifiedTime", "name", "status", "systemGenerated" ]
       },
       "layoutrulejson" : {
         "additionalProperties" : false,
@@ -563,9 +575,13 @@
       "searchString" : {
         "name" : "searchString",
         "in" : "query",
+        "description" : "Get the rules that have this search term",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null" ],
+          "description" : "Get the rules that have this search term",
           "maxLength" : 100,
           "minLength" : 0
         }
@@ -573,15 +589,21 @@
       "executeInHelpCentre" : {
         "name" : "executeInHelpCentre",
         "in" : "query",
+        "description" : "Get the rules that can be executed in help centre",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
-          "type" : [ "boolean", "null" ]
+          "type" : [ "boolean", "null" ],
+          "description" : "Get the rules that can be executed in help centre"
         }
       },
       "layoutRuleId" : {
         "name" : "layoutRuleId",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -591,30 +613,42 @@
       "limit" : {
         "name" : "limit",
         "in" : "query",
+        "description" : "Number of rules to be fetched. Default is 50",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int32",
+          "description" : "Number of rules to be fetched. Default is 50",
           "pattern" : "([0-9]+)"
         }
       },
       "from" : {
         "name" : "from",
         "in" : "query",
+        "description" : "Index number, starting from which the rules must be fetched",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int32",
+          "description" : "Index number, starting from which the rules must be fetched",
           "pattern" : "([0-9]+)"
         }
       },
       "layoutId" : {
         "name" : "layoutId",
         "in" : "path",
+        "description" : "Get the rules of the layout",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
+          "description" : "Get the rules of the layout",
           "pattern" : "([0-9]+)"
         }
       }
@@ -862,8 +896,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

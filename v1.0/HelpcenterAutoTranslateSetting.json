@@ -43,7 +43,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "uuId", "installationId", "active", "languages", "appName" ]
+        "required" : [ "active", "appName", "installationId", "languages", "uuId" ]
       },
       "autoTranslateSettingsList" : {
         "type" : [ "null", "array" ],
@@ -56,8 +56,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

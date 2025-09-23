@@ -14,28 +14,40 @@
         "parameters" : [ {
           "name" : "departmentId",
           "in" : "query",
+          "description" : "the corresponding department to be fetched",
           "required" : true,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
+            "description" : "the corresponding department to be fetched",
             "pattern" : "([0-9]+)"
           }
         }, {
           "name" : "limit",
           "in" : "query",
+          "description" : "number of folders to be retrieved Range 1-50, @DEFAULT 50@",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int32",
+            "description" : "number of folders to be retrieved Range 1-50, @DEFAULT 50@",
             "pattern" : "([0-9]+)"
           }
         }, {
           "name" : "from",
           "in" : "query",
+          "description" : "from index, @DEFAULT 1@",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int32",
+            "description" : "from index, @DEFAULT 1@",
             "pattern" : "([0-9]+)"
           }
         }, {
@@ -255,7 +267,7 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "folderDesc", "modifiedOn", "createdBy", "folderAccessDetails", "departmentId", "modifiedBy", "folderName", "category", "createdOn", "folderId" ]
+        "required" : [ "category", "createdBy", "createdOn", "departmentId", "folderAccessDetails", "folderDesc", "folderId", "folderName", "modifiedBy", "modifiedOn" ]
       }
     },
     "responses" : {
@@ -627,7 +639,7 @@
                   "pattern" : "([0-9]+)"
                 }
               },
-              "required" : [ "folderDesc", "modifiedOn", "createdBy", "folderAccessDetails", "departmentId", "modifiedBy", "folderName", "category", "createdOn", "folderId" ]
+              "required" : [ "category", "createdBy", "createdOn", "departmentId", "folderAccessDetails", "folderDesc", "folderId", "folderName", "modifiedBy", "modifiedOn" ]
             },
             "examples" : {
               "Valid responses Definitions" : {
@@ -656,6 +668,8 @@
         "name" : "folderId",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -847,8 +861,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

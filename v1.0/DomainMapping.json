@@ -85,16 +85,24 @@
         "parameters" : [ {
           "name" : "isVerified",
           "in" : "query",
+          "description" : "Key that filters domains based on their verification status",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
-            "type" : [ "boolean", "null" ]
+            "type" : [ "boolean", "null" ],
+            "description" : "Key that filters domains based on their verification status"
           }
         }, {
           "name" : "isApplied",
           "in" : "query",
+          "description" : "Key that filters domains based on their application status in the help desk",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
-            "type" : [ "boolean", "null" ]
+            "type" : [ "boolean", "null" ],
+            "description" : "Key that filters domains based on their application status in the help desk"
           }
         }, {
           "$ref" : "./Common.json#/components/parameters/orgId"
@@ -256,7 +264,7 @@
             "pattern" : "(((19|20)\\d\\d)[-/.]{1}(0?[1-9]|1[012])[-/.]{1}(0?[1-9]|[12][0-9]|3[01])(T)([01]?[0-9]|2[0-3]):[0-5]?[0-9]:[0-5]?[0-9]([/.][\\d]{0,3})?(Z))"
           }
         },
-        "required" : [ "domain", "isVerified", "isApplied", "zdSecurityCode", "verifiedTime", "appliedTime", "verifiedBy", "appliedBy", "isAgentsDomain", "sslRequestStatus", "sslRequestedBy", "sslRequestedTime", "sslStatus" ]
+        "required" : [ "appliedBy", "appliedTime", "domain", "isAgentsDomain", "isApplied", "isVerified", "sslRequestStatus", "sslRequestedBy", "sslRequestedTime", "sslStatus", "verifiedBy", "verifiedTime", "zdSecurityCode" ]
       },
       "domainJsonArrayResponse" : {
         "type" : [ "null", "array" ],
@@ -340,7 +348,7 @@
                   "pattern" : "(((19|20)\\d\\d)[-/.]{1}(0?[1-9]|1[012])[-/.]{1}(0?[1-9]|[12][0-9]|3[01])(T)([01]?[0-9]|2[0-3]):[0-5]?[0-9]:[0-5]?[0-9]([/.][\\d]{0,3})?(Z))"
                 }
               },
-              "required" : [ "domain", "isVerified", "isApplied", "zdSecurityCode", "verifiedTime", "appliedTime", "verifiedBy", "appliedBy", "isAgentsDomain", "sslRequestStatus", "sslRequestedBy", "sslRequestedTime", "sslStatus" ]
+              "required" : [ "appliedBy", "appliedTime", "domain", "isAgentsDomain", "isApplied", "isVerified", "sslRequestStatus", "sslRequestedBy", "sslRequestedTime", "sslStatus", "verifiedBy", "verifiedTime", "zdSecurityCode" ]
             },
             "examples" : {
               "Valid responses Definitions" : {
@@ -431,9 +439,13 @@
       "domain" : {
         "name" : "domain",
         "in" : "path",
+        "description" : "",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null" ],
+          "description" : "",
           "maxLength" : 100,
           "minLength" : 0,
           "pattern" : "^([a-zA-Z0-9]([a-zA-Z0-9\\-]{0,61}[a-zA-Z0-9])?\\.)+[a-zA-Z]{2,22}$"
@@ -531,8 +543,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

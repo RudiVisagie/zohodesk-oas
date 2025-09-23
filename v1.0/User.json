@@ -229,11 +229,13 @@
         "parameters" : [ {
           "name" : "include",
           "in" : "query",
+          "description" : "Additional information related to the user. Value allowed is @count@.",
           "required" : false,
           "style" : "simple",
           "explode" : true,
           "schema" : {
             "type" : [ "null", "array" ],
+            "description" : "Additional information related to the user. Value allowed is @count@.",
             "items" : {
               "type" : [ "string", "null" ],
               "enum" : [ "count" ],
@@ -349,7 +351,7 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "errorCode", "error", "httpCode" ]
+        "required" : [ "error", "errorCode", "httpCode" ]
       },
       "massActionJsonResponse" : {
         "type" : [ "null", "object" ],
@@ -367,7 +369,7 @@
             "$ref" : "./User.json#/components/schemas/massActionErrorResponse"
           }
         },
-        "required" : [ "success", "id", "errors" ]
+        "required" : [ "errors", "id", "success" ]
       },
       "massActionJsonArray" : {
         "type" : [ "null", "array" ],
@@ -396,7 +398,7 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "id", "photoUrl", "name" ]
+        "required" : [ "id", "name", "photoUrl" ]
       },
       "userMetaJson" : {
         "additionalProperties" : false,
@@ -424,7 +426,7 @@
               "minLength" : 0
             }
           },
-          "required" : [ "emailAddress", "userType", "status" ]
+          "required" : [ "emailAddress", "status", "userType" ]
         } ]
       },
       "userEmailObj" : {
@@ -511,7 +513,7 @@
               "minLength" : 0
             }
           },
-          "required" : [ "emailAddress", "userType", "status", "label", "lastAccessedTime" ]
+          "required" : [ "emailAddress", "label", "lastAccessedTime", "status", "userType" ]
         } ]
       },
       "data" : {
@@ -640,7 +642,7 @@
                     "minLength" : 0
                   }
                 },
-                "required" : [ "email", "userType", "status", "label", "contactId", "lastAccessedTime" ]
+                "required" : [ "contactId", "email", "label", "lastAccessedTime", "status", "userType" ]
               } ]
             },
             "examples" : {
@@ -864,6 +866,8 @@
         "name" : "userId",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -912,6 +916,7 @@
               "properties" : {
                 "anonymizedName" : {
                   "type" : [ "string", "null" ],
+                  "description" : "Display name of the user in tickets and community topics after anonymization",
                   "maxLength" : 100,
                   "minLength" : 0
                 }
@@ -992,6 +997,7 @@
                 },
                 "status" : {
                   "type" : [ "string", "null" ],
+                  "description" : "Activation status of the user. Values supported are @ACTIVE@ and @DISABLED@.",
                   "enum" : [ "ACTIVE", "DISABLED", "DELETED" ],
                   "maxLength" : 100,
                   "minLength" : 0
@@ -1017,11 +1023,14 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "jwt-oauth" : {
         "$ref" : "./Common.json#/components/securitySchemes/jwt-oauth"
       },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

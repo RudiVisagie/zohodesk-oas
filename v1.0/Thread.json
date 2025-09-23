@@ -88,6 +88,8 @@
           "name" : "requestId",
           "in" : "path",
           "required" : true,
+          "style" : "simple",
+          "explode" : false,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
@@ -116,9 +118,13 @@
         "parameters" : [ {
           "$ref" : "#/components/parameters/ticketId"
         }, {
+          "$ref" : "#/components/parameters/parentConversationId"
+        }, {
           "name" : "impersonatedUserId",
           "in" : "header",
           "required" : false,
+          "style" : "simple",
+          "explode" : false,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
@@ -201,6 +207,8 @@
           "$ref" : "#/components/parameters/ticketId"
         }, {
           "$ref" : "./Common.json#/components/parameters/orgId"
+        }, {
+          "$ref" : "#/components/parameters/parentConversationId"
         } ],
         "requestBody" : {
           "content" : {
@@ -269,27 +277,39 @@
         "parameters" : [ {
           "name" : "limit",
           "in" : "query",
+          "description" : "Number of threads to fetch",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int32",
+            "description" : "Number of threads to fetch",
             "pattern" : "([0-9]+)"
           }
         }, {
           "name" : "from",
           "in" : "query",
+          "description" : "Index number, starting from which the threads must be fetched",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int32",
+            "description" : "Index number, starting from which the threads must be fetched",
             "pattern" : "([0-9]+)"
           }
         }, {
           "name" : "sortBy",
           "in" : "query",
+          "description" : "Key that sorts the threads by sendDateTime.<br>If the value of sortBy key is: <br> <ul><li> \"<b>sendDateTime</b>\" - sorting will be done in <b> ascending </b> order</li> <li> \"<b>-sendDateTime </b>\" - (prefix the value with a \"-\") sorting will be done in <b>descending</b> order</li></ul> <br> <b>Note:</b> If this sortBy key is not specified, the sorting will be done in descending order by default based on sendDateTime.",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Key that sorts the threads by sendDateTime.<br>If the value of sortBy key is: <br> <ul><li> \"<b>sendDateTime</b>\" - sorting will be done in <b> ascending </b> order</li> <li> \"<b>-sendDateTime </b>\" - (prefix the value with a \"-\") sorting will be done in <b>descending</b> order</li></ul> <br> <b>Note:</b> If this sortBy key is not specified, the sorting will be done in descending order by default based on sendDateTime.",
             "enum" : [ "sendDateTime" ],
             "maxLength" : 100,
             "minLength" : 0
@@ -313,19 +333,22 @@
     "/api/v1/tickets/{ticketId}/threads/{threadId}/attachments/{attachmentId}" : {
       "delete" : {
         "tags" : [ "Thread" ],
-        "summary" : "",
-        "description" : "",
+        "summary" : "Delete attachment",
+        "description" : "This API deletes an attachment from a draft thread.",
         "operationId" : "deleteAttachment",
         "parameters" : [ {
           "$ref" : "#/components/parameters/threadId"
         }, {
           "name" : "attachmentId",
           "in" : "path",
+          "description" : "ID of the attachment to be deleted",
           "required" : true,
+          "style" : "simple",
+          "explode" : false,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
-            "description" : "",
+            "description" : "ID of the attachment to be deleted",
             "pattern" : "([0-9]+)"
           }
         }, {
@@ -387,7 +410,7 @@
             "pattern" : "^[a-zA-Z0-9\\_]([a-zA-Z0-9\\_\\+\\-\\.\\'&~]*)@(?=.{4,256}$)(([a-zA-Z0-9]+)(([\\-\\_]*[a-zA-Z0-9])*)[\\.])+[a-zA-Z]{2,22}$"
           }
         },
-        "required" : [ "email", "type", "name", "photoURL", "id", "firstName", "lastName" ]
+        "required" : [ "email", "firstName", "id", "lastName", "name", "photoURL", "type" ]
       },
       "channelRelatedInfo" : {
         "type" : [ "null", "object" ],
@@ -406,7 +429,7 @@
             "pattern" : "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
           }
         },
-        "required" : [ "isBestSolution", "isDeleted", "externalLink" ]
+        "required" : [ "externalLink", "isBestSolution", "isDeleted" ]
       },
       "actions" : {
         "type" : [ "null", "object" ],
@@ -430,7 +453,7 @@
             "pattern" : "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
           }
         },
-        "required" : [ "rel", "method", "href" ]
+        "required" : [ "href", "method", "rel" ]
       },
       "actionsList" : {
         "type" : [ "null", "array" ],
@@ -471,7 +494,7 @@
             "pattern" : "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
           }
         },
-        "required" : [ "appName", "appPhotoURL", "permalink", "extId", "type" ]
+        "required" : [ "appName", "appPhotoURL", "extId", "permalink", "type" ]
       },
       "statusVsTimeObj" : {
         "type" : [ "null", "object" ],
@@ -520,7 +543,7 @@
             "$ref" : "./Thread.json#/components/schemas/statusVsTimeArray"
           }
         },
-        "required" : [ "senderName", "from", "recipientType", "statusVsTime" ]
+        "required" : [ "from", "recipientType", "senderName", "statusVsTime" ]
       },
       "readReceipts" : {
         "type" : [ "null", "array" ],
@@ -646,7 +669,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "summary", "isDescriptionThread", "visibility", "author", "channel", "sentiment", "keyWords", "aspects", "hasAttach", "respondedIn", "lastRatingIconURL", "channelRelatedInfo", "createdTime", "attachmentCount", "id", "contentType", "actions", "status", "direction", "canReply", "source", "impersonatedUser", "readReceipts" ]
+        "required" : [ "actions", "aspects", "attachmentCount", "author", "canReply", "channel", "channelRelatedInfo", "contentType", "createdTime", "direction", "hasAttach", "id", "impersonatedUser", "isDescriptionThread", "keyWords", "lastRatingIconURL", "readReceipts", "respondedIn", "sentiment", "source", "status", "summary", "visibility" ]
       },
       "facebookThreadKeys" : {
         "type" : [ "null", "object" ],
@@ -772,7 +795,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "facebookProfile", "summary", "isDescriptionThread", "visibility", "author", "channel", "sentiment", "keyWords", "aspects", "hasAttach", "respondedIn", "lastRatingIconURL", "channelRelatedInfo", "createdTime", "attachmentCount", "id", "contentType", "actions", "status", "direction", "canReply", "source", "impersonatedUser", "readReceipts" ]
+        "required" : [ "actions", "aspects", "attachmentCount", "author", "canReply", "channel", "channelRelatedInfo", "contentType", "createdTime", "direction", "facebookProfile", "hasAttach", "id", "impersonatedUser", "isDescriptionThread", "keyWords", "lastRatingIconURL", "readReceipts", "respondedIn", "sentiment", "source", "status", "summary", "visibility" ]
       },
       "twitterThreadKeys" : {
         "type" : [ "null", "object" ],
@@ -898,7 +921,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "twitterProfile", "summary", "isDescriptionThread", "visibility", "author", "channel", "sentiment", "keyWords", "aspects", "hasAttach", "respondedIn", "lastRatingIconURL", "channelRelatedInfo", "createdTime", "attachmentCount", "id", "contentType", "actions", "status", "direction", "canReply", "source", "impersonatedUser", "readReceipts" ]
+        "required" : [ "actions", "aspects", "attachmentCount", "author", "canReply", "channel", "channelRelatedInfo", "contentType", "createdTime", "direction", "hasAttach", "id", "impersonatedUser", "isDescriptionThread", "keyWords", "lastRatingIconURL", "readReceipts", "respondedIn", "sentiment", "source", "status", "summary", "twitterProfile", "visibility" ]
       },
       "forumThreadKeys" : {
         "type" : [ "null", "object" ],
@@ -1042,7 +1065,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "fromEmailAddress", "isContentTruncated", "attachmentIds", "fullContentURL", "summary", "isDescriptionThread", "visibility", "author", "channel", "sentiment", "keyWords", "aspects", "hasAttach", "respondedIn", "lastRatingIconURL", "channelRelatedInfo", "createdTime", "attachmentCount", "id", "contentType", "actions", "status", "direction", "canReply", "source", "impersonatedUser", "readReceipts" ]
+        "required" : [ "actions", "aspects", "attachmentCount", "attachmentIds", "author", "canReply", "channel", "channelRelatedInfo", "contentType", "createdTime", "direction", "fromEmailAddress", "fullContentURL", "hasAttach", "id", "impersonatedUser", "isContentTruncated", "isDescriptionThread", "keyWords", "lastRatingIconURL", "readReceipts", "respondedIn", "sentiment", "source", "status", "summary", "visibility" ]
       },
       "emailThreadKeys" : {
         "type" : [ "null", "object" ],
@@ -1213,7 +1236,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "cc", "bcc", "channel", "to", "replyTo", "fromEmailAddress", "isForward", "isContentTruncated", "attachmentIds", "fullContentURL", "summary", "isDescriptionThread", "visibility", "author", "channel", "sentiment", "keyWords", "aspects", "hasAttach", "respondedIn", "lastRatingIconURL", "channelRelatedInfo", "createdTime", "attachmentCount", "id", "contentType", "actions", "status", "direction", "canReply", "source", "impersonatedUser", "readReceipts" ]
+        "required" : [ "actions", "aspects", "attachmentCount", "attachmentIds", "author", "bcc", "canReply", "cc", "channel", "channel", "channelRelatedInfo", "contentType", "createdTime", "direction", "fromEmailAddress", "fullContentURL", "hasAttach", "id", "impersonatedUser", "isContentTruncated", "isDescriptionThread", "isForward", "keyWords", "lastRatingIconURL", "readReceipts", "replyTo", "respondedIn", "sentiment", "source", "status", "summary", "to", "visibility" ]
       },
       "attachmentsJson" : {
         "type" : [ "null", "object" ],
@@ -1247,7 +1270,7 @@
             "pattern" : "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
           }
         },
-        "required" : [ "size", "name", "id", "href", "previewurl" ]
+        "required" : [ "href", "id", "name", "previewurl", "size" ]
       },
       "attachments" : {
         "type" : [ "null", "array" ],
@@ -1358,7 +1381,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "summary", "isDescriptionThread", "visibility", "author", "hasAttach", "responderId", "channelRelatedInfo", "createdTime", "id", "actions", "status", "direction", "attachmentCount", "attachments", "fullContentURL", "isContentTruncated", "source", "canReply", "contentType", "readReceipts", "channel", "content" ]
+        "required" : [ "actions", "attachmentCount", "attachments", "author", "canReply", "channel", "channelRelatedInfo", "content", "contentType", "createdTime", "direction", "fullContentURL", "hasAttach", "id", "isContentTruncated", "isDescriptionThread", "readReceipts", "responderId", "source", "status", "summary", "visibility" ]
       },
       "emailThreadResponseJson" : {
         "type" : [ "null", "object" ],
@@ -1499,7 +1522,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "bcc", "cc", "fromEmailAddress", "isForward", "to", "impersonatedUser", "replyTo", "summary", "isDescriptionThread", "visibility", "author", "hasAttach", "responderId", "channelRelatedInfo", "createdTime", "id", "actions", "status", "direction", "attachmentCount", "attachments", "fullContentURL", "isContentTruncated", "source", "canReply", "contentType", "readReceipts", "channel", "content" ]
+        "required" : [ "actions", "attachmentCount", "attachments", "author", "bcc", "canReply", "cc", "channel", "channelRelatedInfo", "content", "contentType", "createdTime", "direction", "fromEmailAddress", "fullContentURL", "hasAttach", "id", "impersonatedUser", "isContentTruncated", "isDescriptionThread", "isForward", "readReceipts", "replyTo", "responderId", "source", "status", "summary", "to", "visibility" ]
       },
       "commonSendReplyJson" : {
         "type" : [ "null", "object" ],
@@ -1507,12 +1530,14 @@
         "properties" : {
           "channel" : {
             "type" : [ "string", "null" ],
+            "description" : "Channel through which the thread originated. Values supported are @FACEBOOK@, @TWITTER@, @EMAIL@ and @FORUMS@ .",
             "enum" : [ "FACEBOOK", "TWITTER", "EMAIL", "FORUMS", "PHONE", "WEB", "FEEDBACK", "FEEDBACK_WIDGET", "TWITTER_DM", "ONLINE_CHAT", "OFFLINE_CHAT", "CUSTOMERPORTAL" ],
             "maxLength" : 100,
             "minLength" : 0
           },
           "content" : {
             "type" : [ "string", "null" ],
+            "description" : "Content of the thread",
             "maxLength" : 16000000,
             "minLength" : 0
           }
@@ -1528,6 +1553,7 @@
           "properties" : {
             "ticketStatus" : {
               "type" : [ "string", "null" ],
+              "description" : "Status of the ticket. Includes the custom statuses configured in your help desk portal.",
               "x-dynamic-enum" : true
             },
             "attachmentIds" : {
@@ -1541,24 +1567,28 @@
             },
             "to" : {
               "type" : [ "string", "null" ],
+              "description" : "To email ID in the thread, applicable only for @EMAIL@ channel",
               "maxLength" : 13000,
               "minLength" : 0,
               "pattern" : "(^((.*?)((<)*?[a-zA-Z0-9]([\\w\\-.+]*)@([\\w\\-.]*)(\\.[a-zA-Z]{2,22}(.[a-zA-Z]{2}){0,2})(>)*?(\\s)*((,|;)\\s*)?))+|^$)"
             },
             "fromEmailAddress" : {
               "type" : [ "string", "null" ],
+              "description" : "Mandatory parameter for creating an email thread. Applicable for @EMAIL@, @ONLINE_CHAT@, @OFFLINE_CHAT@, @CUSTOMERPORTAL@, and @FORUMS@ channels.",
               "maxLength" : 300,
               "minLength" : 0,
               "pattern" : "^[a-zA-Z0-9\\_]([a-zA-Z0-9\\_\\+\\-\\.\\'&]*)@(?=.{4,256}$)(([a-zA-Z0-9]+)(([\\-\\_]*[a-zA-Z0-9])*)[\\.])+[a-zA-Z]{2,22}$"
             },
             "contentType" : {
               "type" : [ "string", "null" ],
+              "description" : "Formatting type of the content. Applicable only for the @EMAIL@ channel. Values supported are @html@ and @plainText@ (default).",
               "enum" : [ "html", "plainText", "text/html" ],
               "maxLength" : 100,
               "minLength" : 0
             },
             "isForward" : {
-              "type" : [ "boolean", "null" ]
+              "type" : [ "boolean", "null" ],
+              "description" : "Key that returns if the thread was sent as a forward. Applicable only for the @EMAIL@ channel."
             }
           }
         }, {
@@ -1579,6 +1609,7 @@
           "properties" : {
             "respondedIn" : {
               "type" : [ "string", "null" ],
+              "description" : "Time taken by the agent to respond to the customer",
               "maxLength" : 100,
               "minLength" : 0
             }
@@ -1701,7 +1732,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "facebookProfile", "summary", "isDescriptionThread", "visibility", "author", "hasAttach", "responderId", "channelRelatedInfo", "createdTime", "id", "actions", "status", "direction", "attachmentCount", "attachments", "fullContentURL", "isContentTruncated", "source", "canReply", "contentType", "readReceipts", "channel", "content" ]
+        "required" : [ "actions", "attachmentCount", "attachments", "author", "canReply", "channel", "channelRelatedInfo", "content", "contentType", "createdTime", "direction", "facebookProfile", "fullContentURL", "hasAttach", "id", "isContentTruncated", "isDescriptionThread", "readReceipts", "responderId", "source", "status", "summary", "visibility" ]
       },
       "forumSendReply" : {
         "additionalProperties" : false,
@@ -1712,6 +1743,7 @@
           "properties" : {
             "respondedIn" : {
               "type" : [ "string", "null" ],
+              "description" : "Time taken by the agent to respond to the customer",
               "maxLength" : 100,
               "minLength" : 0
             }
@@ -1834,7 +1866,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "fromEmailAddress", "summary", "isDescriptionThread", "visibility", "author", "hasAttach", "responderId", "channelRelatedInfo", "createdTime", "id", "actions", "status", "direction", "attachmentCount", "attachments", "fullContentURL", "isContentTruncated", "source", "canReply", "contentType", "readReceipts", "channel", "content" ]
+        "required" : [ "actions", "attachmentCount", "attachments", "author", "canReply", "channel", "channelRelatedInfo", "content", "contentType", "createdTime", "direction", "fromEmailAddress", "fullContentURL", "hasAttach", "id", "isContentTruncated", "isDescriptionThread", "readReceipts", "responderId", "source", "status", "summary", "visibility" ]
       },
       "twitterSendReply" : {
         "additionalProperties" : false,
@@ -1845,6 +1877,7 @@
           "properties" : {
             "respondedIn" : {
               "type" : [ "string", "null" ],
+              "description" : "Time taken by the agent to respond to the customer",
               "maxLength" : 100,
               "minLength" : 0
             }
@@ -1940,7 +1973,7 @@
                   "pattern" : "(^([a-zA-Z0-9\\s\\.\\?\\_\\-\\,])*$|null|undefined)"
                 }
               },
-              "required" : [ "from", "date", "returnPath", "subject", "messageId", "to", "content" ]
+              "required" : [ "content", "date", "from", "messageId", "returnPath", "subject", "to" ]
             },
             "examples" : {
               "Valid responses Definitions" : {
@@ -2137,19 +2170,39 @@
       "threadId" : {
         "name" : "threadId",
         "in" : "path",
+        "description" : "",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
+          "description" : "",
           "pattern" : "([0-9]+)"
         }
       },
       "ticketId" : {
         "name" : "ticketId",
         "in" : "path",
+        "description" : "",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
+          "format" : "int64",
+          "description" : "",
+          "pattern" : "([0-9]+)"
+        }
+      },
+      "parentConversationId" : {
+        "name" : "parentConversationId",
+        "in" : "query",
+        "required" : false,
+        "style" : "form",
+        "explode" : true,
+        "schema" : {
+          "type" : [ "string", "integer" ],
           "format" : "int64",
           "pattern" : "([0-9]+)"
         }
@@ -2159,11 +2212,14 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "jwt-oauth" : {
         "$ref" : "./Common.json#/components/securitySchemes/jwt-oauth"
       },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

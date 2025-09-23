@@ -18,9 +18,13 @@
         }, {
           "name" : "status",
           "in" : "query",
+          "description" : "To get blueprints by status, allowed values are @ACTIVE@ ,@INACTIVE@ and @DRAFT@",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "To get blueprints by status, allowed values are @ACTIVE@ ,@INACTIVE@ and @DRAFT@",
             "enum" : [ "ACTIVE", "INACTIVE", "DRAFT" ],
             "maxLength" : 100,
             "minLength" : 0,
@@ -109,11 +113,13 @@
         "parameters" : [ {
           "name" : "include",
           "in" : "query",
+          "description" : "Meta information related to the transition owners. Values allowed are: @transitionOwnerAgents@, @transitionOwnerTeams@, @transitionOwnerDept@ to include agents,teams,department under owners. You can pass multiple values by separating them with commas in the API request.",
           "required" : false,
           "style" : "simple",
           "explode" : true,
           "schema" : {
             "type" : [ "null", "array" ],
+            "description" : "Meta information related to the transition owners. Values allowed are: @transitionOwnerAgents@, @transitionOwnerTeams@, @transitionOwnerDept@ to include agents,teams,department under owners. You can pass multiple values by separating them with commas in the API request.",
             "items" : {
               "type" : [ "string", "null" ],
               "enum" : [ "transitionOwnerAgents", "transitionOwnerTeams", "transitionOwnerDept" ],
@@ -707,7 +713,7 @@
                   "type" : [ "boolean", "null" ]
                 }
               },
-              "required" : [ "isContinuousBlueprint", "name", "id", "canUserUpdateTransOwnerDynamically", "strictMode", "state", "transitions" ]
+              "required" : [ "canUserUpdateTransOwnerDynamically", "id", "isContinuousBlueprint", "name", "state", "strictMode", "transitions" ]
             },
             "examples" : {
               "Valid responses Definitions" : {
@@ -888,7 +894,7 @@
                   "pattern" : "([0-9]+)"
                 }
               },
-              "required" : [ "orderNumber", "criteria", "departmentId", "module", "description", "dynamicTransOwnerType", "active", "type", "transitions", "layoutId", "states", "chartData", "strictModeConfig", "createdBy", "draft", "name", "modifiedBy", "id", "modifiedTimeInMillis", "createdTimeInMillis", "connections", "fieldId", "layout" ]
+              "required" : [ "active", "chartData", "connections", "createdBy", "createdTimeInMillis", "criteria", "departmentId", "description", "draft", "dynamicTransOwnerType", "fieldId", "id", "layout", "layoutId", "modifiedBy", "modifiedTimeInMillis", "module", "name", "orderNumber", "states", "strictModeConfig", "transitions", "type" ]
             },
             "examples" : {
               "Valid responses Definitions" : {
@@ -1262,7 +1268,7 @@
                     "pattern" : "([0-9]+)"
                   }
                 },
-                "required" : [ "orderNumber", "criteria", "departmentId", "module", "description", "dynamicTransOwnerType", "active", "type", "transitions", "layoutId", "states", "chartData", "strictModeConfig", "createdBy", "draft", "name", "modifiedBy", "id", "modifiedTimeInMillis", "createdTimeInMillis", "connections", "fieldId", "layout" ]
+                "required" : [ "active", "chartData", "connections", "createdBy", "createdTimeInMillis", "criteria", "departmentId", "description", "draft", "dynamicTransOwnerType", "fieldId", "id", "layout", "layoutId", "modifiedBy", "modifiedTimeInMillis", "module", "name", "orderNumber", "states", "strictModeConfig", "transitions", "type" ]
               }, {
                 "type" : [ "null", "object" ],
                 "additionalProperties" : false,
@@ -1383,7 +1389,7 @@
                     "pattern" : "([0-9]+)"
                   }
                 },
-                "required" : [ "draftAt", "orderNumber", "criteria", "departmentId", "module", "description", "dynamicTransOwnerType", "active", "type", "transitions", "layoutId", "states", "chartData", "strictModeConfig", "createdBy", "draft", "name", "modifiedBy", "id", "modifiedTimeInMillis", "createdTimeInMillis", "connections", "fieldId", "layout" ]
+                "required" : [ "active", "chartData", "connections", "createdBy", "createdTimeInMillis", "criteria", "departmentId", "description", "draft", "draftAt", "dynamicTransOwnerType", "fieldId", "id", "layout", "layoutId", "modifiedBy", "modifiedTimeInMillis", "module", "name", "orderNumber", "states", "strictModeConfig", "transitions", "type" ]
               } ]
             },
             "examples" : {
@@ -1720,19 +1726,27 @@
       "departmentId" : {
         "name" : "departmentId",
         "in" : "query",
+        "description" : "Department for which the blueprints are listed",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
+          "description" : "Department for which the blueprints are listed",
           "pattern" : "([0-9]+)"
         }
       },
       "module" : {
         "name" : "module",
         "in" : "query",
+        "description" : "module of the blueprints to be listed",
         "required" : true,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null" ],
+          "description" : "module of the blueprints to be listed",
           "enum" : [ "tickets" ],
           "maxLength" : 100,
           "minLength" : 0,
@@ -1743,6 +1757,8 @@
         "name" : "ticket_id",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -1753,6 +1769,8 @@
         "name" : "blueprint_id",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -2247,8 +2265,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

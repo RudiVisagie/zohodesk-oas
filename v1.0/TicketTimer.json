@@ -16,44 +16,54 @@
         }, {
           "name" : "module",
           "in" : "query",
+          "description" : "Zoho Desk modules from which the timers must be fetched. Values allowed are: Tickets, Tasks, Events, and Calls. You can pass multiple values by separating them using commas. If you do not pass a value, all modules are considered.",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
-            "type" : [ "string" ],
+            "type" : "string",
+            "description" : "Zoho Desk modules from which the timers must be fetched. Values allowed are: Tickets, Tasks, Events, and Calls. You can pass multiple values by separating them using commas. If you do not pass a value, all modules are considered.",
             "enum" : [ "Tickets", "Tasks" ],
             "maxLength" : 100,
-            "minLength" : 0,
-            "description" : "Zoho Desk modules from which the timers must be fetched. Values allowed are: Tickets, Tasks, Events, and Calls. You can pass multiple values by separating them using commas. If you do not pass a value, all modules are considered."
+            "minLength" : 0
           }
         }, {
           "$ref" : "#/components/parameters/limit"
         }, {
           "name" : "startTime",
           "in" : "query",
+          "description" : "Point of time before or after which the timers were started. This parameter works in conjunction with the sortBy parameter. If the value of sortBy is startTime, the timers are listed in ascending order. If the value of sortBy is -startTime, they are listed in descending order. (Note: With startTime in play, the time value associated with the last timer in an API response is considered as the value from which the next set of timers must be fetched in the subsequent response.)",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "integer" ],
             "format" : "int64",
-            "pattern" : "([0-9]+)",
-            "description" : "Point of time before or after which the timers were started. This parameter works in conjunction with the sortBy parameter. If the value of sortBy is startTime, the timers are listed in ascending order. If the value of sortBy is -startTime, they are listed in descending order. (Note: With startTime in play, the time value associated with the last timer in an API response is considered as the value from which the next set of timers must be fetched in the subsequent response.)"
+            "description" : "Point of time before or after which the timers were started. This parameter works in conjunction with the sortBy parameter. If the value of sortBy is startTime, the timers are listed in ascending order. If the value of sortBy is -startTime, they are listed in descending order. (Note: With startTime in play, the time value associated with the last timer in an API response is considered as the value from which the next set of timers must be fetched in the subsequent response.)",
+            "pattern" : "([0-9]+)"
           }
         }, {
           "name" : "sortBy",
           "in" : "query",
+          "description" : "Key that sorts the timers from oldest to latest (ascending order) or latest to oldest (descending order). Values allowed are: startTime (ascending order) and -startTime (descending order, which is the default sorting order). ",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
-            "type" : [ "string" ],
-            "pattern" : "(-?(startTime))",
-            "description" : "Key that sorts the timers from oldest to latest (ascending order) or latest to oldest (descending order). Values allowed are: startTime (ascending order) and -startTime (descending order, which is the default sorting order). "
+            "type" : "string",
+            "description" : "Key that sorts the timers from oldest to latest (ascending order) or latest to oldest (descending order). Values allowed are: startTime (ascending order) and -startTime (descending order, which is the default sorting order). ",
+            "pattern" : "(-?(startTime))"
           }
         }, {
           "name" : "owners",
           "in" : "query",
+          "description" : " Key that filters timers by Owner. Values allowed are any valid Owner ID or multiple Owner IDs separated by commas.",
           "required" : false,
           "style" : "simple",
           "explode" : true,
-          "description" : " Key that filters timers by Owner. Values allowed are any valid Owner ID or multiple Owner IDs separated by commas.",
           "schema" : {
-            "type" : [ "array" ],
+            "type" : "array",
+            "description" : " Key that filters timers by Owner. Values allowed are any valid Owner ID or multiple Owner IDs separated by commas.",
             "items" : {
               "type" : [ "string", "integer" ],
               "format" : "int64",
@@ -107,9 +117,13 @@
         "parameters" : [ {
           "name" : "action",
           "in" : "query",
+          "description" : " Action of the timer.Supported actions are  @START@, @STOP@, @PAUSE@ and @RESUME@",
           "required" : true,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : " Action of the timer.Supported actions are  @START@, @STOP@, @PAUSE@ and @RESUME@",
             "enum" : [ "START" ],
             "maxLength" : 100,
             "minLength" : 0
@@ -174,9 +188,13 @@
         "parameters" : [ {
           "name" : "include",
           "in" : "query",
+          "description" : "Secondary information related to the timers. Value supported is @owner@.",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Secondary information related to the timers. Value supported is @owner@.",
             "enum" : [ "owner" ],
             "maxLength" : 100,
             "minLength" : 0
@@ -189,6 +207,8 @@
           "name" : "entityId",
           "in" : "path",
           "required" : true,
+          "style" : "simple",
+          "explode" : false,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
@@ -248,7 +268,7 @@
             "x-dynamic-enum" : true
           }
         },
-        "required" : [ "ticketNumber", "subject", "depId", "id", "depName", "status" ]
+        "required" : [ "depId", "depName", "id", "status", "subject", "ticketNumber" ]
       },
       "ticketWithDueDate" : {
         "additionalProperties" : false,
@@ -350,7 +370,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "hours", "seconds", "minutes", "state" ]
+        "required" : [ "hours", "minutes", "seconds", "state" ]
       },
       "actor" : {
         "type" : [ "null", "object" ],
@@ -383,7 +403,7 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "photoURL", "name", "firstName", "lastName", "id" ]
+        "required" : [ "firstName", "id", "lastName", "name", "photoURL" ]
       },
       "activeTimer" : {
         "type" : [ "null", "object" ],
@@ -407,7 +427,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "timer", "entity", "startTime", "owner" ]
+        "required" : [ "entity", "owner", "startTime", "timer" ]
       },
       "ticketActiveTimer" : {
         "additionalProperties" : false,
@@ -452,7 +472,7 @@
             "x-dynamic-enum" : true
           }
         },
-        "required" : [ "subject", "depId", "id", "depName", "status" ]
+        "required" : [ "depId", "depName", "id", "status", "subject" ]
       },
       "taskWithDueDate" : {
         "additionalProperties" : false,
@@ -540,7 +560,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "hours", "seconds", "minutes", "state" ]
+        "required" : [ "hours", "minutes", "seconds", "state" ]
       },
       "ticketTimer" : {
         "type" : [ "null", "object" ],
@@ -562,7 +582,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "timer", "ticket", "task", "entity" ]
+        "required" : [ "entity", "task", "ticket", "timer" ]
       },
       "taskTimer" : {
         "type" : [ "null", "object" ],
@@ -581,7 +601,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "timer", "task", "entity" ]
+        "required" : [ "entity", "task", "timer" ]
       },
       "ticketTimerWithDueDate" : {
         "type" : [ "null", "object" ],
@@ -603,7 +623,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "timer", "ticket", "task", "entity" ]
+        "required" : [ "entity", "task", "ticket", "timer" ]
       },
       "taskTimerWithDueDate" : {
         "type" : [ "null", "object" ],
@@ -622,7 +642,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "timer", "task", "entity" ]
+        "required" : [ "entity", "task", "timer" ]
       },
       "data" : {
         "type" : [ "null", "array" ],
@@ -825,7 +845,7 @@
                   "minLength" : 0
                 }
               },
-              "required" : [ "hours", "seconds", "minutes", "state" ]
+              "required" : [ "hours", "minutes", "seconds", "state" ]
             },
             "examples" : {
               "Valid responses Definitions" : {
@@ -948,10 +968,14 @@
       "departmentId" : {
         "name" : "departmentId",
         "in" : "query",
+        "description" : "ID of the department from which the timers must be fetched",
         "required" : true,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
+          "description" : "ID of the department from which the timers must be fetched",
           "pattern" : "([0-9]+)"
         }
       },
@@ -959,6 +983,8 @@
         "name" : "caseId",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -968,20 +994,28 @@
       "limit" : {
         "name" : "limit",
         "in" : "query",
+        "description" : "Number of timers to list",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int32",
+          "description" : "Number of timers to list",
           "pattern" : "([0-9]+)"
         }
       },
       "from" : {
         "name" : "from",
         "in" : "query",
+        "description" : "from",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int32",
+          "description" : "from",
           "pattern" : "([0-9]+)"
         }
       }
@@ -990,8 +1024,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

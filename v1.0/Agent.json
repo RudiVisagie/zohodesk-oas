@@ -125,11 +125,13 @@
         "parameters" : [ {
           "name" : "agentIds",
           "in" : "query",
+          "description" : "Comma-separated array of agent IDs. Maximum number of IDs allowed is 50.",
           "required" : true,
           "style" : "simple",
           "explode" : true,
           "schema" : {
             "type" : [ "null", "array" ],
+            "description" : "Comma-separated array of agent IDs. Maximum number of IDs allowed is 50.",
             "items" : {
               "type" : [ "string", "null", "integer" ],
               "format" : "int64",
@@ -163,12 +165,14 @@
         "parameters" : [ {
           "name" : "fileSize",
           "in" : "query",
+          "description" : "Size of the image file to download. Values allowed are @THUMBNAIL@ (image with reduced dimensions and size) and @ACTUAL@ (image with actual dimensions and size). The default value is @ACTUAL@.",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
-            "type" : [ "string", "null" ],
-            "enum" : [ "THUMBNAIL", "ACTUAL" ],
-            "maxLength" : 100,
-            "minLength" : 0
+            "type" : "string",
+            "description" : "Size of the image file to download. Values allowed are @THUMBNAIL@ (image with reduced dimensions and size) and @ACTUAL@ (image with actual dimensions and size). The default value is @ACTUAL@.",
+            "enum" : [ "THUMBNAIL", "ACTUAL" ]
           }
         }, {
           "$ref" : "#/components/parameters/agentId"
@@ -249,16 +253,16 @@
         "parameters" : [ {
           "name" : "include",
           "in" : "query",
+          "description" : "Secondary information related to agents, The allowed values are profile, role. You can include all two values by separating them with commas in the API request.",
           "required" : false,
           "style" : "simple",
           "explode" : true,
           "schema" : {
-            "type" : [ "null", "array" ],
+            "type" : "array",
+            "description" : "Secondary information related to agents, The allowed values are @profile@, @role@. You can include all two values by separating them with commas in the API request.",
             "items" : {
-              "type" : [ "string", "null" ],
-              "enum" : [ "profile", "role" ],
-              "maxLength" : 100,
-              "minLength" : 0
+              "type" : "string",
+              "enum" : [ "profile", "role" ]
             },
             "maxItems" : 2,
             "uniqueItems" : true
@@ -266,11 +270,13 @@
         }, {
           "name" : "roleIds",
           "in" : "query",
+          "description" : "Comma-separated array of role IDs. Maximum number of IDs allowed is 50.",
           "required" : false,
           "style" : "simple",
           "explode" : true,
           "schema" : {
             "type" : [ "null", "array" ],
+            "description" : "Comma-separated array of role IDs. Maximum number of IDs allowed is 50.",
             "items" : {
               "type" : [ "string", "null", "integer" ],
               "format" : "int64",
@@ -281,23 +287,29 @@
         }, {
           "name" : "searchStr",
           "in" : "query",
+          "description" : "String to search for agents by first name, last name, or email ID. The string must contain at least one character. The supported search methods: 1) string* - Searches for agents whose first name, last name, or email ID start with the string, 2) *string* - Searches for agents whose first name, last name, or email ID contain the string, 3) string - Searches for agents whose first name, last name, or email ID is an exact match for the string",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "String to search for agents by first name, last name, or email ID. The string must contain at least one character. The supported search methods: 1) string* - Searches for agents whose first name, last name, or email ID start with the string, 2) *string* - Searches for agents whose first name, last name, or email ID contain the string, 3) string - Searches for agents whose first name, last name, or email ID is an exact match for the string",
             "maxLength" : 100,
             "minLength" : 0,
             "pattern" : "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
           }
         }, {
-          "$ref" : "#/components/parameters/departmentId"
-        }, {
           "$ref" : "#/components/parameters/limit"
         }, {
           "name" : "rolePermissionType",
           "in" : "query",
+          "description" : "Types of roles and permissions of the agents to list. The allowed values are @AgentPublic@, @AgentPersonal@,@AgentTeamPersonal@, @Admin@, @Light@, @Custom@, and @${NON_LIGHT}@. @${NON_LIGHT}@ refers to agents who are not associated with the light agent profile.",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Types of roles and permissions of the agents to list. The allowed values are @AgentPublic@, @AgentPersonal@,@AgentTeamPersonal@, @Admin@, @Light@, @Custom@, and @${NON_LIGHT}@. @${NON_LIGHT}@ refers to agents who are not associated with the light agent profile.",
             "enum" : [ "AgentPublic", "AgentPersonal", "AgentTeamPersonal", "Admin", "Custom", "Light" ],
             "maxLength" : 100,
             "minLength" : 0
@@ -305,11 +317,13 @@
         }, {
           "name" : "profileIds",
           "in" : "query",
+          "description" : "Comma-separated array of profile IDs. Maximum number of IDs allowed is 50.",
           "required" : false,
           "style" : "simple",
           "explode" : true,
           "schema" : {
             "type" : [ "null", "array" ],
+            "description" : "Comma-separated array of profile IDs. Maximum number of IDs allowed is 50.",
             "items" : {
               "type" : [ "string", "null", "integer" ],
               "format" : "int64",
@@ -324,11 +338,13 @@
         }, {
           "name" : "departmentIds",
           "in" : "query",
+          "description" : "Comma-separated array of department IDs. Maximum number of IDs allowed is 50.",
           "required" : false,
           "style" : "simple",
           "explode" : true,
           "schema" : {
             "type" : [ "null", "array" ],
+            "description" : "Comma-separated array of department IDs. Maximum number of IDs allowed is 50.",
             "items" : {
               "type" : [ "string", "null", "integer" ],
               "format" : "int64",
@@ -338,26 +354,6 @@
           }
         }, {
           "$ref" : "#/components/parameters/status"
-        }, {
-          "name" : "type",
-          "in" : "query",
-          "required" : false,
-          "schema" : {
-            "type" : [ "string", "null" ],
-            "enum" : [ "humanAgent", "ziaAgent" ],
-            "maxLength" : 20,
-            "minLength" : 0
-          }
-        }, {
-          "name" : "updateTimeGT",
-          "in" : "query",
-          "required" : false,
-          "schema" : {
-            "type" : [ "string", "null" ],
-            "maxLength" : 100,
-            "minLength" : 0,
-            "pattern" : "(((19|20)\\d\\d)[-/.]{1}(0?[1-9]|1[012])[-/.]{1}(0?[1-9]|[12][0-9]|3[01])(T)([01]?[0-9]|2[0-3]):[0-5]?[0-9]:[0-5]?[0-9]([/.][\\d]{0,3})?(Z))"
-          }
         }, {
           "$ref" : "./Common.json#/components/parameters/orgId"
         } ],
@@ -377,7 +373,7 @@
       "post" : {
         "tags" : [ "Agent" ],
         "summary" : "Add agent",
-        "description" : "This API adds an agent to your help desk.<p><br>Keep in mind the following points while adding an agent: <ol> <li>The <b>emailId</b>, <b>lastName</b>, <b>associatedDepartmentIds</b>, and <b>rolePermissionType</b> are mandatory in the API request.</li> <li>To assign the profile and role for the agents, pass any of the following values with the <b>rolePermissionType</b> key: <ol type=\"a\"><li>For the Support Administrator profile and CEO role, pass <b>\"rolePermissionType\"</b>:<b>\"Admin\"</b></li> <li>For the Agent profile and public role, pass <b>\"rolePermissionType\"</b>:<b>\"AgentPublic\"</b><li>For the Agent profile and personal role, pass <b>\"rolePermissionType\"</b>:<b>\"AgentPersonal\"</b></li> </li><li>For custom profiles and roles, pass <b>\"rolePermissionType\"</b>:<b>\"Custom\"</b> and <b>\"roleId\"</b>:<b>\"&lt;actual role ID&gt;\"</b>, <b>\"profileId\"</b>:<b>\"&lt;actual profile ID&gt;\"</b> </li><li>For the light agent profile and role, pass <b>\"rolePermissionType\"</b>:<b>\"Light\"</b></li><li>For the Agent profile and Personal Team  role, pass <b>\"rolePermissionType\"</b>:<b>\"AgentTeamPersonal\"</b></li></ol> </li></ol></p>",
+        "description" : "This API adds an agent to your help desk.<p><br>Keep in mind the following points while adding an agent: <ol> <li>The<b>emailId</b>,<b>lastName</b>,<b>associatedDepartmentIds</b>, and <b>rolePermissionType</b> are mandatory in the API request.</li> <li>To assign the profile and role for the agents, pass any of the following values with the <b>rolePermissionType</b> key: <ol type=\"a\"><li>For the Support Administrator profile and CEO role, pass <b>\"rolePermissionType\"</b>:<b>\"Admin\"</b></li> <li>For the Agent profile and public role, pass <b>\"rolePermissionType\"</b>:<b>\"AgentPublic\"</b><li>For the Agent profile and personal role, pass <b>\"rolePermissionType\"</b>:<b>\"AgentPersonal\"</b></li> </li><li>For custom profiles and roles, pass <b>\"rolePermissionType\"</b>:<b>\"Custom\"</b> and <b>\"roleId\"</b>:<b>\"&lt;actual role ID&gt;\"</b>, <b>\"profileId\"</b>:<b>\"&lt;actual profile ID&gt;\"</b> </li><li>For the light agent profile and role, pass <b>\"rolePermissionType\"</b>:<b>\"Light\"</b></li><li>For the Agent profile and Personal Team  role, pass <b>\"rolePermissionType\"</b>:<b>\"AgentTeamPersonal\"</b></li></ol> </li></ol></p>",
         "operationId" : "addAgent",
         "parameters" : [ {
           "$ref" : "./Common.json#/components/parameters/orgId"
@@ -408,16 +404,16 @@
         "parameters" : [ {
           "name" : "include",
           "in" : "query",
+          "description" : "Secondary information related to the agent. Values allowed are profile, role, associatedDepartments, and associatedChatDepartments. You can pass multiple values by separating them with commas in the query param",
           "required" : false,
           "style" : "simple",
           "explode" : true,
           "schema" : {
-            "type" : [ "null", "array" ],
+            "type" : "array",
+            "description" : "Secondary information related to the agent. Values allowed are @profile@, @role@, @associatedDepartments@, and @associatedChatDepartments@. You can pass multiple values by separating them with commas in the query param",
             "items" : {
-              "type" : [ "string", "null" ],
-              "enum" : [ "profile", "role", "associatedDepartments", "associatedChatDepartments" ],
-              "maxLength" : 100,
-              "minLength" : 0
+              "type" : "string",
+              "enum" : [ "profile", "role", "associatedDepartments", "associatedChatDepartments" ]
             },
             "maxItems" : 4,
             "uniqueItems" : true
@@ -445,16 +441,16 @@
         "parameters" : [ {
           "name" : "include",
           "in" : "query",
+          "description" : "Secondary information related to the agent. Values allowed are profile, role, associatedDepartments, associatedChatDepartments and verifiedEmails. You can include all four values by separating them with commas in the API request.",
           "required" : false,
           "style" : "simple",
           "explode" : true,
           "schema" : {
-            "type" : [ "null", "array" ],
+            "type" : "array",
+            "description" : "Secondary information related to the agent. Values allowed are @profile@, @role@, @associatedDepartments@, @associatedChatDepartments@ and @verifiedEmails@. You can include all four values by separating them with commas in the API request.",
             "items" : {
-              "type" : [ "string", "null" ],
-              "enum" : [ "profile", "role", "associatedDepartments", "associatedChatDepartments", "verifiedEmails" ],
-              "maxLength" : 100,
-              "minLength" : 0
+              "type" : "string",
+              "enum" : [ "profile", "role", "associatedDepartments", "associatedChatDepartments", "verifiedEmails" ]
             },
             "maxItems" : 5,
             "uniqueItems" : true
@@ -583,9 +579,13 @@
         }, {
           "name" : "includeLightAgent",
           "in" : "query",
+          "description" : "Count light agent.",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
-            "type" : [ "boolean", "null" ]
+            "type" : "boolean",
+            "description" : "Count light agent."
           }
         }, {
           "$ref" : "#/components/parameters/status"
@@ -761,9 +761,13 @@
             "enum" : [ "ACTIVE", "DISABLED", "DELETED", "IMPORTED" ],
             "maxLength" : 100,
             "minLength" : 0
+          },
+          "isZiaAgent" : {
+            "type" : [ "boolean", "null" ],
+            "description" : "Indicates whether the agent is a Zia agent or a human agent"
           }
         },
-        "required" : [ "zuid", "roleId", "profileId", "photoURL", "id", "isConfirmed", "emailId", "status", "firstName", "lastName", "phone", "mobile", "aboutInfo", "extn", "rolePermissionType", "associatedDepartmentIds", "channelExpert" ]
+        "required" : [ "aboutInfo", "associatedDepartmentIds", "channelExpert", "emailId", "extn", "firstName", "id", "isConfirmed", "lastName", "mobile", "phone", "photoURL", "profileId", "roleId", "rolePermissionType", "status", "zuid" ]
       },
       "agentIdsCFResponse" : {
         "allOf" : [ {
@@ -895,7 +899,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "emailId", "status", "firstName", "lastName", "phone", "mobile", "extn", "associatedDepartmentIds", "associatedChatDepartmentIds", "langCode", "countryCode", "aboutInfo", "roleId", "profileId", "rolePermissionType" ]
+        "required" : [ "aboutInfo", "associatedChatDepartmentIds", "associatedDepartmentIds", "countryCode", "emailId", "extn", "firstName", "langCode", "lastName", "mobile", "phone", "profileId", "roleId", "rolePermissionType", "status" ]
       },
       "agentInputStream" : {
         "additionalProperties" : false,
@@ -985,9 +989,13 @@
               "type" : [ "string", "null", "integer" ],
               "format" : "int32",
               "pattern" : "([0-9]+)"
+            },
+            "isZiaAgent" : {
+              "type" : [ "boolean", "null" ],
+              "description" : "Indicates whether the agent is a Zia agent or a human agent"
             }
           },
-          "required" : [ "zuid", "roleId", "profileId", "photoURL", "id", "timeZone", "isConfirmed", "name" ]
+          "required" : [ "id", "isConfirmed", "isZiaAgent", "name", "photoURL", "profileId", "roleId", "timeZone", "zuid" ]
         } ]
       },
       "agentCFResponse" : {
@@ -1026,9 +1034,13 @@
               "type" : [ "string", "null", "integer" ],
               "format" : "int32",
               "pattern" : "([0-9]+)"
+            },
+            "isZiaAgent" : {
+              "type" : [ "boolean", "null" ],
+              "description" : "Indicates whether the agent is a Zia agent or a human agent"
             }
           },
-          "required" : [ "zuid", "photoURL", "id", "timeZone", "isConfirmed", "name" ]
+          "required" : [ "id", "isConfirmed", "isZiaAgent", "name", "photoURL", "timeZone", "zuid" ]
         } ]
       },
       "agentResponseArray" : {
@@ -1063,7 +1075,7 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "namePattern", "currentDepartment" ]
+        "required" : [ "currentDepartment", "namePattern" ]
       },
       "agentsObjectForGetAppliedBlueprintDetails" : {
         "type" : [ "null", "object" ],
@@ -1097,10 +1109,10 @@
             "pattern" : "^[a-zA-Z0-9\\_]([a-zA-Z0-9\\_\\+\\-\\.\\'&]*)@(?=.{4,256}$)(([a-zA-Z0-9]+)(([\\-\\_]*[a-zA-Z0-9])*)[\\.])+[a-zA-Z]{2,22}$"
           }
         },
-        "required" : [ "photoURL", "firstName", "lastName", "email", "id" ]
+        "required" : [ "email", "firstName", "id", "lastName", "photoURL" ]
       },
       "profileAgentResponse" : {
-        "type" : [ "object" ],
+        "type" : "object",
         "properties" : {
           "firstName" : {
             "type" : [ "string", "null" ],
@@ -1145,7 +1157,7 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "firstName", "lastName", "photoURL", "roleId", "profileId", "emailId", "id", "zuid" ]
+        "required" : [ "emailId", "firstName", "id", "lastName", "photoURL", "profileId", "roleId", "zuid" ]
       }
     },
     "responses" : {
@@ -1289,7 +1301,7 @@
                     "pattern" : "([0-9]+)"
                   }
                 },
-                "required" : [ "zuid", "photoURL", "id", "timeZone", "isConfirmed", "name" ]
+                "required" : [ "id", "isConfirmed", "name", "photoURL", "timeZone", "zuid" ]
               } ]
             },
             "examples" : {
@@ -1316,7 +1328,8 @@
                   "isConfirmed" : true,
                   "aboutInfo" : "",
                   "id" : "1892000000056007",
-                  "status" : "ACTIVE"
+                  "status" : "ACTIVE",
+                  "isZiaAgent" : false
                 }
               }
             }
@@ -1621,9 +1634,13 @@
                         "type" : [ "string", "null", "integer" ],
                         "format" : "int32",
                         "pattern" : "([0-9]+)"
+                      },
+                      "isZiaAgent" : {
+                        "type" : [ "boolean", "null" ],
+                        "description" : "Indicates whether the agent is a Zia agent or a human agent"
                       }
                     },
-                    "required" : [ "zuid", "roleId", "profileId", "photoURL", "id", "timeZone", "isConfirmed", "name" ]
+                    "required" : [ "id", "isConfirmed", "isZiaAgent", "name", "photoURL", "profileId", "roleId", "timeZone", "zuid" ]
                   } ]
                 }, {
                   "additionalProperties" : false,
@@ -1661,9 +1678,13 @@
                         "type" : [ "string", "null", "integer" ],
                         "format" : "int32",
                         "pattern" : "([0-9]+)"
+                      },
+                      "isZiaAgent" : {
+                        "type" : [ "boolean", "null" ],
+                        "description" : "Indicates whether the agent is a Zia agent or a human agent"
                       }
                     },
-                    "required" : [ "zuid", "photoURL", "id", "timeZone", "isConfirmed", "name" ]
+                    "required" : [ "id", "isConfirmed", "isZiaAgent", "name", "photoURL", "timeZone", "zuid" ]
                   } ]
                 } ]
               } ]
@@ -1714,7 +1735,8 @@
                   "name" : "Torrey Emard",
                   "rolePermissionType" : "Admin",
                   "aboutInfo" : "Expert in handling tickets and Automations",
-                  "status" : "ACTIVE"
+                  "status" : "ACTIVE",
+                  "isZiaAgent" : false
                 }
               }
             }
@@ -1764,7 +1786,7 @@
                       "pattern" : "([0-9]+)"
                     }
                   },
-                  "required" : [ "zuid", "photoURL", "id", "timeZone", "isConfirmed", "name" ]
+                  "required" : [ "id", "isConfirmed", "name", "photoURL", "timeZone", "zuid" ]
                 } ]
               }, {
                 "additionalProperties" : false,
@@ -1814,7 +1836,7 @@
                       "pattern" : "([0-9]+)"
                     }
                   },
-                  "required" : [ "zuid", "roleId", "profileId", "photoURL", "id", "timeZone", "isConfirmed", "name" ]
+                  "required" : [ "id", "isConfirmed", "name", "photoURL", "profileId", "roleId", "timeZone", "zuid" ]
                 } ]
               } ]
             },
@@ -1842,7 +1864,8 @@
                   "isConfirmed" : true,
                   "aboutInfo" : "Expert in handling Reports",
                   "id" : "1892000000056007",
-                  "status" : "ACTIVE"
+                  "status" : "ACTIVE",
+                  "isZiaAgent" : false
                 }
               }
             }
@@ -2513,9 +2536,15 @@
                     "enum" : [ "8", "10", "12", "14", "18", "24", "36" ],
                     "maxLength" : 100,
                     "minLength" : 0
+                  },
+                  "feedNotificationFilterPreference" : {
+                    "type" : [ "string", "null" ],
+                    "enum" : [ "all", "unread", "flagged", "mentions" ],
+                    "maxLength" : 100,
+                    "minLength" : 0
                   }
                 },
-                "required" : [ "datePattern", "deskDatePattern", "accountsView", "callsView", "tasksView", "eventsView", "activitiesView", "articleAutoSuggestion", "collapseSidePanel", "contactsView", "defaultSendBehavior", "keyBoardShortcuts", "loadGettingStartedPage", "loginLandingPage", "pinAllAccounts", "pinAllContacts", "pinAllTickets", "pinAllDashboards", "pinAllReports", "ticketConversationView", "invoicePreferencesAccounts", "invoicePreferencesCases", "invoicePreferencesContacts", "timeFormat", "ticketsView", "newClient", "extnticketrightpanel", "extncontactrightpanel", "extnaccountrightpanel", "hideCurrentYearDate", "authtokenDeprecationBanner", "outBoxDelay", "outBoxDelayTime", "reportDurationFormat", "tempForceRedirection", "imNotification", "imStatus", "ui_appearance", "ui_lhsTheme", "ui_pureDarkMode", "ui_themes", "ui_displayLayout", "ui_displayLayoutWidth", "ui_appFontFamily", "ui_appFontSize", "core_editorFontFamily", "core_editorFontSize", "core_isPublicComment", "core_ticketReplyActions", "core_ticketReplyActionsOrder", "a11y_criticalLink", "a11y_underlineLink", "a11y_highlightClick", "a11Y_animationControls", "a11y_customScroll", "a11y_zoomLevel", "a11y_isFontSizeAdaptToZoom", "a11y_needAccessibilityShortCutInWms", "a11y_contrast", "a11y_contrastLevel", "a11y_isContrastRatioAdaptForBg", "a11y_readingMask", "a11y_readingMaskLevel", "a11y_readingMaskHeight", "a11y_readingMaskWidth", "a11y_readingMaskOpacity", "core_needEmptyQueueColumn", "communityListViewMode", "communityTopicsSortOrder", "communityTopicsSortBy", "communityTopicsRecordsPerPage", "core_dviBarTabWidth", "a11y_focusRing", "a11y_focusRingEnabledPlaces", "a11y_notificationView", "a11y_isSuccessNotificationAutoClose", "a11y_successNotifcationAutoCloseTime", "a11y_isErrorNotificationAutoClose", "a11y_errorNotificationAutoCloseTime", "a11y_customCursor", "a11y_customCursorSize", "a11y_customCursorColor", "a11y_adhdFriendly", "a11y_astigmatism", "a11y_blindness", "a11y_colorBlindness", "a11y_dyslexia", "a11y_epilepsy", "a11y_elderly", "a11y_motorDisabilities", "a11y_seizureSafe", "a11y_visuallyImpaired", "core_ticketsDvIbarPanelView", "core_contactsDvIbarPanelView", "core_accountsDvIbarPanelView", "core_contractsDvIbarPanelView", "core_callsDvIbarPanelView", "core_tasksDvIbarPanelView", "core_eventsDvIbarPanelView", "core_isTicketReplySendAndUpdateStatus", "ui_tagColorVariant", "ui_isTagTextDefaultColor", "core_ticketsTableViewContentStyle", "core_contactsTableViewContentStyle", "core_accountsTableViewContentStyle", "core_contractsTableViewContentStyle", "core_callsTableViewContentStyle", "core_tasksTableViewContentStyle", "core_eventsTableViewContentStyle" ]
+                "required" : [ "a11Y_animationControls", "a11y_adhdFriendly", "a11y_astigmatism", "a11y_blindness", "a11y_colorBlindness", "a11y_contrast", "a11y_contrastLevel", "a11y_criticalLink", "a11y_customCursor", "a11y_customCursorColor", "a11y_customCursorSize", "a11y_customScroll", "a11y_dyslexia", "a11y_elderly", "a11y_epilepsy", "a11y_errorNotificationAutoCloseTime", "a11y_focusRing", "a11y_focusRingEnabledPlaces", "a11y_highlightClick", "a11y_isContrastRatioAdaptForBg", "a11y_isErrorNotificationAutoClose", "a11y_isFontSizeAdaptToZoom", "a11y_isSuccessNotificationAutoClose", "a11y_motorDisabilities", "a11y_needAccessibilityShortCutInWms", "a11y_notificationView", "a11y_readingMask", "a11y_readingMaskHeight", "a11y_readingMaskLevel", "a11y_readingMaskOpacity", "a11y_readingMaskWidth", "a11y_seizureSafe", "a11y_successNotifcationAutoCloseTime", "a11y_underlineLink", "a11y_visuallyImpaired", "a11y_zoomLevel", "accountsView", "activitiesView", "articleAutoSuggestion", "authtokenDeprecationBanner", "callsView", "collapseSidePanel", "communityListViewMode", "communityTopicsRecordsPerPage", "communityTopicsSortBy", "communityTopicsSortOrder", "contactsView", "core_accountsDvIbarPanelView", "core_accountsTableViewContentStyle", "core_callsDvIbarPanelView", "core_callsTableViewContentStyle", "core_contactsDvIbarPanelView", "core_contactsTableViewContentStyle", "core_contractsDvIbarPanelView", "core_contractsTableViewContentStyle", "core_dviBarTabWidth", "core_editorFontFamily", "core_editorFontSize", "core_eventsDvIbarPanelView", "core_eventsTableViewContentStyle", "core_isPublicComment", "core_isTicketReplySendAndUpdateStatus", "core_needEmptyQueueColumn", "core_tasksDvIbarPanelView", "core_tasksTableViewContentStyle", "core_ticketReplyActions", "core_ticketReplyActionsOrder", "core_ticketsDvIbarPanelView", "core_ticketsTableViewContentStyle", "datePattern", "defaultSendBehavior", "deskDatePattern", "eventsView", "extnaccountrightpanel", "extncontactrightpanel", "extnticketrightpanel", "feedNotificationFilterPreference", "hideCurrentYearDate", "imNotification", "imStatus", "invoicePreferencesAccounts", "invoicePreferencesCases", "invoicePreferencesContacts", "keyBoardShortcuts", "loadGettingStartedPage", "loginLandingPage", "newClient", "outBoxDelay", "outBoxDelayTime", "pinAllAccounts", "pinAllContacts", "pinAllDashboards", "pinAllReports", "pinAllTickets", "reportDurationFormat", "tasksView", "tempForceRedirection", "ticketConversationView", "ticketsView", "timeFormat", "ui_appFontFamily", "ui_appFontSize", "ui_appearance", "ui_displayLayout", "ui_displayLayoutWidth", "ui_isTagTextDefaultColor", "ui_lhsTheme", "ui_pureDarkMode", "ui_tagColorVariant", "ui_themes" ]
               } ]
             },
             "examples" : {
@@ -2533,7 +2562,7 @@
                   "accountsView" : "LIST",
                   "pinAllContacts" : "ENABLED",
                   "ticketsView" : "DUEDATE_QUEUE",
-                  "datePattern" : "./yyyy",
+                  "datePattern" : "dd/MM/yyyy",
                   "defaultSendBehavior" : "Send",
                   "currentDepartment" : "allDepartment",
                   "timeFormat" : "12-hour",
@@ -2923,7 +2952,7 @@
                         "pattern" : "([0-9]+)"
                       }
                     },
-                    "required" : [ "zuid", "photoURL", "id", "timeZone", "isConfirmed", "name" ]
+                    "required" : [ "id", "isConfirmed", "name", "photoURL", "timeZone", "zuid" ]
                   } ]
                 }, {
                   "additionalProperties" : false,
@@ -2973,7 +3002,7 @@
                         "pattern" : "([0-9]+)"
                       }
                     },
-                    "required" : [ "zuid", "roleId", "profileId", "photoURL", "id", "timeZone", "isConfirmed", "name" ]
+                    "required" : [ "id", "isConfirmed", "name", "photoURL", "profileId", "roleId", "timeZone", "zuid" ]
                   } ]
                 } ]
               } ]
@@ -3021,7 +3050,8 @@
                   "name" : "case",
                   "rolePermissionType" : "Admin",
                   "aboutInfo" : "Expert in handling tickets and Automations",
-                  "status" : "ACTIVE"
+                  "status" : "ACTIVE",
+                  "isZiaAgent" : false
                 }
               }
             }
@@ -3065,7 +3095,8 @@
                     "isConfirmed" : true,
                     "aboutInfo" : "Expert in handling tickets and Automations",
                     "id" : "1892000000056007",
-                    "status" : "ACTIVE"
+                    "status" : "ACTIVE",
+                    "isZiaAgent" : false
                   }, {
                     "lastName" : "jade",
                     "extn" : "3203",
@@ -3086,7 +3117,8 @@
                     "isConfirmed" : true,
                     "aboutInfo" : "Expert in handling tickets",
                     "id" : "1892000000042001",
-                    "status" : "ACTIVE"
+                    "status" : "ACTIVE",
+                    "isZiaAgent" : false
                   }, {
                     "lastName" : "john",
                     "extn" : "3228",
@@ -3128,7 +3160,8 @@
                     "isConfirmed" : false,
                     "aboutInfo" : "Expert in handling Departments",
                     "id" : "1892000000888059",
-                    "status" : "ACTIVE"
+                    "status" : "ACTIVE",
+                    "isZiaAgent" : false
                   } ]
                 }
               }
@@ -3142,16 +3175,8 @@
         "name" : "agentId",
         "in" : "path",
         "required" : true,
-        "schema" : {
-          "type" : [ "string", "null", "integer" ],
-          "format" : "int64",
-          "pattern" : "([0-9]+)"
-        }
-      },
-      "departmentId" : {
-        "name" : "departmentId",
-        "in" : "query",
-        "required" : false,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -3161,10 +3186,14 @@
       "limit" : {
         "name" : "limit",
         "in" : "query",
+        "description" : "Number of agents to fetch; default value is 10 and maximum value is 200",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int32",
+          "description" : "Number of agents to fetch. The default value is 10 and the maximum value supported is 200.",
           "maximum" : 200,
           "minimum" : 10,
           "pattern" : "([0-9]+)"
@@ -3173,18 +3202,26 @@
       "isConfirmed" : {
         "name" : "isConfirmed",
         "in" : "query",
+        "description" : "Filters Confirmed & Unconfirmed agents",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
-          "type" : [ "boolean", "null" ]
+          "type" : "boolean",
+          "description" : "Key that denotes if the agents must be confirmed or unconfirmed."
         }
       },
       "from" : {
         "name" : "from",
         "in" : "query",
+        "description" : "Index number, starting from which the deleted agents must be fetched",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int32",
+          "description" : "Index number, starting from which the agents must be fetched",
           "minimum" : 0,
           "pattern" : "([0-9]+)"
         }
@@ -3192,11 +3229,14 @@
       "status" : {
         "name" : "status",
         "in" : "query",
+        "description" : "Parameter that filters agents based on their activation status: @ACTIVE@ or @DISABLED@",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null" ],
-          "enum" : [ "ACTIVE", "DISABLED" ],
-          "description" : "Parameter that filters agents based on their activation status: @ACTIVE@ or @DISABLED@"
+          "description" : "Key that filters agents based on their activation status: @ACTIVE@, @DISABLED@, @DELETED@ or @IMPORTED@",
+          "enum" : [ "ACTIVE", "DISABLED" ]
         }
       }
     },
@@ -3243,7 +3283,7 @@
                   "pinAllContacts" : "ENABLED",
                   "ticketsView" : "STATUS_QUEUE",
                   "defaultSendBehavior" : "Send",
-                  "datePattern" : "./yyyy",
+                  "datePattern" : "dd/MM/yyyy",
                   "currentDepartment" : "1892000000082069",
                   "timeFormat" : "12-hour",
                   "outBoxDelay" : "DISABLED",
@@ -3583,8 +3623,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

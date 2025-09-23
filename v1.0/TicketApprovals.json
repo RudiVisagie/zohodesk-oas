@@ -146,7 +146,7 @@
             "pattern" : "^[a-zA-Z0-9\\_]([a-zA-Z0-9\\_\\+\\-\\.\\'&]*)@(?=.{4,256}$)(([a-zA-Z0-9]+)(([\\-\\_]*[a-zA-Z0-9])*)[\\.])+[a-zA-Z]{2,22}$"
           }
         },
-        "required" : [ "firstName", "lastName", "photoURL", "id", "email" ]
+        "required" : [ "email", "firstName", "id", "lastName", "photoURL" ]
       },
       "approvalDetails" : {
         "type" : [ "null", "object" ],
@@ -192,7 +192,7 @@
             "pattern" : "[a-zA-Z_/\\-\\+0-9]*"
           }
         },
-        "required" : [ "approver", "requester", "requestedTime", "subject", "description", "id", "status", "processedTime" ]
+        "required" : [ "approver", "description", "id", "processedTime", "requestedTime", "requester", "status", "subject" ]
       },
       "listApprovalsData" : {
         "type" : [ "null", "array" ],
@@ -315,7 +315,7 @@
                     "pattern" : "[a-zA-Z_/\\-\\+0-9]*"
                   }
                 },
-                "required" : [ "approver", "requester", "requestedTime", "subject", "description", "id", "status", "processedTime" ]
+                "required" : [ "approver", "description", "id", "processedTime", "requestedTime", "requester", "status", "subject" ]
               }, {
                 "type" : [ "null", "object" ],
                 "additionalProperties" : false,
@@ -477,7 +477,7 @@
                     "pattern" : "[a-zA-Z_/\\-\\+0-9]*"
                   }
                 },
-                "required" : [ "approver", "requester", "requestedTime", "subject", "description", "id", "status", "processedTime" ]
+                "required" : [ "approver", "description", "id", "processedTime", "requestedTime", "requester", "status", "subject" ]
               }, {
                 "type" : [ "null", "object" ],
                 "additionalProperties" : false,
@@ -534,6 +534,8 @@
         "name" : "approvalId",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -544,6 +546,8 @@
         "name" : "ticketId",
         "in" : "path",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -624,8 +628,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

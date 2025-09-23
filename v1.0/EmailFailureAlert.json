@@ -14,19 +14,27 @@
         "parameters" : [ {
           "name" : "limit",
           "in" : "query",
+          "description" : "Number of alerts to list",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int32",
+            "description" : "Number of alerts to list",
             "pattern" : "([0-9]+)"
           }
         }, {
           "name" : "from",
           "in" : "query",
+          "description" : "Index number, starting from which the alerts must be listed",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int32",
+            "description" : "Index number, starting from which the alerts must be listed",
             "pattern" : "([0-9]+)"
           }
         }, {
@@ -126,7 +134,7 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "channel", "departmentId", "departmentName", "ticketNumber", "ticketId", "subject", "threadId", "errorMessage", "reason", "assignee" ]
+        "required" : [ "assignee", "channel", "departmentId", "departmentName", "errorMessage", "reason", "subject", "threadId", "ticketId", "ticketNumber" ]
       },
       "emailFailureAlertsArray" : {
         "type" : [ "null", "array" ],
@@ -199,10 +207,14 @@
       "department" : {
         "name" : "department",
         "in" : "query",
+        "description" : "ID of the department from which the email delivery failure alerts must be fetched. You can pass a specific department ID or @allDepartment@ in the API request.",
         "required" : true,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
+          "description" : "ID of the department from which the email delivery failure alerts must be fetched. You can pass a specific department ID or @allDepartment@ in the API request.",
           "pattern" : "([0-9]+)"
         }
       }
@@ -211,8 +223,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

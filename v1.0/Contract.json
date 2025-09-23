@@ -47,6 +47,8 @@
           "name" : "accountId",
           "in" : "query",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
@@ -87,6 +89,8 @@
           "name" : "limit",
           "in" : "query",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int32",
@@ -96,6 +100,8 @@
           "name" : "from",
           "in" : "query",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int32",
@@ -105,6 +111,8 @@
           "name" : "sortBy",
           "in" : "query",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
             "enum" : [ "accountName", "contractName", "contractEndDate", "contractStartDate", "createdTime", "modifiedTime" ],
@@ -115,6 +123,8 @@
           "name" : "contractName",
           "in" : "query",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
             "maxLength" : 80,
@@ -140,6 +150,8 @@
           "name" : "fields",
           "in" : "query",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
             "maxLength" : 100,
@@ -209,9 +221,9 @@
       },
       "patch" : {
         "tags" : [ "Contract" ],
-        "operationId" : "updateContract",
         "summary" : "Update a contract",
         "description" : "This API updates details of an existing contact.",
+        "operationId" : "updateContract",
         "parameters" : [ {
           "$ref" : "#/components/parameters/id"
         }, {
@@ -244,6 +256,8 @@
           "name" : "viewId",
           "in" : "query",
           "required" : true,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
@@ -253,6 +267,8 @@
           "name" : "departmentId",
           "in" : "query",
           "required" : true,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
@@ -262,6 +278,8 @@
           "name" : "ownerId",
           "in" : "query",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int64",
@@ -354,7 +372,7 @@
             "pattern" : "^([12][0-9]{3})-(0?[1-9]|1[012])-(0?[1-9]|[12][0-9]|3[01])$"
           }
         },
-        "required" : [ "supportPlan", "contractStatus", "id", "ownerId", "associatedSLAId", "accountId", "departmentId", "productId", "endDate", "startDate", "contractName", "associatedSupportPlanId" ]
+        "required" : [ "accountId", "associatedSLAId", "associatedSupportPlanId", "contractName", "contractStatus", "departmentId", "endDate", "id", "ownerId", "productId", "startDate", "supportPlan" ]
       },
       "data" : {
         "type" : [ "null", "array" ],
@@ -421,7 +439,7 @@
             "pattern" : "^([12][0-9]{3})-(0?[1-9]|1[012])-(0?[1-9]|[12][0-9]|3[01])$"
           }
         },
-        "required" : [ "contractStatus", "id", "ownerId", "associatedSLAId", "accountId", "departmentId", "productId", "endDate", "startDate", "contractName" ]
+        "required" : [ "accountId", "associatedSLAId", "contractName", "contractStatus", "departmentId", "endDate", "id", "ownerId", "productId", "startDate" ]
       },
       "supportPlanExcludeJsonArray" : {
         "type" : [ "null", "array" ],
@@ -493,7 +511,7 @@
             "required" : [ "accountName", "id", "website" ]
           }
         },
-        "required" : [ "supportPlan", "id", "departmentId", "contractName", "accountId", "ownerId", "contractStatus", "account" ]
+        "required" : [ "account", "accountId", "contractName", "contractStatus", "departmentId", "id", "ownerId", "supportPlan" ]
       },
       "listAllTableViewJsonArray" : {
         "type" : [ "null", "array" ],
@@ -562,7 +580,7 @@
             "required" : [ "accountName", "id", "website" ]
           }
         },
-        "required" : [ "id", "departmentId", "contractName", "accountId", "ownerId", "contractStatus", "account" ]
+        "required" : [ "account", "accountId", "contractName", "contractStatus", "departmentId", "id", "ownerId" ]
       },
       "supportPlanExcludelistAllTableViewJsonArray" : {
         "type" : [ "null", "array" ],
@@ -1211,7 +1229,7 @@
                   "required" : [ "accountName", "id", "website" ]
                 }
               },
-              "required" : [ "supportPlan", "associatedSLAId", "modifiedTime", "product", "cf", "productId", "endDate", "customFields", "departmentId", "notifyBefore", "contractNumber", "description", "sla", "ownerId", "layoutId", "notificationAgentIds", "accountId", "createdBy", "notifyOn", "createdTime", "modifiedBy", "contractName", "id", "startDate", "account", "contractStatus", "owner" ]
+              "required" : [ "account", "accountId", "associatedSLAId", "cf", "contractName", "contractNumber", "contractStatus", "createdBy", "createdTime", "customFields", "departmentId", "description", "endDate", "id", "layoutId", "modifiedBy", "modifiedTime", "notificationAgentIds", "notifyBefore", "notifyOn", "owner", "ownerId", "product", "productId", "sla", "startDate", "supportPlan" ]
             },
             "examples" : {
               "Valid responses Definitions" : {
@@ -1294,10 +1312,14 @@
       "id" : {
         "name" : "id",
         "in" : "path",
+        "description" : "ID of the contract",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
+          "description" : "ID of the contract",
           "pattern" : "([0-9]+)"
         }
       }
@@ -1311,10 +1333,12 @@
               "additionalProperties" : false,
               "properties" : {
                 "isCustomField" : {
-                  "type" : [ "boolean", "null" ]
+                  "type" : [ "boolean", "null" ],
+                  "description" : "Key that denotes if the field is a user-defined field or not"
                 },
                 "fieldName" : {
                   "type" : [ "string", "null" ],
+                  "description" : " Name of the field to update",
                   "maxLength" : 100,
                   "minLength" : 0,
                   "pattern" : "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
@@ -1330,6 +1354,7 @@
                 },
                 "fieldValue" : {
                   "type" : [ "string", "null" ],
+                  "description" : "Value in the field",
                   "maxLength" : 100,
                   "minLength" : 0,
                   "pattern" : "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
@@ -1360,6 +1385,7 @@
                 "associatedSLAId" : {
                   "type" : [ "string", "null", "integer" ],
                   "format" : "int64",
+                  "description" : "ID of the SLA associated with the contract",
                   "pattern" : "([0-9]+)"
                 },
                 "cf" : {
@@ -1377,10 +1403,12 @@
                 "productId" : {
                   "type" : [ "string", "null", "integer" ],
                   "format" : "int64",
+                  "description" : "ID of the product associated with the contract",
                   "pattern" : "([0-9]+)"
                 },
                 "endDate" : {
                   "type" : [ "string", "null" ],
+                  "description" : "Date until which the contract is valid",
                   "maxLength" : 100,
                   "minLength" : 0,
                   "pattern" : "^([12][0-9]{3})-(0?[1-9]|1[012])-(0?[1-9]|[12][0-9]|3[01])$"
@@ -1400,21 +1428,25 @@
                 "departmentId" : {
                   "type" : [ "string", "null", "integer" ],
                   "format" : "int64",
+                  "description" : "ID of the department to which the contract belongs",
                   "pattern" : "([0-9]+)"
                 },
                 "notifyBefore" : {
                   "type" : [ "string", "null", "integer" ],
                   "format" : "int32",
+                  "description" : "Number of days before endDate when notifications about contract expiry must be sent to the agents concerned ",
                   "pattern" : "([0-9]+)"
                 },
                 "contractNumber" : {
                   "type" : [ "string", "null" ],
+                  "description" : "Serial number of the contract",
                   "maxLength" : 50,
                   "minLength" : 0,
                   "pattern" : "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
                 },
                 "description" : {
                   "type" : [ "string", "null" ],
+                  "description" : "A short description of the contract",
                   "maxLength" : 65535,
                   "minLength" : 0,
                   "pattern" : "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
@@ -1422,11 +1454,13 @@
                 "associatedSupportPlanId" : {
                   "type" : [ "string", "null", "integer" ],
                   "format" : "int64",
+                  "description" : "ID of the Associated Support Plan",
                   "pattern" : "([0-9]+)"
                 },
                 "ownerId" : {
                   "type" : [ "string", "null", "integer" ],
                   "format" : "int64",
+                  "description" : "ID of the contract owner",
                   "pattern" : "([0-9]+)"
                 },
                 "notificationAgentIds" : {
@@ -1441,16 +1475,19 @@
                 "accountId" : {
                   "type" : [ "string", "null", "integer" ],
                   "format" : "int64",
+                  "description" : "ID of the account associated with the contract",
                   "pattern" : "([0-9]+)"
                 },
                 "contractName" : {
                   "type" : [ "string", "null" ],
+                  "description" : "Name of the contract",
                   "maxLength" : 80,
                   "minLength" : 0,
                   "pattern" : "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
                 },
                 "startDate" : {
                   "type" : [ "string", "null" ],
+                  "description" : "Date from which the contract is valid",
                   "maxLength" : 100,
                   "minLength" : 0,
                   "pattern" : "^([12][0-9]{3})-(0?[1-9]|1[012])-(0?[1-9]|[12][0-9]|3[01])$"
@@ -1475,6 +1512,7 @@
                 "associatedSLAId" : {
                   "type" : [ "string", "null", "integer" ],
                   "format" : "int64",
+                  "description" : "ID of the SLA associated with the contract",
                   "pattern" : "([0-9]+)"
                 },
                 "cf" : {
@@ -1492,10 +1530,12 @@
                 "productId" : {
                   "type" : [ "string", "null", "integer" ],
                   "format" : "int64",
+                  "description" : "ID of the product associated with the contract",
                   "pattern" : "([0-9]+)"
                 },
                 "endDate" : {
                   "type" : [ "string", "null" ],
+                  "description" : "Date until which the contract is valid",
                   "maxLength" : 100,
                   "minLength" : 0,
                   "pattern" : "^([12][0-9]{3})-(0?[1-9]|1[012])-(0?[1-9]|[12][0-9]|3[01])$"
@@ -1515,21 +1555,25 @@
                 "departmentId" : {
                   "type" : [ "string", "null", "integer" ],
                   "format" : "int64",
+                  "description" : "ID of the department to which the contract belongs",
                   "pattern" : "([0-9]+)"
                 },
                 "notifyBefore" : {
                   "type" : [ "string", "null", "integer" ],
                   "format" : "int32",
+                  "description" : "Number of days before endDate when notifications about contract expiry must be sent to the agents concerned ",
                   "pattern" : "([0-9]+)"
                 },
                 "contractNumber" : {
                   "type" : [ "string", "null" ],
+                  "description" : "Serial number of the contract",
                   "maxLength" : 50,
                   "minLength" : 0,
                   "pattern" : "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
                 },
                 "description" : {
                   "type" : [ "string", "null" ],
+                  "description" : "A short description of the contract",
                   "maxLength" : 65535,
                   "minLength" : 0,
                   "pattern" : "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
@@ -1537,11 +1581,13 @@
                 "associatedSupportPlanId" : {
                   "type" : [ "string", "null", "integer" ],
                   "format" : "int64",
+                  "description" : "ID of the Associated Support Plan",
                   "pattern" : "([0-9]+)"
                 },
                 "ownerId" : {
                   "type" : [ "string", "null", "integer" ],
                   "format" : "int64",
+                  "description" : "ID of the contract owner",
                   "pattern" : "([0-9]+)"
                 },
                 "notificationAgentIds" : {
@@ -1556,16 +1602,19 @@
                 "accountId" : {
                   "type" : [ "string", "null", "integer" ],
                   "format" : "int64",
+                  "description" : "ID of the account associated with the contract",
                   "pattern" : "([0-9]+)"
                 },
                 "contractName" : {
                   "type" : [ "string", "null" ],
+                  "description" : "Name of the contract",
                   "maxLength" : 80,
                   "minLength" : 0,
                   "pattern" : "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
                 },
                 "startDate" : {
                   "type" : [ "string", "null" ],
+                  "description" : "Date from which the contract is valid",
                   "maxLength" : 100,
                   "minLength" : 0,
                   "pattern" : "^([12][0-9]{3})-(0?[1-9]|1[012])-(0?[1-9]|[12][0-9]|3[01])$"
@@ -1602,8 +1651,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

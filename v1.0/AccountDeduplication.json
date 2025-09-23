@@ -63,9 +63,13 @@
         }, {
           "name" : "swFieldValue",
           "in" : "query",
+          "description" : "Key that specifies the letter with which the field values must start",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Key that specifies the letter with which the field values must start",
             "maxLength" : 100,
             "minLength" : 0,
             "pattern" : "^([a-z0-9*#])$"
@@ -77,9 +81,13 @@
         }, {
           "name" : "sortBy",
           "in" : "query",
+          "description" : "Key that sorts the accounts by a specific attribute: @count@ or @fieldValue@. The default sorting order is ascending. A @-@ prefix denotes descending order of sorting.",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Key that sorts the accounts by a specific attribute: @count@ or @fieldValue@. The default sorting order is ascending. A @-@ prefix denotes descending order of sorting.",
             "enum" : [ "count", "fieldValue" ],
             "maxLength" : 100,
             "minLength" : 0
@@ -110,34 +118,43 @@
         "parameters" : [ {
           "name" : "fieldName",
           "in" : "query",
+          "description" : "Name of the field whose values must be matched for deduplication.Values allowed are: !@email,@! !@phone,@! and !@accountName@!",
           "required" : true,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
-            "enum" : [ "email", "phone", "accountName" ],
-            "description" : "Name of the field whose values must be matched for deduplication.Values allowed are: !@email,@! !@phone,@! and !@accountName@!"
+            "description" : "Name of the field whose values must be matched for deduplication.Values allowed are: !@email,@! !@phone,@! and !@accountName@!",
+            "enum" : [ "email", "phone", "accountName" ]
           }
         }, {
           "$ref" : "#/components/parameters/limit"
         }, {
           "name" : "sortBy",
           "in" : "query",
+          "description" : "Key that sorts the accounts by a specific attribute: @accountName@ or @createdTime@ or @modifiedTime@. The default sorting order is ascending. A @-@ prefix denotes descending order of sorting.",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
-            "enum" : [ "accountName", "createdTime" ],
-            "description" : "Key that sorts the accounts by a specific attribute: @accountName@ or @createdTime@ or @modifiedTime@. The default sorting order is ascending. A @-@ prefix denotes descending order of sorting."
+            "description" : "Key that sorts the accounts by a specific attribute: @accountName@ or @createdTime@ or @modifiedTime@. The default sorting order is ascending. A @-@ prefix denotes descending order of sorting.",
+            "enum" : [ "accountName", "createdTime" ]
           }
         }, {
           "$ref" : "#/components/parameters/from"
         }, {
           "name" : "fieldValues",
           "in" : "query",
+          "description" : "Actual values in each field related to the account",
           "required" : true,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Actual values in each field related to the account",
             "maxLength" : 100,
-            "minLength" : 0,
-            "description" : "Actual values in each field related to the account"
+            "minLength" : 0
           }
         }, {
           "$ref" : "./Common.json#/components/parameters/orgId"
@@ -178,7 +195,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "fieldValue", "accounts" ]
+        "required" : [ "accounts", "fieldValue" ]
       },
       "duplicateResponseData" : {
         "type" : [ "null", "array" ],
@@ -339,36 +356,45 @@
       "fieldName" : {
         "name" : "fieldName",
         "in" : "query",
+        "description" : "Name of the field whose values must be matched for deduplication.Values allowed are: !@email,@! !@phone,@! and !@accountName@!",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null" ],
-          "enum" : [ "email", "phone", "accountName" ],
-          "description" : "Name of the field whose values must be matched for deduplication.Values allowed are: !@email,@! !@phone,@! and !@accountName@!"
+          "description" : "Name of the field whose values must be matched for deduplication.Values allowed are: !@email,@! !@phone,@! and !@accountName@!",
+          "enum" : [ "email", "phone", "accountName" ]
         }
       },
       "limit" : {
         "name" : "limit",
         "in" : "query",
+        "description" : "Number of accounts to fetch",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int32",
+          "description" : "Number of accounts to fetch",
           "maximum" : 100,
           "minimum" : 1,
-          "pattern" : "([0-9]+)",
-          "description" : "Number of accounts to fetch"
+          "pattern" : "([0-9]+)"
         }
       },
       "from" : {
         "name" : "from",
         "in" : "query",
+        "description" : "Index number starting from which the accounts must be fetched",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int32",
+          "description" : "Index number starting from which the accounts must be fetched",
           "minimum" : 0,
-          "pattern" : "([0-9]+)",
-          "description" : "Index number starting from which the accounts must be fetched"
+          "pattern" : "([0-9]+)"
         }
       }
     },
@@ -408,8 +434,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

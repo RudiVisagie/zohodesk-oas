@@ -14,12 +14,14 @@
         "parameters" : [ {
           "name" : "include",
           "in" : "query",
+          "description" : "Secondary information related to the time entry. Value supported is owner",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
-            "type" : [ "string", "null" ],
-            "enum" : [ "owner" ],
-            "maxLength" : 100,
-            "minLength" : 0
+            "type" : "string",
+            "description" : "Secondary information related to the time entry. Value supported is @owner@ ",
+            "enum" : [ "owner" ]
           }
         }, {
           "$ref" : "#/components/parameters/module"
@@ -28,9 +30,13 @@
         }, {
           "name" : "createdTimeRange",
           "in" : "query",
+          "description" : "Key that filters time entries created in a particular period of time. Enter the from and to dates in the ISO date format of yyyy-MM-ddThh:mm:ss.SSSZ; for example, createdTimeRange=2017-11-05T00:00:00.000Z,2018-09-05T23:59:00.000Z.",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Key that filters time entries created in a particular period of time. Enter the from and to dates in the ISO date format of yyyy-MM-ddThh:mm:ss.SSSZ; for example, createdTimeRange=2017-11-05T00:00:00.000Z,2018-09-05T23:59:00.000Z.",
             "maxLength" : 100,
             "minLength" : 0,
             "pattern" : "(((19|20)\\d\\d)[-/.]{1}(0?[1-9]|1[012])[-/.]{1}(0?[1-9]|[12][0-9]|3[01])(T)([01]?[0-9]|2[0-3]):[0-5]?[0-9]:[0-5]?[0-9]([/.][\\d]{0,3})?(Z)),(((19|20)\\d\\d)[-/.]{1}(0?[1-9]|1[012])[-/.]{1}(0?[1-9]|[12][0-9]|3[01])(T)([01]?[0-9]|2[0-3]):[0-5]?[0-9]:[0-5]?[0-9]([/.][\\d]{0,3})?(Z))|null"
@@ -38,10 +44,14 @@
         }, {
           "name" : "limit",
           "in" : "query",
+          "description" : "Number of time entries to fetch",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int32",
+            "description" : "Number of time entries to fetch",
             "pattern" : "([0-9]+)"
           }
         }, {
@@ -49,9 +59,13 @@
         }, {
           "name" : "orderBy",
           "in" : "query",
+          "description" : "Key that sorts the time entries in ascending or descending order, based on the @executedTime attribute. Values allowed are @ASC@ (default) and @DESC@",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Key that sorts the time entries in ascending or descending order, based on the @executedTime attribute. Values allowed are @ASC@ (default) and @DESC@",
             "enum" : [ "ASC", "DESC" ],
             "maxLength" : 100,
             "minLength" : 0
@@ -59,24 +73,30 @@
         }, {
           "name" : "from",
           "in" : "query",
+          "description" : "Index number, starting from which the time entries must be fetched",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int32",
+            "description" : "Index number, starting from which the time entries must be fetched",
             "pattern" : "([0-9]+)"
           }
         }, {
           "name" : "modifiedTimeRange",
           "in" : "query",
+          "description" : "Key that filters time entries whose details were modified in a particular period of time. Enter the from and to dates in the ISO date format of yyyy-MM-ddThh:mm:ss.SSSZ; for example, modifiedTimeRange=2017-11-05T00:00:00.000Z,2018-09-05T23:59:00.000Z.",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null" ],
+            "description" : "Key that filters time entries whose details were modified in a particular period of time. Enter the from and to dates in the ISO date format of yyyy-MM-ddThh:mm:ss.SSSZ; for example, modifiedTimeRange=2017-11-05T00:00:00.000Z,2018-09-05T23:59:00.000Z.",
             "maxLength" : 100,
             "minLength" : 0,
             "pattern" : "(((19|20)\\d\\d)[-/.]{1}(0?[1-9]|1[012])[-/.]{1}(0?[1-9]|[12][0-9]|3[01])(T)([01]?[0-9]|2[0-3]):[0-5]?[0-9]:[0-5]?[0-9]([/.][\\d]{0,3})?(Z)),(((19|20)\\d\\d)[-/.]{1}(0?[1-9]|1[012])[-/.]{1}(0?[1-9]|[12][0-9]|3[01])(T)([01]?[0-9]|2[0-3]):[0-5]?[0-9]:[0-5]?[0-9]([/.][\\d]{0,3})?(Z))|null"
           }
-        }, {
-          "$ref" : "#/components/parameters/isBillable"
         }, {
           "$ref" : "#/components/parameters/accountId"
         }, {
@@ -105,8 +125,6 @@
           "$ref" : "#/components/parameters/departmentId"
         }, {
           "$ref" : "#/components/parameters/billStatus"
-        }, {
-          "$ref" : "#/components/parameters/isBillable"
         }, {
           "$ref" : "#/components/parameters/accountId"
         }, {
@@ -263,7 +281,7 @@
             "pattern" : "([0-9]+)"
           }
         },
-        "required" : [ "secondsSpent", "parent", "executedTime", "customFields", "departmentId", "minutesSpent", "agentCostPerHour", "description", "hoursSpent", "ownerId", "createdTime", "invoiceId", "id", "requestChargeType", "additionalCost", "totalCost", "createdBy", "requestId", "taskId" ]
+        "required" : [ "additionalCost", "agentCostPerHour", "createdBy", "createdTime", "customFields", "departmentId", "description", "executedTime", "hoursSpent", "id", "invoiceId", "minutesSpent", "ownerId", "parent", "requestChargeType", "requestId", "secondsSpent", "taskId", "totalCost" ]
       },
       "data" : {
         "type" : [ "null", "array" ],
@@ -464,7 +482,7 @@
                   "pattern" : "([0-9]+)"
                 }
               },
-              "required" : [ "totalMins", "totalHours", "totalCosts", "totalSeconds" ]
+              "required" : [ "totalCosts", "totalHours", "totalMins", "totalSeconds" ]
             },
             "examples" : {
               "Valid responses Definitions" : {
@@ -484,7 +502,10 @@
       "accountId" : {
         "name" : "accountId",
         "in" : "path",
+        "description" : "ID of the account",
         "required" : true,
+        "style" : "simple",
+        "explode" : false,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
@@ -494,41 +515,41 @@
       "module" : {
         "name" : "module",
         "in" : "query",
+        "description" : "Module Preference. It can be either tickets tasks",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
-          "type" : [ "string", "null" ],
-          "enum" : [ "tickets", "tasks", "calls", "events" ],
-          "maxLength" : 100,
-          "minLength" : 0
+          "type" : "string",
+          "description" : "Module from which the time entries must be fetched. Values allowed are @tickets@ and @tasks@.",
+          "enum" : [ "tickets", "tasks", "calls", "events" ]
         }
       },
       "departmentId" : {
         "name" : "departmentId",
         "in" : "query",
+        "description" : "ID of the department",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
-          "type" : [ "string", "null", "integer" ],
+          "type" : [ "string", "integer" ],
           "format" : "int64",
+          "description" : "ID of the department",
           "pattern" : "([0-9]+)"
         }
       },
       "billStatus" : {
         "name" : "billStatus",
         "in" : "query",
+        "description" : "Key that filters time entries, based on their billing status: @nonBillable@ , @billable@ or @billed@",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
-          "type" : [ "string", "null" ],
-          "enum" : [ "nonBillable", "billable", "billed" ],
-          "maxLength" : 100,
-          "minLength" : 0
-        }
-      },
-      "isBillable" : {
-        "name" : "isBillable",
-        "in" : "query",
-        "required" : false,
-        "schema" : {
-          "type" : [ "boolean", "null" ]
+          "type" : "string",
+          "description" : "Key that filters time entries, based on their billing status: @nonBillable@ , @billable@ or @billed@",
+          "enum" : [ "nonBillable", "billable", "billed" ]
         }
       }
     },
@@ -536,8 +557,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },

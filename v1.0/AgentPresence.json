@@ -55,16 +55,16 @@
         "parameters" : [ {
           "name" : "include",
           "in" : "query",
+          "description" : "Key that includes additional, channel-specific information. Values allowed are: mailStatus, phoneStatus, phoneMode, chatStatus, and presenceStatus",
           "required" : false,
           "style" : "simple",
           "explode" : true,
           "schema" : {
             "type" : [ "null", "array" ],
+            "description" : "Key that includes additional, channel-specific information. Values allowed are: @mailStatus@, @phoneStatus@, @phoneMode@, @chatStatus@, and @presenceStatus@.",
             "items" : {
-              "type" : [ "string", "null" ],
-              "enum" : [ "chatStatus", "mailStatus", "phoneStatus", "presenceStatus", "phoneMode" ],
-              "maxLength" : 100,
-              "minLength" : 0
+              "type" : "string",
+              "enum" : [ "chatStatus", "mailStatus", "phoneStatus", "presenceStatus", "phoneMode" ]
             },
             "maxItems" : 5,
             "uniqueItems" : true
@@ -99,16 +99,16 @@
         "parameters" : [ {
           "name" : "include",
           "in" : "query",
+          "description" : "Key that includes additional, channel-specific information. Values allowed are: mailStatus, phoneStatus, phoneMode, chatStatus, and presenceStatus",
           "required" : false,
           "style" : "simple",
           "explode" : true,
           "schema" : {
-            "type" : [ "null", "array" ],
+            "type" : "array",
+            "description" : "Key that includes additional, channel-specific information. Values allowed are: @mailStatus@, @phoneStatus@, @phoneMode@, @chatStatus@, and @presenceStatus@.",
             "items" : {
-              "type" : [ "string", "null" ],
-              "enum" : [ "chatStatus", "mailStatus", "phoneStatus", "presenceStatus", "phoneMode" ],
-              "maxLength" : 100,
-              "minLength" : 0
+              "type" : "string",
+              "enum" : [ "chatStatus", "mailStatus", "phoneStatus", "presenceStatus", "phoneMode" ]
             },
             "maxItems" : 5,
             "uniqueItems" : true
@@ -120,10 +120,14 @@
         }, {
           "name" : "from",
           "in" : "query",
+          "description" : "Index number, starting from which the agents must be fetched. The default value is 0 and the maximum value allowed is 5999.",
           "required" : false,
+          "style" : "form",
+          "explode" : true,
           "schema" : {
             "type" : [ "string", "null", "integer" ],
             "format" : "int32",
+            "description" : "Index number, starting from which the agents must be fetched. The default value is 0 and the maximum value allowed is 5999.",
             "pattern" : "([0-9]+)"
           }
         }, {
@@ -152,16 +156,16 @@
         "parameters" : [ {
           "name" : "include",
           "in" : "query",
+          "description" : "Key that includes additional, channel-specific information. Values allowed are: mailStatus, phoneStatus, phoneMode, chatStatus, and presenceStatus",
           "required" : false,
           "style" : "simple",
           "explode" : true,
           "schema" : {
-            "type" : [ "null", "array" ],
+            "type" : "array",
+            "description" : "Key that includes additional, channel-specific information. Values allowed are: @mailStatus@, @phoneStatus@, @phoneMode@, @chatStatus@, and @presenceStatus@.",
             "items" : {
-              "type" : [ "string", "null" ],
-              "enum" : [ "chatStatus", "mailStatus", "phoneStatus", "presenceStatus", "phoneMode" ],
-              "maxLength" : 100,
-              "minLength" : 0
+              "type" : "string",
+              "enum" : [ "chatStatus", "mailStatus", "phoneStatus", "presenceStatus", "phoneMode" ]
             },
             "maxItems" : 5,
             "uniqueItems" : true
@@ -206,7 +210,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "status", "agentId" ]
+        "required" : [ "agentId", "status" ]
       },
       "data" : {
         "type" : [ "null", "array" ],
@@ -329,7 +333,7 @@
                   "type" : [ "boolean", "null" ]
                 }
               },
-              "required" : [ "treatIdleAgentsAsOffline", "agentIdleTime" ]
+              "required" : [ "agentIdleTime", "treatIdleAgentsAsOffline" ]
             },
             "examples" : {
               "Valid responses Definitions" : {
@@ -347,20 +351,28 @@
       "departmentId" : {
         "name" : "departmentId",
         "in" : "query",
+        "description" : "ID of the department from which the availability details should be fetched. To include all accessible departments, pass the value of this key as @-1@.",
         "required" : true,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int64",
+          "description" : "ID of the department from which the availability details should be fetched. To include all accessible departments, pass the value of this key as @-1@.",
           "pattern" : "([0-9]+)"
         }
       },
       "limit" : {
         "name" : "limit",
         "in" : "query",
+        "description" : "Number of agents to list. The default value is 20 and the maximum value allowed is 6000.",
         "required" : false,
+        "style" : "form",
+        "explode" : true,
         "schema" : {
           "type" : [ "string", "null", "integer" ],
           "format" : "int32",
+          "description" : "Number of agents to list. The default value is 20 and the maximum value allowed is 6000.",
           "pattern" : "([0-9]+)"
         }
       }
@@ -401,8 +413,11 @@
       "cookie-auth" : {
         "$ref" : "./Common.json#/components/securitySchemes/cookie-auth"
       },
+      "org-oauth" : {
+        "$ref" : "./Common.json#/components/securitySchemes/org-oauth"
+      },
       "iam-oauth2-schema" : {
-        "$ref" : "./Common.json#/components/securitySchemes/oAuth2"
+        "$ref" : "./Common.json#/components/securitySchemes/iam-oauth2-schema"
       }
     }
   },
