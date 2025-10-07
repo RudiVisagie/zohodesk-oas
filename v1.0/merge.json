@@ -154,7 +154,7 @@
         {"inputFile": "./ValidationRuleCriteria.json", "disputePrefix": "ValidationRuleCriteria"},
         {"inputFile": "./ValidationRules.json", "disputePrefix": "ValidationRules"},
         {"inputFile": "./Webhook.json", "disputePrefix": "Webhook"},
-        {"inputFile": "./Widget.json", "disputePrefix": "Widget"},
+        {"inputFile": "./Widget.json", "disputePrefix": "Widget"}
     ],
     "output": "./zohodesk-bundled.json"
 }
