@@ -1,0 +1,798 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Report",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/reports/fields": {
+      "get": {
+        "tags": [
+          "Reports"
+        ],
+        "summary": "Get Report Integration Fields",
+        "description": "Retrieve the list of report fields for a specific module for integration.",
+        "operationId": "getReportIntegrationFields",
+        "parameters": [
+          {
+            "name": "module",
+            "in": "query",
+            "description": "Tab of the Fields to be displayed. Allowed values are @tickets@, @contacts@, @tasks@, @timeEntry@, @accounts@, @solutions@, @products@, @topics@, @departments@, @agents@, @agentdepmap@, @survey@, @productdepmap@,@teams@,@outgoingThreads@,@resolutionTime@,@staging@,@incomingThreads@,@slaMetrics@,@calls@,@events@,@teamAgentMap@",
+            "required": true,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "string",
+              "description": "Tab of the Fields to be displayed. Allowed values are @tickets@, @contacts@, @tasks@, @timeEntry@, @accounts@, @solutions@, @products@, @topics@, @departments@, @agents@, @agentdepmap@, @survey@, @productdepmap@,@teams@,@outgoingThreads@,@resolutionTime@,@staging@,@incomingThreads@,@slaMetrics@,@calls@,@events@,@teamAgentMap@",
+              "enum": [
+                "tickets",
+                "contacts",
+                "tasks",
+                "timeEntry",
+                "accounts",
+                "solutions",
+                "products",
+                "topics",
+                "departments",
+                "agents",
+                "agentdepmap",
+                "survey",
+                "productdepmap",
+                "teams",
+                "outgoingThreads",
+                "resolutionTime",
+                "staging",
+                "incomingThreads",
+                "slaMetrics",
+                "calls",
+                "events",
+                "teamAgentMap"
+              ],
+              "maxLength": 100,
+              "minLength": 0,
+              "pattern": "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
+            }
+          },
+          {
+            "name": "orgId",
+            "in": "query",
+            "description": "Unique ID of the organization",
+            "required": true,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "string",
+              "format": "int32",
+              "pattern": "([0-9]+)",
+              "x-custom-parameters-attributes": {}
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response with the list of report fields.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "depId": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Department ID."
+                          },
+                          "deptLevelField": {
+                            "type": "boolean",
+                            "description": "Indicates if the field is department-level."
+                          },
+                          "apiname": {
+                            "type": "string",
+                            "description": "API name of the field."
+                          },
+                          "id": {
+                            "type": "string",
+                            "description": "Field ID."
+                          },
+                          "name": {
+                            "type": "string",
+                            "description": "Field name."
+                          },
+                          "tableName": {
+                            "type": "string",
+                            "description": "Table name associated with the field."
+                          },
+                          "colName": {
+                            "type": "string",
+                            "description": "Column name in the table."
+                          },
+                          "maxLength": {
+                            "type": "string",
+                            "description": "Maximum length of the field."
+                          },
+                          "displayLabel": {
+                            "type": "string",
+                            "description": "Display label of the field."
+                          },
+                          "type": {
+                            "type": "string",
+                            "description": "Data type of the field."
+                          },
+                          "isCustomField": {
+                            "type": "boolean",
+                            "description": "Indicates if the field is custom."
+                          },
+                          "isMandatory": {
+                            "type": "boolean",
+                            "description": "Indicates if the field is mandatory."
+                          },
+                          "lookupTable": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Lookup table associated with the field, if any.",
+                            "nullable": true
+                          },
+                          "isEncrypted": {
+                            "type": "boolean",
+                            "description": "Indicates if the field is encrypted."
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                },
+                "examples": {
+                  "Valid responses Definitions": {
+                    "value": {
+                      "depId": "9000000027368",
+                      "deptLevelField": true,
+                      "apiname": "cf_dlf_mars",
+                      "id": "9000000088714",
+                      "name": "cf_dlf_mars",
+                      "tableName": "CrmCasesNewCF",
+                      "colName": "CASECF1",
+                      "maxLength": "255",
+                      "displayLabel": "DLF mars",
+                      "type": "Text",
+                      "isCustomField": true,
+                      "isMandatory": false,
+                      "lookupTable": null,
+                      "isEncrypted": false
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "This errorCode value appears if the input does not fulfil the conditions necessary for successfully executing the API.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "message": {
+                          "type": "string"
+                        },
+                        "errorCode": {
+                          "type": "string",
+                          "enum": [
+                            "BAD_REQUEST",
+                            "UNAUTHORIZED",
+                            "INVALID_OAUTH",
+                            "SCOPE_MISMATCH",
+                            "OAUTH_ORG_MISMATCH",
+                            "FORBIDDEN",
+                            "LICENSE_ACCESS_LIMITED",
+                            "URL_NOT_FOUND",
+                            "METHOD_NOT_ALLOWED",
+                            "RESOURCE_SIZE_EXCEEDED",
+                            "UNSUPPORTED_MEDIA_TYPE",
+                            "INVALID_DATA",
+                            "EMPTY_PAYLOAD",
+                            "UNPROCESSABLE_ENTITY",
+                            "ONLY_LIVECHAT_USER",
+                            "DUPLICATE_CONTRACT",
+                            "INTEGRATION_ADMIN_ERROR",
+                            "THRESHOLD_EXCEEDED",
+                            "TOO_MANY_REQUESTS",
+                            "INTERNAL_SERVER_ERROR"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "errorCode",
+                        "message"
+                      ]
+                    },
+                    {
+                      "additionalProperties": false,
+                      "allOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "message": {
+                              "type": "string"
+                            },
+                            "errorCode": {
+                              "type": "string",
+                              "enum": [
+                                "BAD_REQUEST",
+                                "UNAUTHORIZED",
+                                "INVALID_OAUTH",
+                                "SCOPE_MISMATCH",
+                                "OAUTH_ORG_MISMATCH",
+                                "FORBIDDEN",
+                                "LICENSE_ACCESS_LIMITED",
+                                "URL_NOT_FOUND",
+                                "METHOD_NOT_ALLOWED",
+                                "RESOURCE_SIZE_EXCEEDED",
+                                "UNSUPPORTED_MEDIA_TYPE",
+                                "INVALID_DATA",
+                                "EMPTY_PAYLOAD",
+                                "UNPROCESSABLE_ENTITY",
+                                "ONLY_LIVECHAT_USER",
+                                "DUPLICATE_CONTRACT",
+                                "INTEGRATION_ADMIN_ERROR",
+                                "THRESHOLD_EXCEEDED",
+                                "TOO_MANY_REQUESTS",
+                                "INTERNAL_SERVER_ERROR"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "errorCode",
+                            "message"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "errors": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "fieldName": {
+                                    "type": "string"
+                                  },
+                                  "errorType": {
+                                    "type": "string",
+                                    "enum": [
+                                      "invalid",
+                                      "duplicate",
+                                      "missing"
+                                    ]
+                                  },
+                                  "errorMessage": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "errorMessage",
+                                  "errorType",
+                                  "fieldName"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "errors"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "Desk.Desk.settings.READ",
+              "Desk.basic.READ"
+            ]
+          }
+        ],
+        "x-audience": [
+          "external-public"
+        ]
+      }
+    }
+  },
+  "components": {
+    "responses": {
+      "reportIntegrationFieldsResponse": {
+        "description": "Successful response with the list of report fields.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "data": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "depId": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "Department ID."
+                      },
+                      "deptLevelField": {
+                        "type": "boolean",
+                        "description": "Indicates if the field is department-level."
+                      },
+                      "apiname": {
+                        "type": "string",
+                        "description": "API name of the field."
+                      },
+                      "id": {
+                        "type": "string",
+                        "description": "Field ID."
+                      },
+                      "name": {
+                        "type": "string",
+                        "description": "Field name."
+                      },
+                      "tableName": {
+                        "type": "string",
+                        "description": "Table name associated with the field."
+                      },
+                      "colName": {
+                        "type": "string",
+                        "description": "Column name in the table."
+                      },
+                      "maxLength": {
+                        "type": "string",
+                        "description": "Maximum length of the field."
+                      },
+                      "displayLabel": {
+                        "type": "string",
+                        "description": "Display label of the field."
+                      },
+                      "type": {
+                        "type": "string",
+                        "description": "Data type of the field."
+                      },
+                      "isCustomField": {
+                        "type": "boolean",
+                        "description": "Indicates if the field is custom."
+                      },
+                      "isMandatory": {
+                        "type": "boolean",
+                        "description": "Indicates if the field is mandatory."
+                      },
+                      "lookupTable": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "Lookup table associated with the field, if any.",
+                        "nullable": true
+                      },
+                      "isEncrypted": {
+                        "type": "boolean",
+                        "description": "Indicates if the field is encrypted."
+                      }
+                    }
+                  }
+                }
+              },
+              "required": [
+                "data"
+              ]
+            },
+            "examples": {
+              "Valid responses Definitions": {
+                "value": {
+                  "depId": "9000000027368",
+                  "deptLevelField": true,
+                  "apiname": "cf_dlf_mars",
+                  "id": "9000000088714",
+                  "name": "cf_dlf_mars",
+                  "tableName": "CrmCasesNewCF",
+                  "colName": "CASECF1",
+                  "maxLength": "255",
+                  "displayLabel": "DLF mars",
+                  "type": "Text",
+                  "isCustomField": true,
+                  "isMandatory": false,
+                  "lookupTable": null,
+                  "isEncrypted": false
+                }
+              }
+            }
+          }
+        }
+      },
+      "multipleUnprocessEntityResponse": {
+        "description": "This errorCode value appears if the input does not fulfil the conditions necessary for successfully executing the API.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "errorCode": {
+                      "type": "string",
+                      "enum": [
+                        "BAD_REQUEST",
+                        "UNAUTHORIZED",
+                        "INVALID_OAUTH",
+                        "SCOPE_MISMATCH",
+                        "OAUTH_ORG_MISMATCH",
+                        "FORBIDDEN",
+                        "LICENSE_ACCESS_LIMITED",
+                        "URL_NOT_FOUND",
+                        "METHOD_NOT_ALLOWED",
+                        "RESOURCE_SIZE_EXCEEDED",
+                        "UNSUPPORTED_MEDIA_TYPE",
+                        "INVALID_DATA",
+                        "EMPTY_PAYLOAD",
+                        "UNPROCESSABLE_ENTITY",
+                        "ONLY_LIVECHAT_USER",
+                        "DUPLICATE_CONTRACT",
+                        "INTEGRATION_ADMIN_ERROR",
+                        "THRESHOLD_EXCEEDED",
+                        "TOO_MANY_REQUESTS",
+                        "INTERNAL_SERVER_ERROR"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "errorCode",
+                    "message"
+                  ]
+                },
+                {
+                  "additionalProperties": false,
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "message": {
+                          "type": "string"
+                        },
+                        "errorCode": {
+                          "type": "string",
+                          "enum": [
+                            "BAD_REQUEST",
+                            "UNAUTHORIZED",
+                            "INVALID_OAUTH",
+                            "SCOPE_MISMATCH",
+                            "OAUTH_ORG_MISMATCH",
+                            "FORBIDDEN",
+                            "LICENSE_ACCESS_LIMITED",
+                            "URL_NOT_FOUND",
+                            "METHOD_NOT_ALLOWED",
+                            "RESOURCE_SIZE_EXCEEDED",
+                            "UNSUPPORTED_MEDIA_TYPE",
+                            "INVALID_DATA",
+                            "EMPTY_PAYLOAD",
+                            "UNPROCESSABLE_ENTITY",
+                            "ONLY_LIVECHAT_USER",
+                            "DUPLICATE_CONTRACT",
+                            "INTEGRATION_ADMIN_ERROR",
+                            "THRESHOLD_EXCEEDED",
+                            "TOO_MANY_REQUESTS",
+                            "INTERNAL_SERVER_ERROR"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "errorCode",
+                        "message"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "errors": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "fieldName": {
+                                "type": "string"
+                              },
+                              "errorType": {
+                                "type": "string",
+                                "enum": [
+                                  "invalid",
+                                  "duplicate",
+                                  "missing"
+                                ]
+                              },
+                              "errorMessage": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "errorMessage",
+                              "errorType",
+                              "fieldName"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "errors"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "parameters": {
+      "module": {
+        "name": "module",
+        "in": "query",
+        "description": "Tab of the Fields to be displayed. Allowed values are @tickets@, @contacts@, @tasks@, @timeEntry@, @accounts@, @solutions@, @products@, @topics@, @departments@, @agents@, @agentdepmap@, @survey@, @productdepmap@,@teams@,@outgoingThreads@,@resolutionTime@,@staging@,@incomingThreads@,@slaMetrics@,@calls@,@events@,@teamAgentMap@",
+        "required": true,
+        "style": "form",
+        "explode": true,
+        "schema": {
+          "type": "string",
+          "description": "Tab of the Fields to be displayed. Allowed values are @tickets@, @contacts@, @tasks@, @timeEntry@, @accounts@, @solutions@, @products@, @topics@, @departments@, @agents@, @agentdepmap@, @survey@, @productdepmap@,@teams@,@outgoingThreads@,@resolutionTime@,@staging@,@incomingThreads@,@slaMetrics@,@calls@,@events@,@teamAgentMap@",
+          "enum": [
+            "tickets",
+            "contacts",
+            "tasks",
+            "timeEntry",
+            "accounts",
+            "solutions",
+            "products",
+            "topics",
+            "departments",
+            "agents",
+            "agentdepmap",
+            "survey",
+            "productdepmap",
+            "teams",
+            "outgoingThreads",
+            "resolutionTime",
+            "staging",
+            "incomingThreads",
+            "slaMetrics",
+            "calls",
+            "events",
+            "teamAgentMap"
+          ],
+          "maxLength": 100,
+          "minLength": 0,
+          "pattern": "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
+        }
+      },
+      "orgId": {
+        "name": "orgId",
+        "in": "query",
+        "description": "Unique ID of the organization",
+        "required": true,
+        "style": "form",
+        "explode": true,
+        "schema": {
+          "type": "string",
+          "format": "int32",
+          "pattern": "([0-9]+)",
+          "x-custom-parameters-attributes": {}
+        }
+      }
+    },
+    "securitySchemes": {
+      "cookie-auth": {
+        "type": "apiKey",
+        "name": "X-CSRF-TOKEN",
+        "in": "cookie"
+      },
+      "org-oauth": {
+        "type": "oauth2",
+        "description": "Org OAuth description",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "/oauth/v2/org/auth",
+            "tokenUrl": "/oauth/v2/token",
+            "scopes": {
+              "Desk.accessAll.ALL": "All Operations on data generated by Zoho Desk"
+            }
+          }
+        }
+      },
+      "jwt-oauth": {
+        "type": "oauth2",
+        "description": "Org OAuth description",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "/oauth/v2/org/auth",
+            "tokenUrl": "/oauth/v2/token",
+            "scopes": {
+              "Desk.accessAll.ALL": "All Operations on data generated by Zoho Desk"
+            }
+          }
+        }
+      },
+      "iam-oauth2-schema": {
+        "type": "oauth2",
+        "description": "Oauth description",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "/oauth/v2/auth",
+            "tokenUrl": "/oauth/v2/token",
+            "scopes": {
+              "Desk.zia.create": "CREATE Operations on data generated by ZIA",
+              "Desk.zia.update": "UPDATE Operations on data generated by ZIA",
+              "Desk.zia.read": "READ Operations on data generated by ZIA",
+              "Desk.zia.delete": "DELETE Operations on data generated by ZIA",
+              "Desk.calls.create": "CREATE operations on calls module",
+              "Desk.calls.update": "UPDATE operations on calls module",
+              "Desk.calls.read": "READ operations on calls module",
+              "Desk.calls.delete": "DELETE operations on calls module",
+              "Desk.extensions.create": "To create stored data, extension logs, and configuration params",
+              "Desk.extensions.read": "To read stored data, extension logs, and configuration params",
+              "Desk.extensions.update": "To update stored data, extension logs, and configuration params",
+              "Desk.extensions.delete": "To delete stored data, extension logs, and configuration params",
+              "Desk.search.read": "READ Search across data in your desk account.",
+              "Desk.events.create": "CREATE Desk events",
+              "Desk.events.update": "UPDATE Desk events",
+              "Desk.events.read": "READ Desk events",
+              "Desk.events.delete": "DELETE Desk events",
+              "Desk.articles.create": "CREATE Articles and its sub resources",
+              "Desk.articles.update": "UPDATE Articles and its sub resources",
+              "Desk.articles.read": "READ Articles and its sub resources",
+              "Desk.articles.delete": "DELETE Articles and its sub resources",
+              "Desk.basic.create": "CREATE Basic desk data such as organizations,agents,departments,role,profile,group",
+              "Desk.basic.update": "UPDATE Basic desk data such as organizations,agents,departments,role,profile,group",
+              "Desk.basic.read": "READ Basic desk data such as organizations,agents,departments,role,profile,group",
+              "Desk.basic.delete": "DELETE Basic desk data such as organizations,agents,departments,role,profile,group",
+              "Desk.tasks.create": "CREATE Tasks and its sub resources",
+              "Desk.tasks.read": "READ Tasks and its sub resources",
+              "Desk.tasks.update": "UPDATE Tasks and its sub resources",
+              "Desk.tasks.delete": "DELETE Tasks and its sub resources",
+              "Desk.settings.create": "CREATE All settings data such as customizations,automations,permissions,organization,license",
+              "Desk.settings.update": "UPDATE All settings data such as customizations,automations,permissions,organization,license",
+              "Desk.settings.read": "READ All settings data such as customizations,automations,permissions,organization,license",
+              "Desk.settings.delete": "DELETE All settings data such as customizations,automations,permissions,organization,license",
+              "Desk.contacts.create": "CREATE Contacts and its sub resources",
+              "Desk.contacts.update": "UPDATE Contacts and its sub resources",
+              "Desk.contacts.read": "READ Contacts and its sub resources",
+              "Desk.contacts.delete": "DELETE Contacts and its sub resources",
+              "Desk.feeds.create": "CREATE Feeds resource",
+              "Desk.feeds.update": "UPDATE Feeds resource",
+              "Desk.feeds.read": "READ Feeds resource",
+              "Desk.feeds.delete": "DELETE Feeds resource",
+              "Desk.tickets.create": "CREATE Tickets and its sub resources",
+              "Desk.tickets.update": "UPDATE Tickets and its sub resources",
+              "Desk.tickets.read": "READ Tickets and its sub resources",
+              "Desk.tickets.delete": "DELETE Tickets and its sub resources",
+              "Desk.phonebridge.read": "READ phonebridge",
+              "Desk.phonebridge.create": "CREATE phonebridge",
+              "Desk.community.create": "CREATE Operations on community topics, comments and categories",
+              "Desk.community.update": "UPDATE Operations on community topics, comments and categories",
+              "Desk.community.read": "READ Operations on community topics, comments and categories",
+              "Desk.community.delete": "DELETE Operations on community topics, comments and categories",
+              "Desk.imports": "CUSTOM Grants access to import data into Zoho Desk modules",
+              "Desk.exports": "CUSTOM Scope for Zoho Desk Export API's for ZohoDesk Modules",
+              "Desk.products.create": "CREATE Allow operations on products",
+              "Desk.products.update": "UPDATE Allow operations on products",
+              "Desk.products.read": "READ Allow operations on products",
+              "Desk.products.delete": "DELETE Allow operations on products",
+              "Desk.settings.extension.create": "CREATE Allow access to all extension related data",
+              "Desk.settings.extension.update": "UPDATE Allow access to all extension related data",
+              "Desk.settings.extension.read": "READ Allow access to all extension related data",
+              "Desk.settings.extension.delete": "DELETE Allow access to all extension related data",
+              "Desk.activities.create": "CREATE To manage activities such as tasks, calls, events and its sub resources",
+              "Desk.activities.read": "READ To manage activities such as tasks, calls, events and its sub resources",
+              "Desk.activities.update": "UPDATE To manage activities such as tasks, calls, events and its sub resources",
+              "Desk.activities.delete": "DELETE To manage activities such as tasks, calls, events and its sub resources",
+              "Desk.deskOembed.read": "null",
+              "Desk.integrations.create": "Grants access to create integration related data",
+              "Desk.integrations.update": "Grants access to update integration related data",
+              "Desk.integrations.read": "Grants access to read integration related data",
+              "Desk.integrations.delete": "Grants access to delete integration related data"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "errorJson": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "errorCode": {
+            "type": "string",
+            "enum": [
+              "BAD_REQUEST",
+              "UNAUTHORIZED",
+              "INVALID_OAUTH",
+              "SCOPE_MISMATCH",
+              "OAUTH_ORG_MISMATCH",
+              "FORBIDDEN",
+              "LICENSE_ACCESS_LIMITED",
+              "URL_NOT_FOUND",
+              "METHOD_NOT_ALLOWED",
+              "RESOURCE_SIZE_EXCEEDED",
+              "UNSUPPORTED_MEDIA_TYPE",
+              "INVALID_DATA",
+              "EMPTY_PAYLOAD",
+              "UNPROCESSABLE_ENTITY",
+              "ONLY_LIVECHAT_USER",
+              "DUPLICATE_CONTRACT",
+              "INTEGRATION_ADMIN_ERROR",
+              "THRESHOLD_EXCEEDED",
+              "TOO_MANY_REQUESTS",
+              "INTERNAL_SERVER_ERROR"
+            ]
+          }
+        },
+        "required": [
+          "errorCode",
+          "message"
+        ]
+      },
+      "errorDetailArr": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "fieldName": {
+              "type": "string"
+            },
+            "errorType": {
+              "type": "string",
+              "enum": [
+                "invalid",
+                "duplicate",
+                "missing"
+              ]
+            },
+            "errorMessage": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "errorMessage",
+            "errorType",
+            "fieldName"
+          ]
+        }
+      }
+    }
+  },
+  "x-entity": "Report"
+}

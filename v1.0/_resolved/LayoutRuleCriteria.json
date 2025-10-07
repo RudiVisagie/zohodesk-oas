@@ -1,0 +1,2783 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "LayoutRuleCriteria",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/layouts/{layoutId}/layoutRules/criteriaFields": {
+      "get": {
+        "tags": [
+          "LayoutRuleCriteria"
+        ],
+        "summary": "Get Layout Rule Criteria",
+        "description": "This API lists the fields that can be used in criteria of a specified module in layout rules. Available pre-defined values may contain ${EMPTY}, ${NOTEMPTY}, ${OPEN}, ${CLOSED}, ${CURRENTTIME}. Available types are Text, Date, DateTime, Text, Boolean and Arithmetic.",
+        "operationId": "getLayoutRuleCriteria",
+        "parameters": [
+          {
+            "name": "category",
+            "in": "query",
+            "description": "Category for getting the field criteria for primary or secondary fields",
+            "required": true,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Category for getting the field criteria for primary or secondary fields",
+              "enum": [
+                "primary",
+                "secondary"
+              ],
+              "maxLength": 100,
+              "minLength": 0
+            }
+          },
+          {
+            "name": "layoutId",
+            "in": "path",
+            "required": true,
+            "style": "simple",
+            "explode": false,
+            "schema": {
+              "type": [
+                "string",
+                "null",
+                "integer"
+              ],
+              "format": "int64",
+              "pattern": "([0-9]+)"
+            }
+          },
+          {
+            "name": "orgId",
+            "in": "query",
+            "description": "Unique ID of the organization",
+            "required": true,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "string",
+              "format": "int32",
+              "pattern": "([0-9]+)",
+              "x-custom-parameters-attributes": {}
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "getCriteriaResponse template definitions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": [
+                    "null",
+                    "object"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "criteriaFields": {
+                      "type": [
+                        "null",
+                        "array"
+                      ],
+                      "items": {
+                        "type": [
+                          "null",
+                          "object"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "displayLabel": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "enum": [
+                              "Tickets",
+                              "Contacts",
+                              "Accounts",
+                              "Tasks",
+                              "Solutions",
+                              "Products",
+                              "Contracts",
+                              "Calls - Call Information",
+                              "Events - Event Information",
+                              "Activities",
+                              "TimeEntry",
+                              "Cases",
+                              "Calls",
+                              "Events"
+                            ],
+                            "maxLength": 100,
+                            "minLength": 0
+                          },
+                          "name": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "enum": [
+                              "tickets",
+                              "contacts",
+                              "products",
+                              "accounts",
+                              "tasks",
+                              "social",
+                              "articles",
+                              "community",
+                              "timeEntry",
+                              "contracts",
+                              "topics",
+                              "departments",
+                              "agents",
+                              "category",
+                              "attachments",
+                              "solutions",
+                              "reports",
+                              "kbCategory",
+                              "dashboards",
+                              "chat",
+                              "calls",
+                              "events",
+                              "activities"
+                            ],
+                            "maxLength": 100,
+                            "minLength": 0
+                          },
+                          "fieldDetails": {
+                            "type": [
+                              "null",
+                              "array"
+                            ],
+                            "items": {
+                              "type": [
+                                "null",
+                                "object"
+                              ],
+                              "additionalProperties": false,
+                              "properties": {
+                                "availableConditions": {
+                                  "type": [
+                                    "null",
+                                    "array"
+                                  ],
+                                  "items": {
+                                    "type": [
+                                      "null",
+                                      "object"
+                                    ],
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "condition": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ],
+                                        "maxLength": 100,
+                                        "minLength": 0
+                                      },
+                                      "i18NCondition": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ],
+                                        "maxLength": 100,
+                                        "minLength": 0
+                                      },
+                                      "value": {
+                                        "type": [
+                                          "null",
+                                          "array"
+                                        ],
+                                        "items": {
+                                          "oneOf": [
+                                            {
+                                              "type": [
+                                                "string",
+                                                "null"
+                                              ],
+                                              "maxLength": 100,
+                                              "minLength": 0
+                                            },
+                                            {
+                                              "type": [
+                                                "null",
+                                                "array"
+                                              ],
+                                              "items": {
+                                                "type": [
+                                                  "string",
+                                                  "null"
+                                                ],
+                                                "maxLength": 100,
+                                                "minLength": 0
+                                              },
+                                              "uniqueItems": false
+                                            }
+                                          ]
+                                        },
+                                        "uniqueItems": false
+                                      }
+                                    },
+                                    "required": [
+                                      "condition",
+                                      "i18NCondition",
+                                      "value"
+                                    ]
+                                  }
+                                },
+                                "fieldName": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "maxLength": 100,
+                                  "minLength": 0
+                                },
+                                "fieldLabel": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "maxLength": 100,
+                                  "minLength": 0,
+                                  "pattern": "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
+                                },
+                                "i18NLabel": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "maxLength": 100,
+                                  "minLength": 0,
+                                  "pattern": "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
+                                },
+                                "type": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "enum": [
+                                    "ischeck",
+                                    "emptycheck",
+                                    "text",
+                                    "date",
+                                    "integer",
+                                    "dateTime",
+                                    "user",
+                                    "team",
+                                    "boolean",
+                                    "lookup",
+                                    "picklist",
+                                    "currency"
+                                  ],
+                                  "maxLength": 100,
+                                  "minLength": 0
+                                }
+                              },
+                              "required": [
+                                "availableConditions",
+                                "fieldLabel",
+                                "fieldName",
+                                "i18NLabel",
+                                "type"
+                              ]
+                            }
+                          }
+                        },
+                        "required": [
+                          "displayLabel",
+                          "fieldDetails",
+                          "name"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "criteriaFields"
+                  ]
+                },
+                "examples": {
+                  "Valid responses Definitions": {
+                    "value": {
+                      "criteriaFields": [
+                        {
+                          "displayLabel": "Tickets",
+                          "name": "tickets",
+                          "fieldDetails": [
+                            {
+                              "availableConditions": [
+                                {
+                                  "condition": "is",
+                                  "value": [
+                                    "${CUSTOM}"
+                                  ]
+                                },
+                                {
+                                  "condition": "isn't",
+                                  "value": [
+                                    "${CUSTOM}"
+                                  ]
+                                },
+                                {
+                                  "condition": "is empty",
+                                  "value": [
+                                    "${EMPTY}"
+                                  ]
+                                },
+                                {
+                                  "condition": "is not empty",
+                                  "value": [
+                                    "${NOTEMPTY}"
+                                  ]
+                                }
+                              ],
+                              "fieldName": "accountId",
+                              "fieldLabel": "Account Name",
+                              "i18NLabel": "Account Name",
+                              "type": "lookup"
+                            },
+                            {
+                              "availableConditions": [
+                                {
+                                  "condition": "is",
+                                  "value": [
+                                    "${CUSTOM}"
+                                  ]
+                                },
+                                {
+                                  "condition": "isn't",
+                                  "value": [
+                                    "${CUSTOM}"
+                                  ]
+                                },
+                                {
+                                  "condition": "is empty",
+                                  "value": [
+                                    "${EMPTY}"
+                                  ]
+                                },
+                                {
+                                  "condition": "is not empty",
+                                  "value": [
+                                    "${NOTEMPTY}"
+                                  ]
+                                }
+                              ],
+                              "fieldName": "contactId",
+                              "fieldLabel": "Contact Name",
+                              "i18NLabel": "Contact Name",
+                              "type": "lookup"
+                            },
+                            {
+                              "availableConditions": [
+                                {
+                                  "condition": "is",
+                                  "value": [
+                                    "${CUSTOM}"
+                                  ]
+                                },
+                                {
+                                  "condition": "isn't",
+                                  "value": [
+                                    "${CUSTOM}"
+                                  ]
+                                },
+                                {
+                                  "condition": "starts with",
+                                  "value": [
+                                    "${CUSTOM}"
+                                  ]
+                                },
+                                {
+                                  "condition": "contains",
+                                  "value": [
+                                    "${CUSTOM}"
+                                  ]
+                                },
+                                {
+                                  "condition": "doesn't contain",
+                                  "value": [
+                                    "${CUSTOM}"
+                                  ]
+                                },
+                                {
+                                  "condition": "ends with",
+                                  "value": [
+                                    "${CUSTOM}"
+                                  ]
+                                },
+                                {
+                                  "condition": "is empty",
+                                  "value": [
+                                    "${EMPTY}"
+                                  ]
+                                },
+                                {
+                                  "condition": "is not empty",
+                                  "value": [
+                                    "${NOTEMPTY}"
+                                  ]
+                                }
+                              ],
+                              "fieldName": "phone",
+                              "fieldLabel": "Phone",
+                              "i18NLabel": "Phone",
+                              "type": "text"
+                            },
+                            {
+                              "availableConditions": [
+                                {
+                                  "condition": "is OPEN",
+                                  "value": [
+                                    "${OPEN}"
+                                  ]
+                                },
+                                {
+                                  "condition": "is CLOSED",
+                                  "value": [
+                                    "${CLOSED}"
+                                  ]
+                                },
+                                {
+                                  "condition": "is",
+                                  "value": [
+                                    "${CUSTOM}"
+                                  ]
+                                },
+                                {
+                                  "condition": "isn't",
+                                  "value": [
+                                    "${CUSTOM}"
+                                  ]
+                                },
+                                {
+                                  "condition": "starts with",
+                                  "value": [
+                                    "${CUSTOM}"
+                                  ]
+                                },
+                                {
+                                  "condition": "contains",
+                                  "value": [
+                                    "${CUSTOM}"
+                                  ]
+                                },
+                                {
+                                  "condition": "doesn't contain",
+                                  "value": [
+                                    "${CUSTOM}"
+                                  ]
+                                },
+                                {
+                                  "condition": "ends with",
+                                  "value": [
+                                    "${CUSTOM}"
+                                  ]
+                                },
+                                {
+                                  "condition": "is empty",
+                                  "value": [
+                                    "${EMPTY}"
+                                  ]
+                                },
+                                {
+                                  "condition": "is not empty",
+                                  "value": [
+                                    "${NOTEMPTY}"
+                                  ]
+                                }
+                              ],
+                              "fieldName": "status",
+                              "fieldLabel": "Status",
+                              "i18NLabel": "Status",
+                              "type": "text"
+                            },
+                            {
+                              "availableConditions": [
+                                {
+                                  "condition": "is",
+                                  "value": [
+                                    "${CUSTOM}"
+                                  ]
+                                },
+                                {
+                                  "condition": "isn't",
+                                  "value": [
+                                    "${CUSTOM}"
+                                  ]
+                                },
+                                {
+                                  "condition": "is empty",
+                                  "value": [
+                                    "${EMPTY}"
+                                  ]
+                                },
+                                {
+                                  "condition": "is not empty",
+                                  "value": [
+                                    "${NOTEMPTY}"
+                                  ]
+                                }
+                              ],
+                              "fieldName": "productId",
+                              "fieldLabel": "Product Name",
+                              "i18NLabel": "Product Name",
+                              "type": "lookup"
+                            },
+                            {
+                              "availableConditions": [
+                                {
+                                  "condition": "is",
+                                  "value": [
+                                    "${CURRENTTIME}",
+                                    "${CUSTOM}"
+                                  ]
+                                },
+                                {
+                                  "condition": "isn't",
+                                  "value": [
+                                    "${CURRENTTIME}",
+                                    "${CUSTOM}"
+                                  ]
+                                },
+                                {
+                                  "condition": "is after",
+                                  "value": [
+                                    "${CURRENTTIME}",
+                                    "${CUSTOM}"
+                                  ]
+                                },
+                                {
+                                  "condition": "is before",
+                                  "value": [
+                                    "${CURRENTTIME}",
+                                    "${CUSTOM}"
+                                  ]
+                                },
+                                {
+                                  "condition": "between",
+                                  "value": [
+                                    [
+                                      "${CURRENTTIME}",
+                                      "${CUSTOM}"
+                                    ],
+                                    [
+                                      "${CURRENTTIME}",
+                                      "${CUSTOM}"
+                                    ]
+                                  ]
+                                },
+                                {
+                                  "condition": "not between",
+                                  "value": [
+                                    [
+                                      "${CURRENTTIME}",
+                                      "${CUSTOM}"
+                                    ],
+                                    [
+                                      "${CURRENTTIME}",
+                                      "${CUSTOM}"
+                                    ]
+                                  ]
+                                },
+                                {
+                                  "condition": "is empty",
+                                  "value": [
+                                    "${EMPTY}"
+                                  ]
+                                },
+                                {
+                                  "condition": "is not empty",
+                                  "value": [
+                                    "${NOTEMPTY}"
+                                  ]
+                                }
+                              ],
+                              "fieldName": "dueDate",
+                              "fieldLabel": "Due Date",
+                              "i18NLabel": "Due Date",
+                              "type": "dateTime"
+                            },
+                            {
+                              "availableConditions": [
+                                {
+                                  "condition": "is",
+                                  "value": [
+                                    "${CUSTOM}"
+                                  ]
+                                },
+                                {
+                                  "condition": "isn't",
+                                  "value": [
+                                    "${CUSTOM}"
+                                  ]
+                                },
+                                {
+                                  "condition": "starts with",
+                                  "value": [
+                                    "${CUSTOM}"
+                                  ]
+                                },
+                                {
+                                  "condition": "contains",
+                                  "value": [
+                                    "${CUSTOM}"
+                                  ]
+                                },
+                                {
+                                  "condition": "doesn't contain",
+                                  "value": [
+                                    "${CUSTOM}"
+                                  ]
+                                },
+                                {
+                                  "condition": "ends with",
+                                  "value": [
+                                    "${CUSTOM}"
+                                  ]
+                                },
+                                {
+                                  "condition": "is empty",
+                                  "value": [
+                                    "${EMPTY}"
+                                  ]
+                                },
+                                {
+                                  "condition": "is not empty",
+                                  "value": [
+                                    "${NOTEMPTY}"
+                                  ]
+                                }
+                              ],
+                              "fieldName": "priority",
+                              "fieldLabel": "Priority",
+                              "i18NLabel": "Priority",
+                              "type": "text"
+                            },
+                            {
+                              "availableConditions": [
+                                {
+                                  "condition": "is",
+                                  "value": [
+                                    "${CUSTOM}"
+                                  ]
+                                },
+                                {
+                                  "condition": "isn't",
+                                  "value": [
+                                    "${CUSTOM}"
+                                  ]
+                                },
+                                {
+                                  "condition": "starts with",
+                                  "value": [
+                                    "${CUSTOM}"
+                                  ]
+                                },
+                                {
+                                  "condition": "contains",
+                                  "value": [
+                                    "${CUSTOM}"
+                                  ]
+                                },
+                                {
+                                  "condition": "doesn't contain",
+                                  "value": [
+                                    "${CUSTOM}"
+                                  ]
+                                },
+                                {
+                                  "condition": "ends with",
+                                  "value": [
+                                    "${CUSTOM}"
+                                  ]
+                                },
+                                {
+                                  "condition": "is empty",
+                                  "value": [
+                                    "${EMPTY}"
+                                  ]
+                                },
+                                {
+                                  "condition": "is not empty",
+                                  "value": [
+                                    "${NOTEMPTY}"
+                                  ]
+                                }
+                              ],
+                              "fieldName": "channel",
+                              "fieldLabel": "Mode",
+                              "i18NLabel": "Mode",
+                              "type": "text"
+                            },
+                            {
+                              "availableConditions": [
+                                {
+                                  "condition": "is",
+                                  "value": [
+                                    "${CUSTOM}"
+                                  ]
+                                },
+                                {
+                                  "condition": "isn't",
+                                  "value": [
+                                    "${CUSTOM}"
+                                  ]
+                                },
+                                {
+                                  "condition": "starts with",
+                                  "value": [
+                                    "${CUSTOM}"
+                                  ]
+                                },
+                                {
+                                  "condition": "contains",
+                                  "value": [
+                                    "${CUSTOM}"
+                                  ]
+                                },
+                                {
+                                  "condition": "doesn't contain",
+                                  "value": [
+                                    "${CUSTOM}"
+                                  ]
+                                },
+                                {
+                                  "condition": "ends with",
+                                  "value": [
+                                    "${CUSTOM}"
+                                  ]
+                                },
+                                {
+                                  "condition": "is empty",
+                                  "value": [
+                                    "${EMPTY}"
+                                  ]
+                                },
+                                {
+                                  "condition": "is not empty",
+                                  "value": [
+                                    "${NOTEMPTY}"
+                                  ]
+                                }
+                              ],
+                              "fieldName": "classification",
+                              "fieldLabel": "Classification",
+                              "i18NLabel": "Classification",
+                              "type": "text"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "This errorCode value appears if the input does not fulfil the conditions necessary for successfully executing the API.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "message": {
+                          "type": "string"
+                        },
+                        "errorCode": {
+                          "type": "string",
+                          "enum": [
+                            "BAD_REQUEST",
+                            "UNAUTHORIZED",
+                            "INVALID_OAUTH",
+                            "SCOPE_MISMATCH",
+                            "OAUTH_ORG_MISMATCH",
+                            "FORBIDDEN",
+                            "LICENSE_ACCESS_LIMITED",
+                            "URL_NOT_FOUND",
+                            "METHOD_NOT_ALLOWED",
+                            "RESOURCE_SIZE_EXCEEDED",
+                            "UNSUPPORTED_MEDIA_TYPE",
+                            "INVALID_DATA",
+                            "EMPTY_PAYLOAD",
+                            "UNPROCESSABLE_ENTITY",
+                            "ONLY_LIVECHAT_USER",
+                            "DUPLICATE_CONTRACT",
+                            "INTEGRATION_ADMIN_ERROR",
+                            "THRESHOLD_EXCEEDED",
+                            "TOO_MANY_REQUESTS",
+                            "INTERNAL_SERVER_ERROR"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "errorCode",
+                        "message"
+                      ]
+                    },
+                    {
+                      "additionalProperties": false,
+                      "allOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "message": {
+                              "type": "string"
+                            },
+                            "errorCode": {
+                              "type": "string",
+                              "enum": [
+                                "BAD_REQUEST",
+                                "UNAUTHORIZED",
+                                "INVALID_OAUTH",
+                                "SCOPE_MISMATCH",
+                                "OAUTH_ORG_MISMATCH",
+                                "FORBIDDEN",
+                                "LICENSE_ACCESS_LIMITED",
+                                "URL_NOT_FOUND",
+                                "METHOD_NOT_ALLOWED",
+                                "RESOURCE_SIZE_EXCEEDED",
+                                "UNSUPPORTED_MEDIA_TYPE",
+                                "INVALID_DATA",
+                                "EMPTY_PAYLOAD",
+                                "UNPROCESSABLE_ENTITY",
+                                "ONLY_LIVECHAT_USER",
+                                "DUPLICATE_CONTRACT",
+                                "INTEGRATION_ADMIN_ERROR",
+                                "THRESHOLD_EXCEEDED",
+                                "TOO_MANY_REQUESTS",
+                                "INTERNAL_SERVER_ERROR"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "errorCode",
+                            "message"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "errors": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "fieldName": {
+                                    "type": "string"
+                                  },
+                                  "errorType": {
+                                    "type": "string",
+                                    "enum": [
+                                      "invalid",
+                                      "duplicate",
+                                      "missing"
+                                    ]
+                                  },
+                                  "errorMessage": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "errorMessage",
+                                  "errorType",
+                                  "fieldName"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "errors"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "Desk.settings.READ"
+            ]
+          }
+        ],
+        "x-audience": [
+          "external-public"
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "availableConditionJson": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "condition": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 100,
+            "minLength": 0
+          },
+          "i18NCondition": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 100,
+            "minLength": 0
+          },
+          "value": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "oneOf": [
+                {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 100,
+                  "minLength": 0
+                },
+                {
+                  "type": [
+                    "null",
+                    "array"
+                  ],
+                  "items": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 100,
+                    "minLength": 0
+                  },
+                  "uniqueItems": false
+                }
+              ]
+            },
+            "uniqueItems": false
+          }
+        },
+        "required": [
+          "condition",
+          "i18NCondition",
+          "value"
+        ]
+      },
+      "availableConditionArr": {
+        "type": [
+          "null",
+          "array"
+        ],
+        "items": {
+          "type": [
+            "null",
+            "object"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "condition": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 100,
+              "minLength": 0
+            },
+            "i18NCondition": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 100,
+              "minLength": 0
+            },
+            "value": {
+              "type": [
+                "null",
+                "array"
+              ],
+              "items": {
+                "oneOf": [
+                  {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 100,
+                    "minLength": 0
+                  },
+                  {
+                    "type": [
+                      "null",
+                      "array"
+                    ],
+                    "items": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 100,
+                      "minLength": 0
+                    },
+                    "uniqueItems": false
+                  }
+                ]
+              },
+              "uniqueItems": false
+            }
+          },
+          "required": [
+            "condition",
+            "i18NCondition",
+            "value"
+          ]
+        }
+      },
+      "criteriaJson": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "availableConditions": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": [
+                "null",
+                "object"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "condition": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 100,
+                  "minLength": 0
+                },
+                "i18NCondition": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 100,
+                  "minLength": 0
+                },
+                "value": {
+                  "type": [
+                    "null",
+                    "array"
+                  ],
+                  "items": {
+                    "oneOf": [
+                      {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "maxLength": 100,
+                        "minLength": 0
+                      },
+                      {
+                        "type": [
+                          "null",
+                          "array"
+                        ],
+                        "items": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 100,
+                          "minLength": 0
+                        },
+                        "uniqueItems": false
+                      }
+                    ]
+                  },
+                  "uniqueItems": false
+                }
+              },
+              "required": [
+                "condition",
+                "i18NCondition",
+                "value"
+              ]
+            }
+          },
+          "fieldName": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 100,
+            "minLength": 0
+          },
+          "fieldLabel": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 100,
+            "minLength": 0,
+            "pattern": "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
+          },
+          "i18NLabel": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 100,
+            "minLength": 0,
+            "pattern": "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
+          },
+          "type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "ischeck",
+              "emptycheck",
+              "text",
+              "date",
+              "integer",
+              "dateTime",
+              "user",
+              "team",
+              "boolean",
+              "lookup",
+              "picklist",
+              "currency"
+            ],
+            "maxLength": 100,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "availableConditions",
+          "fieldLabel",
+          "fieldName",
+          "i18NLabel",
+          "type"
+        ]
+      },
+      "criteriaArray": {
+        "type": [
+          "null",
+          "array"
+        ],
+        "items": {
+          "type": [
+            "null",
+            "object"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "availableConditions": {
+              "type": [
+                "null",
+                "array"
+              ],
+              "items": {
+                "type": [
+                  "null",
+                  "object"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "condition": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 100,
+                    "minLength": 0
+                  },
+                  "i18NCondition": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 100,
+                    "minLength": 0
+                  },
+                  "value": {
+                    "type": [
+                      "null",
+                      "array"
+                    ],
+                    "items": {
+                      "oneOf": [
+                        {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 100,
+                          "minLength": 0
+                        },
+                        {
+                          "type": [
+                            "null",
+                            "array"
+                          ],
+                          "items": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "maxLength": 100,
+                            "minLength": 0
+                          },
+                          "uniqueItems": false
+                        }
+                      ]
+                    },
+                    "uniqueItems": false
+                  }
+                },
+                "required": [
+                  "condition",
+                  "i18NCondition",
+                  "value"
+                ]
+              }
+            },
+            "fieldName": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 100,
+              "minLength": 0
+            },
+            "fieldLabel": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 100,
+              "minLength": 0,
+              "pattern": "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
+            },
+            "i18NLabel": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 100,
+              "minLength": 0,
+              "pattern": "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
+            },
+            "type": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "ischeck",
+                "emptycheck",
+                "text",
+                "date",
+                "integer",
+                "dateTime",
+                "user",
+                "team",
+                "boolean",
+                "lookup",
+                "picklist",
+                "currency"
+              ],
+              "maxLength": 100,
+              "minLength": 0
+            }
+          },
+          "required": [
+            "availableConditions",
+            "fieldLabel",
+            "fieldName",
+            "i18NLabel",
+            "type"
+          ]
+        }
+      },
+      "fieldJson": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "displayLabel": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "Tickets",
+              "Contacts",
+              "Accounts",
+              "Tasks",
+              "Solutions",
+              "Products",
+              "Contracts",
+              "Calls - Call Information",
+              "Events - Event Information",
+              "Activities",
+              "TimeEntry",
+              "Cases",
+              "Calls",
+              "Events"
+            ],
+            "maxLength": 100,
+            "minLength": 0
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "tickets",
+              "contacts",
+              "products",
+              "accounts",
+              "tasks",
+              "social",
+              "articles",
+              "community",
+              "timeEntry",
+              "contracts",
+              "topics",
+              "departments",
+              "agents",
+              "category",
+              "attachments",
+              "solutions",
+              "reports",
+              "kbCategory",
+              "dashboards",
+              "chat",
+              "calls",
+              "events",
+              "activities"
+            ],
+            "maxLength": 100,
+            "minLength": 0
+          },
+          "fieldDetails": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": [
+                "null",
+                "object"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "availableConditions": {
+                  "type": [
+                    "null",
+                    "array"
+                  ],
+                  "items": {
+                    "type": [
+                      "null",
+                      "object"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "condition": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "maxLength": 100,
+                        "minLength": 0
+                      },
+                      "i18NCondition": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "maxLength": 100,
+                        "minLength": 0
+                      },
+                      "value": {
+                        "type": [
+                          "null",
+                          "array"
+                        ],
+                        "items": {
+                          "oneOf": [
+                            {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 100,
+                              "minLength": 0
+                            },
+                            {
+                              "type": [
+                                "null",
+                                "array"
+                              ],
+                              "items": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "maxLength": 100,
+                                "minLength": 0
+                              },
+                              "uniqueItems": false
+                            }
+                          ]
+                        },
+                        "uniqueItems": false
+                      }
+                    },
+                    "required": [
+                      "condition",
+                      "i18NCondition",
+                      "value"
+                    ]
+                  }
+                },
+                "fieldName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 100,
+                  "minLength": 0
+                },
+                "fieldLabel": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 100,
+                  "minLength": 0,
+                  "pattern": "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
+                },
+                "i18NLabel": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 100,
+                  "minLength": 0,
+                  "pattern": "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
+                },
+                "type": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "ischeck",
+                    "emptycheck",
+                    "text",
+                    "date",
+                    "integer",
+                    "dateTime",
+                    "user",
+                    "team",
+                    "boolean",
+                    "lookup",
+                    "picklist",
+                    "currency"
+                  ],
+                  "maxLength": 100,
+                  "minLength": 0
+                }
+              },
+              "required": [
+                "availableConditions",
+                "fieldLabel",
+                "fieldName",
+                "i18NLabel",
+                "type"
+              ]
+            }
+          }
+        },
+        "required": [
+          "displayLabel",
+          "fieldDetails",
+          "name"
+        ]
+      },
+      "fieldDetailList": {
+        "type": [
+          "null",
+          "array"
+        ],
+        "items": {
+          "type": [
+            "null",
+            "object"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "displayLabel": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "Tickets",
+                "Contacts",
+                "Accounts",
+                "Tasks",
+                "Solutions",
+                "Products",
+                "Contracts",
+                "Calls - Call Information",
+                "Events - Event Information",
+                "Activities",
+                "TimeEntry",
+                "Cases",
+                "Calls",
+                "Events"
+              ],
+              "maxLength": 100,
+              "minLength": 0
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "tickets",
+                "contacts",
+                "products",
+                "accounts",
+                "tasks",
+                "social",
+                "articles",
+                "community",
+                "timeEntry",
+                "contracts",
+                "topics",
+                "departments",
+                "agents",
+                "category",
+                "attachments",
+                "solutions",
+                "reports",
+                "kbCategory",
+                "dashboards",
+                "chat",
+                "calls",
+                "events",
+                "activities"
+              ],
+              "maxLength": 100,
+              "minLength": 0
+            },
+            "fieldDetails": {
+              "type": [
+                "null",
+                "array"
+              ],
+              "items": {
+                "type": [
+                  "null",
+                  "object"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "availableConditions": {
+                    "type": [
+                      "null",
+                      "array"
+                    ],
+                    "items": {
+                      "type": [
+                        "null",
+                        "object"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "condition": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 100,
+                          "minLength": 0
+                        },
+                        "i18NCondition": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 100,
+                          "minLength": 0
+                        },
+                        "value": {
+                          "type": [
+                            "null",
+                            "array"
+                          ],
+                          "items": {
+                            "oneOf": [
+                              {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "maxLength": 100,
+                                "minLength": 0
+                              },
+                              {
+                                "type": [
+                                  "null",
+                                  "array"
+                                ],
+                                "items": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "maxLength": 100,
+                                  "minLength": 0
+                                },
+                                "uniqueItems": false
+                              }
+                            ]
+                          },
+                          "uniqueItems": false
+                        }
+                      },
+                      "required": [
+                        "condition",
+                        "i18NCondition",
+                        "value"
+                      ]
+                    }
+                  },
+                  "fieldName": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 100,
+                    "minLength": 0
+                  },
+                  "fieldLabel": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 100,
+                    "minLength": 0,
+                    "pattern": "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
+                  },
+                  "i18NLabel": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 100,
+                    "minLength": 0,
+                    "pattern": "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
+                  },
+                  "type": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "ischeck",
+                      "emptycheck",
+                      "text",
+                      "date",
+                      "integer",
+                      "dateTime",
+                      "user",
+                      "team",
+                      "boolean",
+                      "lookup",
+                      "picklist",
+                      "currency"
+                    ],
+                    "maxLength": 100,
+                    "minLength": 0
+                  }
+                },
+                "required": [
+                  "availableConditions",
+                  "fieldLabel",
+                  "fieldName",
+                  "i18NLabel",
+                  "type"
+                ]
+              }
+            }
+          },
+          "required": [
+            "displayLabel",
+            "fieldDetails",
+            "name"
+          ]
+        }
+      },
+      "errorJson": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "errorCode": {
+            "type": "string",
+            "enum": [
+              "BAD_REQUEST",
+              "UNAUTHORIZED",
+              "INVALID_OAUTH",
+              "SCOPE_MISMATCH",
+              "OAUTH_ORG_MISMATCH",
+              "FORBIDDEN",
+              "LICENSE_ACCESS_LIMITED",
+              "URL_NOT_FOUND",
+              "METHOD_NOT_ALLOWED",
+              "RESOURCE_SIZE_EXCEEDED",
+              "UNSUPPORTED_MEDIA_TYPE",
+              "INVALID_DATA",
+              "EMPTY_PAYLOAD",
+              "UNPROCESSABLE_ENTITY",
+              "ONLY_LIVECHAT_USER",
+              "DUPLICATE_CONTRACT",
+              "INTEGRATION_ADMIN_ERROR",
+              "THRESHOLD_EXCEEDED",
+              "TOO_MANY_REQUESTS",
+              "INTERNAL_SERVER_ERROR"
+            ]
+          }
+        },
+        "required": [
+          "errorCode",
+          "message"
+        ]
+      },
+      "errorDetailArr": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "fieldName": {
+              "type": "string"
+            },
+            "errorType": {
+              "type": "string",
+              "enum": [
+                "invalid",
+                "duplicate",
+                "missing"
+              ]
+            },
+            "errorMessage": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "errorMessage",
+            "errorType",
+            "fieldName"
+          ]
+        }
+      }
+    },
+    "responses": {
+      "getCriteriaResponse": {
+        "description": "getCriteriaResponse template definitions",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": [
+                "null",
+                "object"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "criteriaFields": {
+                  "type": [
+                    "null",
+                    "array"
+                  ],
+                  "items": {
+                    "type": [
+                      "null",
+                      "object"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "displayLabel": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "enum": [
+                          "Tickets",
+                          "Contacts",
+                          "Accounts",
+                          "Tasks",
+                          "Solutions",
+                          "Products",
+                          "Contracts",
+                          "Calls - Call Information",
+                          "Events - Event Information",
+                          "Activities",
+                          "TimeEntry",
+                          "Cases",
+                          "Calls",
+                          "Events"
+                        ],
+                        "maxLength": 100,
+                        "minLength": 0
+                      },
+                      "name": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "enum": [
+                          "tickets",
+                          "contacts",
+                          "products",
+                          "accounts",
+                          "tasks",
+                          "social",
+                          "articles",
+                          "community",
+                          "timeEntry",
+                          "contracts",
+                          "topics",
+                          "departments",
+                          "agents",
+                          "category",
+                          "attachments",
+                          "solutions",
+                          "reports",
+                          "kbCategory",
+                          "dashboards",
+                          "chat",
+                          "calls",
+                          "events",
+                          "activities"
+                        ],
+                        "maxLength": 100,
+                        "minLength": 0
+                      },
+                      "fieldDetails": {
+                        "type": [
+                          "null",
+                          "array"
+                        ],
+                        "items": {
+                          "type": [
+                            "null",
+                            "object"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "availableConditions": {
+                              "type": [
+                                "null",
+                                "array"
+                              ],
+                              "items": {
+                                "type": [
+                                  "null",
+                                  "object"
+                                ],
+                                "additionalProperties": false,
+                                "properties": {
+                                  "condition": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "maxLength": 100,
+                                    "minLength": 0
+                                  },
+                                  "i18NCondition": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "maxLength": 100,
+                                    "minLength": 0
+                                  },
+                                  "value": {
+                                    "type": [
+                                      "null",
+                                      "array"
+                                    ],
+                                    "items": {
+                                      "oneOf": [
+                                        {
+                                          "type": [
+                                            "string",
+                                            "null"
+                                          ],
+                                          "maxLength": 100,
+                                          "minLength": 0
+                                        },
+                                        {
+                                          "type": [
+                                            "null",
+                                            "array"
+                                          ],
+                                          "items": {
+                                            "type": [
+                                              "string",
+                                              "null"
+                                            ],
+                                            "maxLength": 100,
+                                            "minLength": 0
+                                          },
+                                          "uniqueItems": false
+                                        }
+                                      ]
+                                    },
+                                    "uniqueItems": false
+                                  }
+                                },
+                                "required": [
+                                  "condition",
+                                  "i18NCondition",
+                                  "value"
+                                ]
+                              }
+                            },
+                            "fieldName": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 100,
+                              "minLength": 0
+                            },
+                            "fieldLabel": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 100,
+                              "minLength": 0,
+                              "pattern": "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
+                            },
+                            "i18NLabel": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 100,
+                              "minLength": 0,
+                              "pattern": "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
+                            },
+                            "type": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "enum": [
+                                "ischeck",
+                                "emptycheck",
+                                "text",
+                                "date",
+                                "integer",
+                                "dateTime",
+                                "user",
+                                "team",
+                                "boolean",
+                                "lookup",
+                                "picklist",
+                                "currency"
+                              ],
+                              "maxLength": 100,
+                              "minLength": 0
+                            }
+                          },
+                          "required": [
+                            "availableConditions",
+                            "fieldLabel",
+                            "fieldName",
+                            "i18NLabel",
+                            "type"
+                          ]
+                        }
+                      }
+                    },
+                    "required": [
+                      "displayLabel",
+                      "fieldDetails",
+                      "name"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "criteriaFields"
+              ]
+            },
+            "examples": {
+              "Valid responses Definitions": {
+                "value": {
+                  "criteriaFields": [
+                    {
+                      "displayLabel": "Tickets",
+                      "name": "tickets",
+                      "fieldDetails": [
+                        {
+                          "availableConditions": [
+                            {
+                              "condition": "is",
+                              "value": [
+                                "${CUSTOM}"
+                              ]
+                            },
+                            {
+                              "condition": "isn't",
+                              "value": [
+                                "${CUSTOM}"
+                              ]
+                            },
+                            {
+                              "condition": "is empty",
+                              "value": [
+                                "${EMPTY}"
+                              ]
+                            },
+                            {
+                              "condition": "is not empty",
+                              "value": [
+                                "${NOTEMPTY}"
+                              ]
+                            }
+                          ],
+                          "fieldName": "accountId",
+                          "fieldLabel": "Account Name",
+                          "i18NLabel": "Account Name",
+                          "type": "lookup"
+                        },
+                        {
+                          "availableConditions": [
+                            {
+                              "condition": "is",
+                              "value": [
+                                "${CUSTOM}"
+                              ]
+                            },
+                            {
+                              "condition": "isn't",
+                              "value": [
+                                "${CUSTOM}"
+                              ]
+                            },
+                            {
+                              "condition": "is empty",
+                              "value": [
+                                "${EMPTY}"
+                              ]
+                            },
+                            {
+                              "condition": "is not empty",
+                              "value": [
+                                "${NOTEMPTY}"
+                              ]
+                            }
+                          ],
+                          "fieldName": "contactId",
+                          "fieldLabel": "Contact Name",
+                          "i18NLabel": "Contact Name",
+                          "type": "lookup"
+                        },
+                        {
+                          "availableConditions": [
+                            {
+                              "condition": "is",
+                              "value": [
+                                "${CUSTOM}"
+                              ]
+                            },
+                            {
+                              "condition": "isn't",
+                              "value": [
+                                "${CUSTOM}"
+                              ]
+                            },
+                            {
+                              "condition": "starts with",
+                              "value": [
+                                "${CUSTOM}"
+                              ]
+                            },
+                            {
+                              "condition": "contains",
+                              "value": [
+                                "${CUSTOM}"
+                              ]
+                            },
+                            {
+                              "condition": "doesn't contain",
+                              "value": [
+                                "${CUSTOM}"
+                              ]
+                            },
+                            {
+                              "condition": "ends with",
+                              "value": [
+                                "${CUSTOM}"
+                              ]
+                            },
+                            {
+                              "condition": "is empty",
+                              "value": [
+                                "${EMPTY}"
+                              ]
+                            },
+                            {
+                              "condition": "is not empty",
+                              "value": [
+                                "${NOTEMPTY}"
+                              ]
+                            }
+                          ],
+                          "fieldName": "phone",
+                          "fieldLabel": "Phone",
+                          "i18NLabel": "Phone",
+                          "type": "text"
+                        },
+                        {
+                          "availableConditions": [
+                            {
+                              "condition": "is OPEN",
+                              "value": [
+                                "${OPEN}"
+                              ]
+                            },
+                            {
+                              "condition": "is CLOSED",
+                              "value": [
+                                "${CLOSED}"
+                              ]
+                            },
+                            {
+                              "condition": "is",
+                              "value": [
+                                "${CUSTOM}"
+                              ]
+                            },
+                            {
+                              "condition": "isn't",
+                              "value": [
+                                "${CUSTOM}"
+                              ]
+                            },
+                            {
+                              "condition": "starts with",
+                              "value": [
+                                "${CUSTOM}"
+                              ]
+                            },
+                            {
+                              "condition": "contains",
+                              "value": [
+                                "${CUSTOM}"
+                              ]
+                            },
+                            {
+                              "condition": "doesn't contain",
+                              "value": [
+                                "${CUSTOM}"
+                              ]
+                            },
+                            {
+                              "condition": "ends with",
+                              "value": [
+                                "${CUSTOM}"
+                              ]
+                            },
+                            {
+                              "condition": "is empty",
+                              "value": [
+                                "${EMPTY}"
+                              ]
+                            },
+                            {
+                              "condition": "is not empty",
+                              "value": [
+                                "${NOTEMPTY}"
+                              ]
+                            }
+                          ],
+                          "fieldName": "status",
+                          "fieldLabel": "Status",
+                          "i18NLabel": "Status",
+                          "type": "text"
+                        },
+                        {
+                          "availableConditions": [
+                            {
+                              "condition": "is",
+                              "value": [
+                                "${CUSTOM}"
+                              ]
+                            },
+                            {
+                              "condition": "isn't",
+                              "value": [
+                                "${CUSTOM}"
+                              ]
+                            },
+                            {
+                              "condition": "is empty",
+                              "value": [
+                                "${EMPTY}"
+                              ]
+                            },
+                            {
+                              "condition": "is not empty",
+                              "value": [
+                                "${NOTEMPTY}"
+                              ]
+                            }
+                          ],
+                          "fieldName": "productId",
+                          "fieldLabel": "Product Name",
+                          "i18NLabel": "Product Name",
+                          "type": "lookup"
+                        },
+                        {
+                          "availableConditions": [
+                            {
+                              "condition": "is",
+                              "value": [
+                                "${CURRENTTIME}",
+                                "${CUSTOM}"
+                              ]
+                            },
+                            {
+                              "condition": "isn't",
+                              "value": [
+                                "${CURRENTTIME}",
+                                "${CUSTOM}"
+                              ]
+                            },
+                            {
+                              "condition": "is after",
+                              "value": [
+                                "${CURRENTTIME}",
+                                "${CUSTOM}"
+                              ]
+                            },
+                            {
+                              "condition": "is before",
+                              "value": [
+                                "${CURRENTTIME}",
+                                "${CUSTOM}"
+                              ]
+                            },
+                            {
+                              "condition": "between",
+                              "value": [
+                                [
+                                  "${CURRENTTIME}",
+                                  "${CUSTOM}"
+                                ],
+                                [
+                                  "${CURRENTTIME}",
+                                  "${CUSTOM}"
+                                ]
+                              ]
+                            },
+                            {
+                              "condition": "not between",
+                              "value": [
+                                [
+                                  "${CURRENTTIME}",
+                                  "${CUSTOM}"
+                                ],
+                                [
+                                  "${CURRENTTIME}",
+                                  "${CUSTOM}"
+                                ]
+                              ]
+                            },
+                            {
+                              "condition": "is empty",
+                              "value": [
+                                "${EMPTY}"
+                              ]
+                            },
+                            {
+                              "condition": "is not empty",
+                              "value": [
+                                "${NOTEMPTY}"
+                              ]
+                            }
+                          ],
+                          "fieldName": "dueDate",
+                          "fieldLabel": "Due Date",
+                          "i18NLabel": "Due Date",
+                          "type": "dateTime"
+                        },
+                        {
+                          "availableConditions": [
+                            {
+                              "condition": "is",
+                              "value": [
+                                "${CUSTOM}"
+                              ]
+                            },
+                            {
+                              "condition": "isn't",
+                              "value": [
+                                "${CUSTOM}"
+                              ]
+                            },
+                            {
+                              "condition": "starts with",
+                              "value": [
+                                "${CUSTOM}"
+                              ]
+                            },
+                            {
+                              "condition": "contains",
+                              "value": [
+                                "${CUSTOM}"
+                              ]
+                            },
+                            {
+                              "condition": "doesn't contain",
+                              "value": [
+                                "${CUSTOM}"
+                              ]
+                            },
+                            {
+                              "condition": "ends with",
+                              "value": [
+                                "${CUSTOM}"
+                              ]
+                            },
+                            {
+                              "condition": "is empty",
+                              "value": [
+                                "${EMPTY}"
+                              ]
+                            },
+                            {
+                              "condition": "is not empty",
+                              "value": [
+                                "${NOTEMPTY}"
+                              ]
+                            }
+                          ],
+                          "fieldName": "priority",
+                          "fieldLabel": "Priority",
+                          "i18NLabel": "Priority",
+                          "type": "text"
+                        },
+                        {
+                          "availableConditions": [
+                            {
+                              "condition": "is",
+                              "value": [
+                                "${CUSTOM}"
+                              ]
+                            },
+                            {
+                              "condition": "isn't",
+                              "value": [
+                                "${CUSTOM}"
+                              ]
+                            },
+                            {
+                              "condition": "starts with",
+                              "value": [
+                                "${CUSTOM}"
+                              ]
+                            },
+                            {
+                              "condition": "contains",
+                              "value": [
+                                "${CUSTOM}"
+                              ]
+                            },
+                            {
+                              "condition": "doesn't contain",
+                              "value": [
+                                "${CUSTOM}"
+                              ]
+                            },
+                            {
+                              "condition": "ends with",
+                              "value": [
+                                "${CUSTOM}"
+                              ]
+                            },
+                            {
+                              "condition": "is empty",
+                              "value": [
+                                "${EMPTY}"
+                              ]
+                            },
+                            {
+                              "condition": "is not empty",
+                              "value": [
+                                "${NOTEMPTY}"
+                              ]
+                            }
+                          ],
+                          "fieldName": "channel",
+                          "fieldLabel": "Mode",
+                          "i18NLabel": "Mode",
+                          "type": "text"
+                        },
+                        {
+                          "availableConditions": [
+                            {
+                              "condition": "is",
+                              "value": [
+                                "${CUSTOM}"
+                              ]
+                            },
+                            {
+                              "condition": "isn't",
+                              "value": [
+                                "${CUSTOM}"
+                              ]
+                            },
+                            {
+                              "condition": "starts with",
+                              "value": [
+                                "${CUSTOM}"
+                              ]
+                            },
+                            {
+                              "condition": "contains",
+                              "value": [
+                                "${CUSTOM}"
+                              ]
+                            },
+                            {
+                              "condition": "doesn't contain",
+                              "value": [
+                                "${CUSTOM}"
+                              ]
+                            },
+                            {
+                              "condition": "ends with",
+                              "value": [
+                                "${CUSTOM}"
+                              ]
+                            },
+                            {
+                              "condition": "is empty",
+                              "value": [
+                                "${EMPTY}"
+                              ]
+                            },
+                            {
+                              "condition": "is not empty",
+                              "value": [
+                                "${NOTEMPTY}"
+                              ]
+                            }
+                          ],
+                          "fieldName": "classification",
+                          "fieldLabel": "Classification",
+                          "i18NLabel": "Classification",
+                          "type": "text"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "multipleUnprocessEntityResponse": {
+        "description": "This errorCode value appears if the input does not fulfil the conditions necessary for successfully executing the API.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "errorCode": {
+                      "type": "string",
+                      "enum": [
+                        "BAD_REQUEST",
+                        "UNAUTHORIZED",
+                        "INVALID_OAUTH",
+                        "SCOPE_MISMATCH",
+                        "OAUTH_ORG_MISMATCH",
+                        "FORBIDDEN",
+                        "LICENSE_ACCESS_LIMITED",
+                        "URL_NOT_FOUND",
+                        "METHOD_NOT_ALLOWED",
+                        "RESOURCE_SIZE_EXCEEDED",
+                        "UNSUPPORTED_MEDIA_TYPE",
+                        "INVALID_DATA",
+                        "EMPTY_PAYLOAD",
+                        "UNPROCESSABLE_ENTITY",
+                        "ONLY_LIVECHAT_USER",
+                        "DUPLICATE_CONTRACT",
+                        "INTEGRATION_ADMIN_ERROR",
+                        "THRESHOLD_EXCEEDED",
+                        "TOO_MANY_REQUESTS",
+                        "INTERNAL_SERVER_ERROR"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "errorCode",
+                    "message"
+                  ]
+                },
+                {
+                  "additionalProperties": false,
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "message": {
+                          "type": "string"
+                        },
+                        "errorCode": {
+                          "type": "string",
+                          "enum": [
+                            "BAD_REQUEST",
+                            "UNAUTHORIZED",
+                            "INVALID_OAUTH",
+                            "SCOPE_MISMATCH",
+                            "OAUTH_ORG_MISMATCH",
+                            "FORBIDDEN",
+                            "LICENSE_ACCESS_LIMITED",
+                            "URL_NOT_FOUND",
+                            "METHOD_NOT_ALLOWED",
+                            "RESOURCE_SIZE_EXCEEDED",
+                            "UNSUPPORTED_MEDIA_TYPE",
+                            "INVALID_DATA",
+                            "EMPTY_PAYLOAD",
+                            "UNPROCESSABLE_ENTITY",
+                            "ONLY_LIVECHAT_USER",
+                            "DUPLICATE_CONTRACT",
+                            "INTEGRATION_ADMIN_ERROR",
+                            "THRESHOLD_EXCEEDED",
+                            "TOO_MANY_REQUESTS",
+                            "INTERNAL_SERVER_ERROR"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "errorCode",
+                        "message"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "errors": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "fieldName": {
+                                "type": "string"
+                              },
+                              "errorType": {
+                                "type": "string",
+                                "enum": [
+                                  "invalid",
+                                  "duplicate",
+                                  "missing"
+                                ]
+                              },
+                              "errorMessage": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "errorMessage",
+                              "errorType",
+                              "fieldName"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "errors"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "cookie-auth": {
+        "type": "apiKey",
+        "name": "X-CSRF-TOKEN",
+        "in": "cookie"
+      },
+      "org-oauth": {
+        "type": "oauth2",
+        "description": "Org OAuth description",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "/oauth/v2/org/auth",
+            "tokenUrl": "/oauth/v2/token",
+            "scopes": {
+              "Desk.accessAll.ALL": "All Operations on data generated by Zoho Desk"
+            }
+          }
+        }
+      },
+      "iam-oauth2-schema": {
+        "type": "oauth2",
+        "description": "Oauth description",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "/oauth/v2/auth",
+            "tokenUrl": "/oauth/v2/token",
+            "scopes": {
+              "Desk.zia.create": "CREATE Operations on data generated by ZIA",
+              "Desk.zia.update": "UPDATE Operations on data generated by ZIA",
+              "Desk.zia.read": "READ Operations on data generated by ZIA",
+              "Desk.zia.delete": "DELETE Operations on data generated by ZIA",
+              "Desk.calls.create": "CREATE operations on calls module",
+              "Desk.calls.update": "UPDATE operations on calls module",
+              "Desk.calls.read": "READ operations on calls module",
+              "Desk.calls.delete": "DELETE operations on calls module",
+              "Desk.extensions.create": "To create stored data, extension logs, and configuration params",
+              "Desk.extensions.read": "To read stored data, extension logs, and configuration params",
+              "Desk.extensions.update": "To update stored data, extension logs, and configuration params",
+              "Desk.extensions.delete": "To delete stored data, extension logs, and configuration params",
+              "Desk.search.read": "READ Search across data in your desk account.",
+              "Desk.events.create": "CREATE Desk events",
+              "Desk.events.update": "UPDATE Desk events",
+              "Desk.events.read": "READ Desk events",
+              "Desk.events.delete": "DELETE Desk events",
+              "Desk.articles.create": "CREATE Articles and its sub resources",
+              "Desk.articles.update": "UPDATE Articles and its sub resources",
+              "Desk.articles.read": "READ Articles and its sub resources",
+              "Desk.articles.delete": "DELETE Articles and its sub resources",
+              "Desk.basic.create": "CREATE Basic desk data such as organizations,agents,departments,role,profile,group",
+              "Desk.basic.update": "UPDATE Basic desk data such as organizations,agents,departments,role,profile,group",
+              "Desk.basic.read": "READ Basic desk data such as organizations,agents,departments,role,profile,group",
+              "Desk.basic.delete": "DELETE Basic desk data such as organizations,agents,departments,role,profile,group",
+              "Desk.tasks.create": "CREATE Tasks and its sub resources",
+              "Desk.tasks.read": "READ Tasks and its sub resources",
+              "Desk.tasks.update": "UPDATE Tasks and its sub resources",
+              "Desk.tasks.delete": "DELETE Tasks and its sub resources",
+              "Desk.settings.create": "CREATE All settings data such as customizations,automations,permissions,organization,license",
+              "Desk.settings.update": "UPDATE All settings data such as customizations,automations,permissions,organization,license",
+              "Desk.settings.read": "READ All settings data such as customizations,automations,permissions,organization,license",
+              "Desk.settings.delete": "DELETE All settings data such as customizations,automations,permissions,organization,license",
+              "Desk.contacts.create": "CREATE Contacts and its sub resources",
+              "Desk.contacts.update": "UPDATE Contacts and its sub resources",
+              "Desk.contacts.read": "READ Contacts and its sub resources",
+              "Desk.contacts.delete": "DELETE Contacts and its sub resources",
+              "Desk.feeds.create": "CREATE Feeds resource",
+              "Desk.feeds.update": "UPDATE Feeds resource",
+              "Desk.feeds.read": "READ Feeds resource",
+              "Desk.feeds.delete": "DELETE Feeds resource",
+              "Desk.tickets.create": "CREATE Tickets and its sub resources",
+              "Desk.tickets.update": "UPDATE Tickets and its sub resources",
+              "Desk.tickets.read": "READ Tickets and its sub resources",
+              "Desk.tickets.delete": "DELETE Tickets and its sub resources",
+              "Desk.phonebridge.read": "READ phonebridge",
+              "Desk.phonebridge.create": "CREATE phonebridge",
+              "Desk.community.create": "CREATE Operations on community topics, comments and categories",
+              "Desk.community.update": "UPDATE Operations on community topics, comments and categories",
+              "Desk.community.read": "READ Operations on community topics, comments and categories",
+              "Desk.community.delete": "DELETE Operations on community topics, comments and categories",
+              "Desk.imports": "CUSTOM Grants access to import data into Zoho Desk modules",
+              "Desk.exports": "CUSTOM Scope for Zoho Desk Export API's for ZohoDesk Modules",
+              "Desk.products.create": "CREATE Allow operations on products",
+              "Desk.products.update": "UPDATE Allow operations on products",
+              "Desk.products.read": "READ Allow operations on products",
+              "Desk.products.delete": "DELETE Allow operations on products",
+              "Desk.settings.extension.create": "CREATE Allow access to all extension related data",
+              "Desk.settings.extension.update": "UPDATE Allow access to all extension related data",
+              "Desk.settings.extension.read": "READ Allow access to all extension related data",
+              "Desk.settings.extension.delete": "DELETE Allow access to all extension related data",
+              "Desk.activities.create": "CREATE To manage activities such as tasks, calls, events and its sub resources",
+              "Desk.activities.read": "READ To manage activities such as tasks, calls, events and its sub resources",
+              "Desk.activities.update": "UPDATE To manage activities such as tasks, calls, events and its sub resources",
+              "Desk.activities.delete": "DELETE To manage activities such as tasks, calls, events and its sub resources",
+              "Desk.deskOembed.read": "null",
+              "Desk.integrations.create": "Grants access to create integration related data",
+              "Desk.integrations.update": "Grants access to update integration related data",
+              "Desk.integrations.read": "Grants access to read integration related data",
+              "Desk.integrations.delete": "Grants access to delete integration related data"
+            }
+          }
+        }
+      }
+    },
+    "parameters": {
+      "orgId": {
+        "name": "orgId",
+        "in": "query",
+        "description": "Unique ID of the organization",
+        "required": true,
+        "style": "form",
+        "explode": true,
+        "schema": {
+          "type": "string",
+          "format": "int32",
+          "pattern": "([0-9]+)",
+          "x-custom-parameters-attributes": {}
+        }
+      }
+    }
+  },
+  "x-entity": "LayoutRuleCriteria"
+}

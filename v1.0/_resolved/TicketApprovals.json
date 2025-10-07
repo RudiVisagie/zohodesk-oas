@@ -1,0 +1,4037 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "TicketApprovals",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/tickets/{ticketId}/approvals": {
+      "get": {
+        "tags": [
+          "TicketApprovals"
+        ],
+        "summary": "List approvals",
+        "description": "This API lists the approvals submitted in your help desk.",
+        "operationId": "getTicketApprovals",
+        "parameters": [
+          {
+            "name": "ticketId",
+            "in": "path",
+            "required": true,
+            "style": "simple",
+            "explode": false,
+            "schema": {
+              "type": [
+                "string",
+                "null",
+                "integer"
+              ],
+              "format": "int64",
+              "pattern": "([0-9]+)"
+            }
+          },
+          {
+            "name": "orgId",
+            "in": "query",
+            "description": "Unique ID of the organization",
+            "required": true,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "string",
+              "format": "int32",
+              "pattern": "([0-9]+)",
+              "x-custom-parameters-attributes": {}
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "listApprovalsResponse template definitions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": [
+                        "null",
+                        "object"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "data": {
+                          "type": [
+                            "null",
+                            "array"
+                          ],
+                          "items": {
+                            "type": [
+                              "null",
+                              "object"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                              "approver": {
+                                "type": [
+                                  "null",
+                                  "object"
+                                ],
+                                "additionalProperties": false,
+                                "properties": {
+                                  "firstName": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "maxLength": 50,
+                                    "minLength": 0
+                                  },
+                                  "lastName": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "maxLength": 50,
+                                    "minLength": 0
+                                  },
+                                  "photoURL": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "maxLength": 200,
+                                    "minLength": 0,
+                                    "pattern": "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
+                                  },
+                                  "id": {
+                                    "type": [
+                                      "string",
+                                      "null",
+                                      "integer"
+                                    ],
+                                    "format": "int64",
+                                    "pattern": "([0-9]+)"
+                                  },
+                                  "email": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "maxLength": 100,
+                                    "minLength": 0,
+                                    "pattern": "^[a-zA-Z0-9\\_]([a-zA-Z0-9\\_\\+\\-\\.\\'&]*)@(?=.{4,256}$)(([a-zA-Z0-9]+)(([\\-\\_]*[a-zA-Z0-9])*)[\\.])+[a-zA-Z]{2,22}$"
+                                  }
+                                },
+                                "required": [
+                                  "email",
+                                  "firstName",
+                                  "id",
+                                  "lastName",
+                                  "photoURL"
+                                ]
+                              },
+                              "requester": {
+                                "type": [
+                                  "null",
+                                  "object"
+                                ],
+                                "additionalProperties": false,
+                                "properties": {
+                                  "firstName": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "maxLength": 50,
+                                    "minLength": 0
+                                  },
+                                  "lastName": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "maxLength": 50,
+                                    "minLength": 0
+                                  },
+                                  "photoURL": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "maxLength": 200,
+                                    "minLength": 0,
+                                    "pattern": "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
+                                  },
+                                  "id": {
+                                    "type": [
+                                      "string",
+                                      "null",
+                                      "integer"
+                                    ],
+                                    "format": "int64",
+                                    "pattern": "([0-9]+)"
+                                  },
+                                  "email": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "maxLength": 100,
+                                    "minLength": 0,
+                                    "pattern": "^[a-zA-Z0-9\\_]([a-zA-Z0-9\\_\\+\\-\\.\\'&]*)@(?=.{4,256}$)(([a-zA-Z0-9]+)(([\\-\\_]*[a-zA-Z0-9])*)[\\.])+[a-zA-Z]{2,22}$"
+                                  }
+                                },
+                                "required": [
+                                  "email",
+                                  "firstName",
+                                  "id",
+                                  "lastName",
+                                  "photoURL"
+                                ]
+                              },
+                              "requestedTime": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "maxLength": 100,
+                                "minLength": 0,
+                                "pattern": "[a-zA-Z_/\\-\\+0-9]*"
+                              },
+                              "subject": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "maxLength": 1000,
+                                "minLength": 0
+                              },
+                              "description": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "maxLength": 65535,
+                                "minLength": 0
+                              },
+                              "id": {
+                                "type": [
+                                  "string",
+                                  "null",
+                                  "integer"
+                                ],
+                                "format": "int64",
+                                "pattern": "([0-9]+)"
+                              },
+                              "status": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "enum": [
+                                  "Approved",
+                                  "Rejected",
+                                  "Pending"
+                                ],
+                                "maxLength": 100,
+                                "minLength": 0
+                              },
+                              "processedTime": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "maxLength": 100,
+                                "minLength": 0,
+                                "pattern": "[a-zA-Z_/\\-\\+0-9]*"
+                              }
+                            },
+                            "required": [
+                              "approver",
+                              "description",
+                              "id",
+                              "processedTime",
+                              "requestedTime",
+                              "requester",
+                              "status",
+                              "subject"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "data"
+                      ]
+                    },
+                    {
+                      "type": [
+                        "null",
+                        "object"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "errorCode": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "enum": [
+                            "URL_NOT_FOUND",
+                            "UNAUTHORIZED",
+                            "INVALID_OAUTH",
+                            "SCOPE_MISMATCH",
+                            "FORBIDDEN",
+                            "LICENSE_ACCESS_LIMITED",
+                            "METHOD_NOT_ALLOWED",
+                            "RESOURCE_SIZE_EXCEEDED",
+                            "UNSUPPORTED_MEDIA_TYPE",
+                            "INVALID_DATA",
+                            "UNPROCESSABLE_ENTITY",
+                            "ONLY_LIVECHAT_USER",
+                            "INTEGRATION_ADMIN_ERROR",
+                            "THRESHOLD_EXCEEDED",
+                            "INTERNAL_SERVER_ERROR",
+                            "EMPTY_PAYLOAD"
+                          ],
+                          "maxLength": 100,
+                          "minLength": 0
+                        },
+                        "message": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 255,
+                          "minLength": 0
+                        }
+                      },
+                      "required": [
+                        "errorCode",
+                        "message"
+                      ]
+                    }
+                  ]
+                },
+                "examples": {
+                  "Valid responses Definitions": {
+                    "value": {
+                      "data": [
+                        {
+                          "approver": {
+                            "firstName": "",
+                            "lastName": "raj",
+                            "photoUrl": "https://desk.zoho.com/api/v1/agent/4000000015001/photo",
+                            "id": "4000000015001",
+                            "email": "carol@zylker.com"
+                          },
+                          "requester": {
+                            "firstName": "",
+                            "lastName": "saran",
+                            "photoUrl": "https://desk.zoho.com/api/v1/agent/4000000012629/photo",
+                            "id": "4000000012629",
+                            "email": "carol@zylker.com"
+                          },
+                          "requestedTime": 1466514974000,
+                          "subject": "Testing",
+                          "description": "testing",
+                          "id": "1892000001054081",
+                          "status": "Approved",
+                          "processedTime": 1517998355000
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "This errorCode value appears if the input does not fulfil the conditions necessary for successfully executing the API.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "message": {
+                          "type": "string"
+                        },
+                        "errorCode": {
+                          "type": "string",
+                          "enum": [
+                            "BAD_REQUEST",
+                            "UNAUTHORIZED",
+                            "INVALID_OAUTH",
+                            "SCOPE_MISMATCH",
+                            "OAUTH_ORG_MISMATCH",
+                            "FORBIDDEN",
+                            "LICENSE_ACCESS_LIMITED",
+                            "URL_NOT_FOUND",
+                            "METHOD_NOT_ALLOWED",
+                            "RESOURCE_SIZE_EXCEEDED",
+                            "UNSUPPORTED_MEDIA_TYPE",
+                            "INVALID_DATA",
+                            "EMPTY_PAYLOAD",
+                            "UNPROCESSABLE_ENTITY",
+                            "ONLY_LIVECHAT_USER",
+                            "DUPLICATE_CONTRACT",
+                            "INTEGRATION_ADMIN_ERROR",
+                            "THRESHOLD_EXCEEDED",
+                            "TOO_MANY_REQUESTS",
+                            "INTERNAL_SERVER_ERROR"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "errorCode",
+                        "message"
+                      ]
+                    },
+                    {
+                      "additionalProperties": false,
+                      "allOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "message": {
+                              "type": "string"
+                            },
+                            "errorCode": {
+                              "type": "string",
+                              "enum": [
+                                "BAD_REQUEST",
+                                "UNAUTHORIZED",
+                                "INVALID_OAUTH",
+                                "SCOPE_MISMATCH",
+                                "OAUTH_ORG_MISMATCH",
+                                "FORBIDDEN",
+                                "LICENSE_ACCESS_LIMITED",
+                                "URL_NOT_FOUND",
+                                "METHOD_NOT_ALLOWED",
+                                "RESOURCE_SIZE_EXCEEDED",
+                                "UNSUPPORTED_MEDIA_TYPE",
+                                "INVALID_DATA",
+                                "EMPTY_PAYLOAD",
+                                "UNPROCESSABLE_ENTITY",
+                                "ONLY_LIVECHAT_USER",
+                                "DUPLICATE_CONTRACT",
+                                "INTEGRATION_ADMIN_ERROR",
+                                "THRESHOLD_EXCEEDED",
+                                "TOO_MANY_REQUESTS",
+                                "INTERNAL_SERVER_ERROR"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "errorCode",
+                            "message"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "errors": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "fieldName": {
+                                    "type": "string"
+                                  },
+                                  "errorType": {
+                                    "type": "string",
+                                    "enum": [
+                                      "invalid",
+                                      "duplicate",
+                                      "missing"
+                                    ]
+                                  },
+                                  "errorMessage": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "errorMessage",
+                                  "errorType",
+                                  "fieldName"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "errors"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "Desk.tickets.READ"
+            ]
+          }
+        ],
+        "x-audience": [
+          "external-public"
+        ]
+      },
+      "post": {
+        "tags": [
+          "TicketApprovals"
+        ],
+        "summary": "Create approval",
+        "description": "This API creates an approval in your help desk.",
+        "operationId": "createTicketApproval",
+        "parameters": [
+          {
+            "name": "ticketId",
+            "in": "path",
+            "required": true,
+            "style": "simple",
+            "explode": false,
+            "schema": {
+              "type": [
+                "string",
+                "null",
+                "integer"
+              ],
+              "format": "int64",
+              "pattern": "([0-9]+)"
+            }
+          },
+          {
+            "name": "orgId",
+            "in": "query",
+            "description": "Unique ID of the organization",
+            "required": true,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "string",
+              "format": "int32",
+              "pattern": "([0-9]+)",
+              "x-custom-parameters-attributes": {}
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": [
+                  "null",
+                  "object"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "approverIds": {
+                    "type": [
+                      "null",
+                      "array"
+                    ],
+                    "items": {
+                      "type": [
+                        "string",
+                        "null",
+                        "integer"
+                      ],
+                      "format": "int64",
+                      "pattern": "([0-9]+)"
+                    },
+                    "uniqueItems": true
+                  },
+                  "subject": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 1000,
+                    "minLength": 0
+                  },
+                  "description": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 65535,
+                    "minLength": 0
+                  }
+                },
+                "required": [
+                  "approverIds",
+                  "subject"
+                ]
+              },
+              "examples": {
+                "Valid requestBody Definitions": {
+                  "value": {
+                    "approverIds": [
+                      "1892000000042001"
+                    ],
+                    "subject": "New approval",
+                    "description": "new app desc"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "addApprovalResponse template definitions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": [
+                        "null",
+                        "object"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "approvals": {
+                          "type": [
+                            "null",
+                            "array"
+                          ],
+                          "items": {
+                            "type": [
+                              "null",
+                              "object"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                              "approver": {
+                                "type": [
+                                  "null",
+                                  "object"
+                                ],
+                                "additionalProperties": false,
+                                "properties": {
+                                  "firstName": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "maxLength": 50,
+                                    "minLength": 0
+                                  },
+                                  "lastName": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "maxLength": 50,
+                                    "minLength": 0
+                                  },
+                                  "photoURL": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "maxLength": 200,
+                                    "minLength": 0,
+                                    "pattern": "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
+                                  },
+                                  "id": {
+                                    "type": [
+                                      "string",
+                                      "null",
+                                      "integer"
+                                    ],
+                                    "format": "int64",
+                                    "pattern": "([0-9]+)"
+                                  },
+                                  "email": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "maxLength": 100,
+                                    "minLength": 0,
+                                    "pattern": "^[a-zA-Z0-9\\_]([a-zA-Z0-9\\_\\+\\-\\.\\'&]*)@(?=.{4,256}$)(([a-zA-Z0-9]+)(([\\-\\_]*[a-zA-Z0-9])*)[\\.])+[a-zA-Z]{2,22}$"
+                                  }
+                                },
+                                "required": [
+                                  "email",
+                                  "firstName",
+                                  "id",
+                                  "lastName",
+                                  "photoURL"
+                                ]
+                              },
+                              "requester": {
+                                "type": [
+                                  "null",
+                                  "object"
+                                ],
+                                "additionalProperties": false,
+                                "properties": {
+                                  "firstName": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "maxLength": 50,
+                                    "minLength": 0
+                                  },
+                                  "lastName": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "maxLength": 50,
+                                    "minLength": 0
+                                  },
+                                  "photoURL": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "maxLength": 200,
+                                    "minLength": 0,
+                                    "pattern": "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
+                                  },
+                                  "id": {
+                                    "type": [
+                                      "string",
+                                      "null",
+                                      "integer"
+                                    ],
+                                    "format": "int64",
+                                    "pattern": "([0-9]+)"
+                                  },
+                                  "email": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "maxLength": 100,
+                                    "minLength": 0,
+                                    "pattern": "^[a-zA-Z0-9\\_]([a-zA-Z0-9\\_\\+\\-\\.\\'&]*)@(?=.{4,256}$)(([a-zA-Z0-9]+)(([\\-\\_]*[a-zA-Z0-9])*)[\\.])+[a-zA-Z]{2,22}$"
+                                  }
+                                },
+                                "required": [
+                                  "email",
+                                  "firstName",
+                                  "id",
+                                  "lastName",
+                                  "photoURL"
+                                ]
+                              },
+                              "requestedTime": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "maxLength": 100,
+                                "minLength": 0,
+                                "pattern": "[a-zA-Z_/\\-\\+0-9]*"
+                              },
+                              "subject": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "maxLength": 1000,
+                                "minLength": 0
+                              },
+                              "description": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "maxLength": 65535,
+                                "minLength": 0
+                              },
+                              "id": {
+                                "type": [
+                                  "string",
+                                  "null",
+                                  "integer"
+                                ],
+                                "format": "int64",
+                                "pattern": "([0-9]+)"
+                              },
+                              "status": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "enum": [
+                                  "Approved",
+                                  "Rejected",
+                                  "Pending"
+                                ],
+                                "maxLength": 100,
+                                "minLength": 0
+                              },
+                              "processedTime": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "maxLength": 100,
+                                "minLength": 0,
+                                "pattern": "[a-zA-Z_/\\-\\+0-9]*"
+                              }
+                            },
+                            "required": [
+                              "approver",
+                              "description",
+                              "id",
+                              "processedTime",
+                              "requestedTime",
+                              "requester",
+                              "status",
+                              "subject"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "approvals"
+                      ]
+                    },
+                    {
+                      "type": [
+                        "null",
+                        "object"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "errorCode": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "enum": [
+                            "URL_NOT_FOUND",
+                            "UNAUTHORIZED",
+                            "INVALID_OAUTH",
+                            "SCOPE_MISMATCH",
+                            "FORBIDDEN",
+                            "LICENSE_ACCESS_LIMITED",
+                            "METHOD_NOT_ALLOWED",
+                            "RESOURCE_SIZE_EXCEEDED",
+                            "UNSUPPORTED_MEDIA_TYPE",
+                            "INVALID_DATA",
+                            "UNPROCESSABLE_ENTITY",
+                            "ONLY_LIVECHAT_USER",
+                            "INTEGRATION_ADMIN_ERROR",
+                            "THRESHOLD_EXCEEDED",
+                            "INTERNAL_SERVER_ERROR",
+                            "EMPTY_PAYLOAD"
+                          ],
+                          "maxLength": 100,
+                          "minLength": 0
+                        },
+                        "message": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 255,
+                          "minLength": 0
+                        }
+                      },
+                      "required": [
+                        "errorCode",
+                        "message"
+                      ]
+                    }
+                  ]
+                },
+                "examples": {
+                  "Valid responses Definitions": {
+                    "value": {
+                      "approvals": [
+                        {
+                          "approver": {
+                            "firstName": "saran",
+                            "lastName": "raj",
+                            "photoUrl": "https://desk.zoho.com/api/v1/agent/4000000015001/photo",
+                            "id": "4000000015001",
+                            "email": null
+                          },
+                          "requester": {
+                            "firstName": "aravind",
+                            "lastName": "a",
+                            "photoUrl": "https://desk.zoho.com/api/v1/agent/4000000012629/photo",
+                            "id": "4000000012629",
+                            "email": null
+                          },
+                          "requestedTime": 1466514974000,
+                          "subject": "Testing",
+                          "description": "testing",
+                          "id": "1892000001054081",
+                          "status": "PENDING",
+                          "processedTime": null
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "This errorCode value appears if the input does not fulfil the conditions necessary for successfully executing the API.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "message": {
+                          "type": "string"
+                        },
+                        "errorCode": {
+                          "type": "string",
+                          "enum": [
+                            "BAD_REQUEST",
+                            "UNAUTHORIZED",
+                            "INVALID_OAUTH",
+                            "SCOPE_MISMATCH",
+                            "OAUTH_ORG_MISMATCH",
+                            "FORBIDDEN",
+                            "LICENSE_ACCESS_LIMITED",
+                            "URL_NOT_FOUND",
+                            "METHOD_NOT_ALLOWED",
+                            "RESOURCE_SIZE_EXCEEDED",
+                            "UNSUPPORTED_MEDIA_TYPE",
+                            "INVALID_DATA",
+                            "EMPTY_PAYLOAD",
+                            "UNPROCESSABLE_ENTITY",
+                            "ONLY_LIVECHAT_USER",
+                            "DUPLICATE_CONTRACT",
+                            "INTEGRATION_ADMIN_ERROR",
+                            "THRESHOLD_EXCEEDED",
+                            "TOO_MANY_REQUESTS",
+                            "INTERNAL_SERVER_ERROR"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "errorCode",
+                        "message"
+                      ]
+                    },
+                    {
+                      "additionalProperties": false,
+                      "allOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "message": {
+                              "type": "string"
+                            },
+                            "errorCode": {
+                              "type": "string",
+                              "enum": [
+                                "BAD_REQUEST",
+                                "UNAUTHORIZED",
+                                "INVALID_OAUTH",
+                                "SCOPE_MISMATCH",
+                                "OAUTH_ORG_MISMATCH",
+                                "FORBIDDEN",
+                                "LICENSE_ACCESS_LIMITED",
+                                "URL_NOT_FOUND",
+                                "METHOD_NOT_ALLOWED",
+                                "RESOURCE_SIZE_EXCEEDED",
+                                "UNSUPPORTED_MEDIA_TYPE",
+                                "INVALID_DATA",
+                                "EMPTY_PAYLOAD",
+                                "UNPROCESSABLE_ENTITY",
+                                "ONLY_LIVECHAT_USER",
+                                "DUPLICATE_CONTRACT",
+                                "INTEGRATION_ADMIN_ERROR",
+                                "THRESHOLD_EXCEEDED",
+                                "TOO_MANY_REQUESTS",
+                                "INTERNAL_SERVER_ERROR"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "errorCode",
+                            "message"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "errors": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "fieldName": {
+                                    "type": "string"
+                                  },
+                                  "errorType": {
+                                    "type": "string",
+                                    "enum": [
+                                      "invalid",
+                                      "duplicate",
+                                      "missing"
+                                    ]
+                                  },
+                                  "errorMessage": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "errorMessage",
+                                  "errorType",
+                                  "fieldName"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "errors"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "Desk.tickets.CREATE"
+            ]
+          }
+        ],
+        "x-audience": [
+          "external-public"
+        ]
+      }
+    },
+    "/api/v1/tickets/{ticketId}/approvals/{approvalId}": {
+      "get": {
+        "tags": [
+          "TicketApprovals"
+        ],
+        "summary": "Get approval",
+        "description": "This API fetches the details of an approval.",
+        "operationId": "getTicketApproval",
+        "parameters": [
+          {
+            "name": "approvalId",
+            "in": "path",
+            "required": true,
+            "style": "simple",
+            "explode": false,
+            "schema": {
+              "type": [
+                "string",
+                "null",
+                "integer"
+              ],
+              "format": "int64",
+              "pattern": "([0-9]+)"
+            }
+          },
+          {
+            "name": "ticketId",
+            "in": "path",
+            "required": true,
+            "style": "simple",
+            "explode": false,
+            "schema": {
+              "type": [
+                "string",
+                "null",
+                "integer"
+              ],
+              "format": "int64",
+              "pattern": "([0-9]+)"
+            }
+          },
+          {
+            "name": "orgId",
+            "in": "query",
+            "description": "Unique ID of the organization",
+            "required": true,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "string",
+              "format": "int32",
+              "pattern": "([0-9]+)",
+              "x-custom-parameters-attributes": {}
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "getApprovalResponse template definitions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": [
+                        "null",
+                        "object"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "approver": {
+                          "type": [
+                            "null",
+                            "object"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "firstName": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 50,
+                              "minLength": 0
+                            },
+                            "lastName": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 50,
+                              "minLength": 0
+                            },
+                            "photoURL": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 200,
+                              "minLength": 0,
+                              "pattern": "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
+                            },
+                            "id": {
+                              "type": [
+                                "string",
+                                "null",
+                                "integer"
+                              ],
+                              "format": "int64",
+                              "pattern": "([0-9]+)"
+                            },
+                            "email": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 100,
+                              "minLength": 0,
+                              "pattern": "^[a-zA-Z0-9\\_]([a-zA-Z0-9\\_\\+\\-\\.\\'&]*)@(?=.{4,256}$)(([a-zA-Z0-9]+)(([\\-\\_]*[a-zA-Z0-9])*)[\\.])+[a-zA-Z]{2,22}$"
+                            }
+                          },
+                          "required": [
+                            "email",
+                            "firstName",
+                            "id",
+                            "lastName",
+                            "photoURL"
+                          ]
+                        },
+                        "requester": {
+                          "type": [
+                            "null",
+                            "object"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "firstName": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 50,
+                              "minLength": 0
+                            },
+                            "lastName": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 50,
+                              "minLength": 0
+                            },
+                            "photoURL": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 200,
+                              "minLength": 0,
+                              "pattern": "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
+                            },
+                            "id": {
+                              "type": [
+                                "string",
+                                "null",
+                                "integer"
+                              ],
+                              "format": "int64",
+                              "pattern": "([0-9]+)"
+                            },
+                            "email": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 100,
+                              "minLength": 0,
+                              "pattern": "^[a-zA-Z0-9\\_]([a-zA-Z0-9\\_\\+\\-\\.\\'&]*)@(?=.{4,256}$)(([a-zA-Z0-9]+)(([\\-\\_]*[a-zA-Z0-9])*)[\\.])+[a-zA-Z]{2,22}$"
+                            }
+                          },
+                          "required": [
+                            "email",
+                            "firstName",
+                            "id",
+                            "lastName",
+                            "photoURL"
+                          ]
+                        },
+                        "requestedTime": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 100,
+                          "minLength": 0,
+                          "pattern": "[a-zA-Z_/\\-\\+0-9]*"
+                        },
+                        "subject": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 1000,
+                          "minLength": 0
+                        },
+                        "description": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 65535,
+                          "minLength": 0
+                        },
+                        "id": {
+                          "type": [
+                            "string",
+                            "null",
+                            "integer"
+                          ],
+                          "format": "int64",
+                          "pattern": "([0-9]+)"
+                        },
+                        "status": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "enum": [
+                            "Approved",
+                            "Rejected",
+                            "Pending"
+                          ],
+                          "maxLength": 100,
+                          "minLength": 0
+                        },
+                        "processedTime": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 100,
+                          "minLength": 0,
+                          "pattern": "[a-zA-Z_/\\-\\+0-9]*"
+                        }
+                      },
+                      "required": [
+                        "approver",
+                        "description",
+                        "id",
+                        "processedTime",
+                        "requestedTime",
+                        "requester",
+                        "status",
+                        "subject"
+                      ]
+                    },
+                    {
+                      "type": [
+                        "null",
+                        "object"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "errorCode": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "enum": [
+                            "URL_NOT_FOUND",
+                            "UNAUTHORIZED",
+                            "INVALID_OAUTH",
+                            "SCOPE_MISMATCH",
+                            "FORBIDDEN",
+                            "LICENSE_ACCESS_LIMITED",
+                            "METHOD_NOT_ALLOWED",
+                            "RESOURCE_SIZE_EXCEEDED",
+                            "UNSUPPORTED_MEDIA_TYPE",
+                            "INVALID_DATA",
+                            "UNPROCESSABLE_ENTITY",
+                            "ONLY_LIVECHAT_USER",
+                            "INTEGRATION_ADMIN_ERROR",
+                            "THRESHOLD_EXCEEDED",
+                            "INTERNAL_SERVER_ERROR",
+                            "EMPTY_PAYLOAD"
+                          ],
+                          "maxLength": 100,
+                          "minLength": 0
+                        },
+                        "message": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 255,
+                          "minLength": 0
+                        }
+                      },
+                      "required": [
+                        "errorCode",
+                        "message"
+                      ]
+                    }
+                  ]
+                },
+                "examples": {
+                  "Valid responses Definitions": {
+                    "value": {
+                      "approver": {
+                        "firstName": "saran",
+                        "lastName": "raj",
+                        "photoUrl": "https://desk.zoho.com/api/v1/agent/4000000015001/photo",
+                        "id": "4000000015001",
+                        "email": null
+                      },
+                      "requester": {
+                        "firstName": "aravind",
+                        "lastName": "a",
+                        "photoUrl": "https://desk.zoho.com/api/v1/agent/4000000012629/photo",
+                        "id": "4000000012629",
+                        "email": null
+                      },
+                      "requestedTime": 1466514974000,
+                      "subject": "Testing",
+                      "processedTime ": 1517998355000,
+                      "description": "testing",
+                      "id": "1892000001054081",
+                      "status": "Rejected"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "Desk.tickets.READ"
+            ]
+          }
+        ],
+        "x-audience": [
+          "external-public"
+        ]
+      },
+      "patch": {
+        "tags": [
+          "TicketApprovals"
+        ],
+        "summary": "Update approval",
+        "description": "This API updates the details of an existing ticket approval.",
+        "operationId": "updateTicketApproval",
+        "parameters": [
+          {
+            "name": "approvalId",
+            "in": "path",
+            "required": true,
+            "style": "simple",
+            "explode": false,
+            "schema": {
+              "type": [
+                "string",
+                "null",
+                "integer"
+              ],
+              "format": "int64",
+              "pattern": "([0-9]+)"
+            }
+          },
+          {
+            "name": "ticketId",
+            "in": "path",
+            "required": true,
+            "style": "simple",
+            "explode": false,
+            "schema": {
+              "type": [
+                "string",
+                "null",
+                "integer"
+              ],
+              "format": "int64",
+              "pattern": "([0-9]+)"
+            }
+          },
+          {
+            "name": "orgId",
+            "in": "query",
+            "description": "Unique ID of the organization",
+            "required": true,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "string",
+              "format": "int32",
+              "pattern": "([0-9]+)",
+              "x-custom-parameters-attributes": {}
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": [
+                  "null",
+                  "object"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "status": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "Approved",
+                      "Rejected"
+                    ],
+                    "maxLength": 100,
+                    "minLength": 0
+                  }
+                },
+                "required": [
+                  "status"
+                ]
+              },
+              "examples": {
+                "Valid requestBody Definitions": {
+                  "value": {
+                    "status": "Approved/Rejected"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "updateApprovalResponse template definitions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": [
+                        "null",
+                        "object"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "approver": {
+                          "type": [
+                            "null",
+                            "object"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "firstName": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 50,
+                              "minLength": 0
+                            },
+                            "lastName": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 50,
+                              "minLength": 0
+                            },
+                            "photoURL": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 200,
+                              "minLength": 0,
+                              "pattern": "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
+                            },
+                            "id": {
+                              "type": [
+                                "string",
+                                "null",
+                                "integer"
+                              ],
+                              "format": "int64",
+                              "pattern": "([0-9]+)"
+                            },
+                            "email": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 100,
+                              "minLength": 0,
+                              "pattern": "^[a-zA-Z0-9\\_]([a-zA-Z0-9\\_\\+\\-\\.\\'&]*)@(?=.{4,256}$)(([a-zA-Z0-9]+)(([\\-\\_]*[a-zA-Z0-9])*)[\\.])+[a-zA-Z]{2,22}$"
+                            }
+                          },
+                          "required": [
+                            "email",
+                            "firstName",
+                            "id",
+                            "lastName",
+                            "photoURL"
+                          ]
+                        },
+                        "requester": {
+                          "type": [
+                            "null",
+                            "object"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "firstName": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 50,
+                              "minLength": 0
+                            },
+                            "lastName": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 50,
+                              "minLength": 0
+                            },
+                            "photoURL": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 200,
+                              "minLength": 0,
+                              "pattern": "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
+                            },
+                            "id": {
+                              "type": [
+                                "string",
+                                "null",
+                                "integer"
+                              ],
+                              "format": "int64",
+                              "pattern": "([0-9]+)"
+                            },
+                            "email": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 100,
+                              "minLength": 0,
+                              "pattern": "^[a-zA-Z0-9\\_]([a-zA-Z0-9\\_\\+\\-\\.\\'&]*)@(?=.{4,256}$)(([a-zA-Z0-9]+)(([\\-\\_]*[a-zA-Z0-9])*)[\\.])+[a-zA-Z]{2,22}$"
+                            }
+                          },
+                          "required": [
+                            "email",
+                            "firstName",
+                            "id",
+                            "lastName",
+                            "photoURL"
+                          ]
+                        },
+                        "requestedTime": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 100,
+                          "minLength": 0,
+                          "pattern": "[a-zA-Z_/\\-\\+0-9]*"
+                        },
+                        "subject": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 1000,
+                          "minLength": 0
+                        },
+                        "description": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 65535,
+                          "minLength": 0
+                        },
+                        "id": {
+                          "type": [
+                            "string",
+                            "null",
+                            "integer"
+                          ],
+                          "format": "int64",
+                          "pattern": "([0-9]+)"
+                        },
+                        "status": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "enum": [
+                            "Approved",
+                            "Rejected",
+                            "Pending"
+                          ],
+                          "maxLength": 100,
+                          "minLength": 0
+                        },
+                        "processedTime": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 100,
+                          "minLength": 0,
+                          "pattern": "[a-zA-Z_/\\-\\+0-9]*"
+                        }
+                      },
+                      "required": [
+                        "approver",
+                        "description",
+                        "id",
+                        "processedTime",
+                        "requestedTime",
+                        "requester",
+                        "status",
+                        "subject"
+                      ]
+                    },
+                    {
+                      "type": [
+                        "null",
+                        "object"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "errorCode": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "enum": [
+                            "URL_NOT_FOUND",
+                            "UNAUTHORIZED",
+                            "INVALID_OAUTH",
+                            "SCOPE_MISMATCH",
+                            "FORBIDDEN",
+                            "LICENSE_ACCESS_LIMITED",
+                            "METHOD_NOT_ALLOWED",
+                            "RESOURCE_SIZE_EXCEEDED",
+                            "UNSUPPORTED_MEDIA_TYPE",
+                            "INVALID_DATA",
+                            "UNPROCESSABLE_ENTITY",
+                            "ONLY_LIVECHAT_USER",
+                            "INTEGRATION_ADMIN_ERROR",
+                            "THRESHOLD_EXCEEDED",
+                            "INTERNAL_SERVER_ERROR",
+                            "EMPTY_PAYLOAD"
+                          ],
+                          "maxLength": 100,
+                          "minLength": 0
+                        },
+                        "message": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 255,
+                          "minLength": 0
+                        }
+                      },
+                      "required": [
+                        "errorCode",
+                        "message"
+                      ]
+                    }
+                  ]
+                },
+                "examples": {
+                  "Valid responses Definitions": {
+                    "value": {
+                      "approver": {
+                        "firstName": "saran",
+                        "lastName": "raj",
+                        "photoUrl": "https://desk.zoho.com/api/v1/agent/4000000015001/photo",
+                        "id": "4000000015001",
+                        "email": null
+                      },
+                      "requester": {
+                        "firstName": "aravind",
+                        "lastName": "a",
+                        "photoUrl": "https://desk.zoho.com/api/v1/agent/4000000012629/photo",
+                        "id": "4000000012629",
+                        "email": null
+                      },
+                      "requesterId": "1892000000042001",
+                      "requestedTime": 1466514974000,
+                      "approverId": "1892000000042001",
+                      "subject": "Testing",
+                      "description": "testing",
+                      "id": "1892000001054081",
+                      "status": "Approved",
+                      "processedTime": 1517998355000
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "This errorCode value appears if the input does not fulfil the conditions necessary for successfully executing the API.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "message": {
+                          "type": "string"
+                        },
+                        "errorCode": {
+                          "type": "string",
+                          "enum": [
+                            "BAD_REQUEST",
+                            "UNAUTHORIZED",
+                            "INVALID_OAUTH",
+                            "SCOPE_MISMATCH",
+                            "OAUTH_ORG_MISMATCH",
+                            "FORBIDDEN",
+                            "LICENSE_ACCESS_LIMITED",
+                            "URL_NOT_FOUND",
+                            "METHOD_NOT_ALLOWED",
+                            "RESOURCE_SIZE_EXCEEDED",
+                            "UNSUPPORTED_MEDIA_TYPE",
+                            "INVALID_DATA",
+                            "EMPTY_PAYLOAD",
+                            "UNPROCESSABLE_ENTITY",
+                            "ONLY_LIVECHAT_USER",
+                            "DUPLICATE_CONTRACT",
+                            "INTEGRATION_ADMIN_ERROR",
+                            "THRESHOLD_EXCEEDED",
+                            "TOO_MANY_REQUESTS",
+                            "INTERNAL_SERVER_ERROR"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "errorCode",
+                        "message"
+                      ]
+                    },
+                    {
+                      "additionalProperties": false,
+                      "allOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "message": {
+                              "type": "string"
+                            },
+                            "errorCode": {
+                              "type": "string",
+                              "enum": [
+                                "BAD_REQUEST",
+                                "UNAUTHORIZED",
+                                "INVALID_OAUTH",
+                                "SCOPE_MISMATCH",
+                                "OAUTH_ORG_MISMATCH",
+                                "FORBIDDEN",
+                                "LICENSE_ACCESS_LIMITED",
+                                "URL_NOT_FOUND",
+                                "METHOD_NOT_ALLOWED",
+                                "RESOURCE_SIZE_EXCEEDED",
+                                "UNSUPPORTED_MEDIA_TYPE",
+                                "INVALID_DATA",
+                                "EMPTY_PAYLOAD",
+                                "UNPROCESSABLE_ENTITY",
+                                "ONLY_LIVECHAT_USER",
+                                "DUPLICATE_CONTRACT",
+                                "INTEGRATION_ADMIN_ERROR",
+                                "THRESHOLD_EXCEEDED",
+                                "TOO_MANY_REQUESTS",
+                                "INTERNAL_SERVER_ERROR"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "errorCode",
+                            "message"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "errors": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "fieldName": {
+                                    "type": "string"
+                                  },
+                                  "errorType": {
+                                    "type": "string",
+                                    "enum": [
+                                      "invalid",
+                                      "duplicate",
+                                      "missing"
+                                    ]
+                                  },
+                                  "errorMessage": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "errorMessage",
+                                  "errorType",
+                                  "fieldName"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "errors"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "This errorCode value appears if the server encounters an unexpected condition that prevents it from fulfilling the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "errorCode": {
+                      "type": "string",
+                      "enum": [
+                        "BAD_REQUEST",
+                        "UNAUTHORIZED",
+                        "INVALID_OAUTH",
+                        "SCOPE_MISMATCH",
+                        "OAUTH_ORG_MISMATCH",
+                        "FORBIDDEN",
+                        "LICENSE_ACCESS_LIMITED",
+                        "URL_NOT_FOUND",
+                        "METHOD_NOT_ALLOWED",
+                        "RESOURCE_SIZE_EXCEEDED",
+                        "UNSUPPORTED_MEDIA_TYPE",
+                        "INVALID_DATA",
+                        "EMPTY_PAYLOAD",
+                        "UNPROCESSABLE_ENTITY",
+                        "ONLY_LIVECHAT_USER",
+                        "DUPLICATE_CONTRACT",
+                        "INTEGRATION_ADMIN_ERROR",
+                        "THRESHOLD_EXCEEDED",
+                        "TOO_MANY_REQUESTS",
+                        "INTERNAL_SERVER_ERROR"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "errorCode",
+                    "message"
+                  ]
+                },
+                "examples": {
+                  "Internal Server Error Response": {
+                    "value": {
+                      "errorCode": "INTERNAL_SERVER_ERROR",
+                      "message": "An internal server error occurred while performing this operation."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "Desk.tickets.UPDATE"
+            ]
+          }
+        ],
+        "x-audience": [
+          "external-public"
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "approvalActor": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "firstName": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 50,
+            "minLength": 0
+          },
+          "lastName": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 50,
+            "minLength": 0
+          },
+          "photoURL": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 200,
+            "minLength": 0,
+            "pattern": "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
+          },
+          "id": {
+            "type": [
+              "string",
+              "null",
+              "integer"
+            ],
+            "format": "int64",
+            "pattern": "([0-9]+)"
+          },
+          "email": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 100,
+            "minLength": 0,
+            "pattern": "^[a-zA-Z0-9\\_]([a-zA-Z0-9\\_\\+\\-\\.\\'&]*)@(?=.{4,256}$)(([a-zA-Z0-9]+)(([\\-\\_]*[a-zA-Z0-9])*)[\\.])+[a-zA-Z]{2,22}$"
+          }
+        },
+        "required": [
+          "email",
+          "firstName",
+          "id",
+          "lastName",
+          "photoURL"
+        ]
+      },
+      "approvalDetails": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "approver": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "firstName": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 50,
+                "minLength": 0
+              },
+              "lastName": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 50,
+                "minLength": 0
+              },
+              "photoURL": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 200,
+                "minLength": 0,
+                "pattern": "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
+              },
+              "id": {
+                "type": [
+                  "string",
+                  "null",
+                  "integer"
+                ],
+                "format": "int64",
+                "pattern": "([0-9]+)"
+              },
+              "email": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 100,
+                "minLength": 0,
+                "pattern": "^[a-zA-Z0-9\\_]([a-zA-Z0-9\\_\\+\\-\\.\\'&]*)@(?=.{4,256}$)(([a-zA-Z0-9]+)(([\\-\\_]*[a-zA-Z0-9])*)[\\.])+[a-zA-Z]{2,22}$"
+              }
+            },
+            "required": [
+              "email",
+              "firstName",
+              "id",
+              "lastName",
+              "photoURL"
+            ]
+          },
+          "requester": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "firstName": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 50,
+                "minLength": 0
+              },
+              "lastName": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 50,
+                "minLength": 0
+              },
+              "photoURL": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 200,
+                "minLength": 0,
+                "pattern": "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
+              },
+              "id": {
+                "type": [
+                  "string",
+                  "null",
+                  "integer"
+                ],
+                "format": "int64",
+                "pattern": "([0-9]+)"
+              },
+              "email": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 100,
+                "minLength": 0,
+                "pattern": "^[a-zA-Z0-9\\_]([a-zA-Z0-9\\_\\+\\-\\.\\'&]*)@(?=.{4,256}$)(([a-zA-Z0-9]+)(([\\-\\_]*[a-zA-Z0-9])*)[\\.])+[a-zA-Z]{2,22}$"
+              }
+            },
+            "required": [
+              "email",
+              "firstName",
+              "id",
+              "lastName",
+              "photoURL"
+            ]
+          },
+          "requestedTime": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 100,
+            "minLength": 0,
+            "pattern": "[a-zA-Z_/\\-\\+0-9]*"
+          },
+          "subject": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 1000,
+            "minLength": 0
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 65535,
+            "minLength": 0
+          },
+          "id": {
+            "type": [
+              "string",
+              "null",
+              "integer"
+            ],
+            "format": "int64",
+            "pattern": "([0-9]+)"
+          },
+          "status": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "Approved",
+              "Rejected",
+              "Pending"
+            ],
+            "maxLength": 100,
+            "minLength": 0
+          },
+          "processedTime": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 100,
+            "minLength": 0,
+            "pattern": "[a-zA-Z_/\\-\\+0-9]*"
+          }
+        },
+        "required": [
+          "approver",
+          "description",
+          "id",
+          "processedTime",
+          "requestedTime",
+          "requester",
+          "status",
+          "subject"
+        ]
+      },
+      "listApprovalsData": {
+        "type": [
+          "null",
+          "array"
+        ],
+        "items": {
+          "type": [
+            "null",
+            "object"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "approver": {
+              "type": [
+                "null",
+                "object"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "firstName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 50,
+                  "minLength": 0
+                },
+                "lastName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 50,
+                  "minLength": 0
+                },
+                "photoURL": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 200,
+                  "minLength": 0,
+                  "pattern": "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
+                },
+                "id": {
+                  "type": [
+                    "string",
+                    "null",
+                    "integer"
+                  ],
+                  "format": "int64",
+                  "pattern": "([0-9]+)"
+                },
+                "email": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 100,
+                  "minLength": 0,
+                  "pattern": "^[a-zA-Z0-9\\_]([a-zA-Z0-9\\_\\+\\-\\.\\'&]*)@(?=.{4,256}$)(([a-zA-Z0-9]+)(([\\-\\_]*[a-zA-Z0-9])*)[\\.])+[a-zA-Z]{2,22}$"
+                }
+              },
+              "required": [
+                "email",
+                "firstName",
+                "id",
+                "lastName",
+                "photoURL"
+              ]
+            },
+            "requester": {
+              "type": [
+                "null",
+                "object"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "firstName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 50,
+                  "minLength": 0
+                },
+                "lastName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 50,
+                  "minLength": 0
+                },
+                "photoURL": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 200,
+                  "minLength": 0,
+                  "pattern": "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
+                },
+                "id": {
+                  "type": [
+                    "string",
+                    "null",
+                    "integer"
+                  ],
+                  "format": "int64",
+                  "pattern": "([0-9]+)"
+                },
+                "email": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 100,
+                  "minLength": 0,
+                  "pattern": "^[a-zA-Z0-9\\_]([a-zA-Z0-9\\_\\+\\-\\.\\'&]*)@(?=.{4,256}$)(([a-zA-Z0-9]+)(([\\-\\_]*[a-zA-Z0-9])*)[\\.])+[a-zA-Z]{2,22}$"
+                }
+              },
+              "required": [
+                "email",
+                "firstName",
+                "id",
+                "lastName",
+                "photoURL"
+              ]
+            },
+            "requestedTime": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 100,
+              "minLength": 0,
+              "pattern": "[a-zA-Z_/\\-\\+0-9]*"
+            },
+            "subject": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 1000,
+              "minLength": 0
+            },
+            "description": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 65535,
+              "minLength": 0
+            },
+            "id": {
+              "type": [
+                "string",
+                "null",
+                "integer"
+              ],
+              "format": "int64",
+              "pattern": "([0-9]+)"
+            },
+            "status": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "Approved",
+                "Rejected",
+                "Pending"
+              ],
+              "maxLength": 100,
+              "minLength": 0
+            },
+            "processedTime": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 100,
+              "minLength": 0,
+              "pattern": "[a-zA-Z_/\\-\\+0-9]*"
+            }
+          },
+          "required": [
+            "approver",
+            "description",
+            "id",
+            "processedTime",
+            "requestedTime",
+            "requester",
+            "status",
+            "subject"
+          ]
+        }
+      },
+      "errorJson": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "errorCode": {
+            "type": "string",
+            "enum": [
+              "BAD_REQUEST",
+              "UNAUTHORIZED",
+              "INVALID_OAUTH",
+              "SCOPE_MISMATCH",
+              "OAUTH_ORG_MISMATCH",
+              "FORBIDDEN",
+              "LICENSE_ACCESS_LIMITED",
+              "URL_NOT_FOUND",
+              "METHOD_NOT_ALLOWED",
+              "RESOURCE_SIZE_EXCEEDED",
+              "UNSUPPORTED_MEDIA_TYPE",
+              "INVALID_DATA",
+              "EMPTY_PAYLOAD",
+              "UNPROCESSABLE_ENTITY",
+              "ONLY_LIVECHAT_USER",
+              "DUPLICATE_CONTRACT",
+              "INTEGRATION_ADMIN_ERROR",
+              "THRESHOLD_EXCEEDED",
+              "TOO_MANY_REQUESTS",
+              "INTERNAL_SERVER_ERROR"
+            ]
+          }
+        },
+        "required": [
+          "errorCode",
+          "message"
+        ]
+      },
+      "errorDetailArr": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "fieldName": {
+              "type": "string"
+            },
+            "errorType": {
+              "type": "string",
+              "enum": [
+                "invalid",
+                "duplicate",
+                "missing"
+              ]
+            },
+            "errorMessage": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "errorMessage",
+            "errorType",
+            "fieldName"
+          ]
+        }
+      }
+    },
+    "responses": {
+      "listApprovalsResponse": {
+        "description": "listApprovalsResponse template definitions",
+        "content": {
+          "application/json": {
+            "schema": {
+              "oneOf": [
+                {
+                  "type": [
+                    "null",
+                    "object"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "data": {
+                      "type": [
+                        "null",
+                        "array"
+                      ],
+                      "items": {
+                        "type": [
+                          "null",
+                          "object"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "approver": {
+                            "type": [
+                              "null",
+                              "object"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                              "firstName": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "maxLength": 50,
+                                "minLength": 0
+                              },
+                              "lastName": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "maxLength": 50,
+                                "minLength": 0
+                              },
+                              "photoURL": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "maxLength": 200,
+                                "minLength": 0,
+                                "pattern": "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
+                              },
+                              "id": {
+                                "type": [
+                                  "string",
+                                  "null",
+                                  "integer"
+                                ],
+                                "format": "int64",
+                                "pattern": "([0-9]+)"
+                              },
+                              "email": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "maxLength": 100,
+                                "minLength": 0,
+                                "pattern": "^[a-zA-Z0-9\\_]([a-zA-Z0-9\\_\\+\\-\\.\\'&]*)@(?=.{4,256}$)(([a-zA-Z0-9]+)(([\\-\\_]*[a-zA-Z0-9])*)[\\.])+[a-zA-Z]{2,22}$"
+                              }
+                            },
+                            "required": [
+                              "email",
+                              "firstName",
+                              "id",
+                              "lastName",
+                              "photoURL"
+                            ]
+                          },
+                          "requester": {
+                            "type": [
+                              "null",
+                              "object"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                              "firstName": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "maxLength": 50,
+                                "minLength": 0
+                              },
+                              "lastName": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "maxLength": 50,
+                                "minLength": 0
+                              },
+                              "photoURL": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "maxLength": 200,
+                                "minLength": 0,
+                                "pattern": "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
+                              },
+                              "id": {
+                                "type": [
+                                  "string",
+                                  "null",
+                                  "integer"
+                                ],
+                                "format": "int64",
+                                "pattern": "([0-9]+)"
+                              },
+                              "email": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "maxLength": 100,
+                                "minLength": 0,
+                                "pattern": "^[a-zA-Z0-9\\_]([a-zA-Z0-9\\_\\+\\-\\.\\'&]*)@(?=.{4,256}$)(([a-zA-Z0-9]+)(([\\-\\_]*[a-zA-Z0-9])*)[\\.])+[a-zA-Z]{2,22}$"
+                              }
+                            },
+                            "required": [
+                              "email",
+                              "firstName",
+                              "id",
+                              "lastName",
+                              "photoURL"
+                            ]
+                          },
+                          "requestedTime": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "maxLength": 100,
+                            "minLength": 0,
+                            "pattern": "[a-zA-Z_/\\-\\+0-9]*"
+                          },
+                          "subject": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "maxLength": 1000,
+                            "minLength": 0
+                          },
+                          "description": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "maxLength": 65535,
+                            "minLength": 0
+                          },
+                          "id": {
+                            "type": [
+                              "string",
+                              "null",
+                              "integer"
+                            ],
+                            "format": "int64",
+                            "pattern": "([0-9]+)"
+                          },
+                          "status": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "enum": [
+                              "Approved",
+                              "Rejected",
+                              "Pending"
+                            ],
+                            "maxLength": 100,
+                            "minLength": 0
+                          },
+                          "processedTime": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "maxLength": 100,
+                            "minLength": 0,
+                            "pattern": "[a-zA-Z_/\\-\\+0-9]*"
+                          }
+                        },
+                        "required": [
+                          "approver",
+                          "description",
+                          "id",
+                          "processedTime",
+                          "requestedTime",
+                          "requester",
+                          "status",
+                          "subject"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                },
+                {
+                  "type": [
+                    "null",
+                    "object"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "errorCode": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "enum": [
+                        "URL_NOT_FOUND",
+                        "UNAUTHORIZED",
+                        "INVALID_OAUTH",
+                        "SCOPE_MISMATCH",
+                        "FORBIDDEN",
+                        "LICENSE_ACCESS_LIMITED",
+                        "METHOD_NOT_ALLOWED",
+                        "RESOURCE_SIZE_EXCEEDED",
+                        "UNSUPPORTED_MEDIA_TYPE",
+                        "INVALID_DATA",
+                        "UNPROCESSABLE_ENTITY",
+                        "ONLY_LIVECHAT_USER",
+                        "INTEGRATION_ADMIN_ERROR",
+                        "THRESHOLD_EXCEEDED",
+                        "INTERNAL_SERVER_ERROR",
+                        "EMPTY_PAYLOAD"
+                      ],
+                      "maxLength": 100,
+                      "minLength": 0
+                    },
+                    "message": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 255,
+                      "minLength": 0
+                    }
+                  },
+                  "required": [
+                    "errorCode",
+                    "message"
+                  ]
+                }
+              ]
+            },
+            "examples": {
+              "Valid responses Definitions": {
+                "value": {
+                  "data": [
+                    {
+                      "approver": {
+                        "firstName": "",
+                        "lastName": "raj",
+                        "photoUrl": "https://desk.zoho.com/api/v1/agent/4000000015001/photo",
+                        "id": "4000000015001",
+                        "email": "carol@zylker.com"
+                      },
+                      "requester": {
+                        "firstName": "",
+                        "lastName": "saran",
+                        "photoUrl": "https://desk.zoho.com/api/v1/agent/4000000012629/photo",
+                        "id": "4000000012629",
+                        "email": "carol@zylker.com"
+                      },
+                      "requestedTime": 1466514974000,
+                      "subject": "Testing",
+                      "description": "testing",
+                      "id": "1892000001054081",
+                      "status": "Approved",
+                      "processedTime": 1517998355000
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "getApprovalResponse": {
+        "description": "getApprovalResponse template definitions",
+        "content": {
+          "application/json": {
+            "schema": {
+              "oneOf": [
+                {
+                  "type": [
+                    "null",
+                    "object"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "approver": {
+                      "type": [
+                        "null",
+                        "object"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "firstName": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 50,
+                          "minLength": 0
+                        },
+                        "lastName": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 50,
+                          "minLength": 0
+                        },
+                        "photoURL": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 200,
+                          "minLength": 0,
+                          "pattern": "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
+                        },
+                        "id": {
+                          "type": [
+                            "string",
+                            "null",
+                            "integer"
+                          ],
+                          "format": "int64",
+                          "pattern": "([0-9]+)"
+                        },
+                        "email": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 100,
+                          "minLength": 0,
+                          "pattern": "^[a-zA-Z0-9\\_]([a-zA-Z0-9\\_\\+\\-\\.\\'&]*)@(?=.{4,256}$)(([a-zA-Z0-9]+)(([\\-\\_]*[a-zA-Z0-9])*)[\\.])+[a-zA-Z]{2,22}$"
+                        }
+                      },
+                      "required": [
+                        "email",
+                        "firstName",
+                        "id",
+                        "lastName",
+                        "photoURL"
+                      ]
+                    },
+                    "requester": {
+                      "type": [
+                        "null",
+                        "object"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "firstName": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 50,
+                          "minLength": 0
+                        },
+                        "lastName": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 50,
+                          "minLength": 0
+                        },
+                        "photoURL": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 200,
+                          "minLength": 0,
+                          "pattern": "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
+                        },
+                        "id": {
+                          "type": [
+                            "string",
+                            "null",
+                            "integer"
+                          ],
+                          "format": "int64",
+                          "pattern": "([0-9]+)"
+                        },
+                        "email": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 100,
+                          "minLength": 0,
+                          "pattern": "^[a-zA-Z0-9\\_]([a-zA-Z0-9\\_\\+\\-\\.\\'&]*)@(?=.{4,256}$)(([a-zA-Z0-9]+)(([\\-\\_]*[a-zA-Z0-9])*)[\\.])+[a-zA-Z]{2,22}$"
+                        }
+                      },
+                      "required": [
+                        "email",
+                        "firstName",
+                        "id",
+                        "lastName",
+                        "photoURL"
+                      ]
+                    },
+                    "requestedTime": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 100,
+                      "minLength": 0,
+                      "pattern": "[a-zA-Z_/\\-\\+0-9]*"
+                    },
+                    "subject": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 1000,
+                      "minLength": 0
+                    },
+                    "description": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 65535,
+                      "minLength": 0
+                    },
+                    "id": {
+                      "type": [
+                        "string",
+                        "null",
+                        "integer"
+                      ],
+                      "format": "int64",
+                      "pattern": "([0-9]+)"
+                    },
+                    "status": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "enum": [
+                        "Approved",
+                        "Rejected",
+                        "Pending"
+                      ],
+                      "maxLength": 100,
+                      "minLength": 0
+                    },
+                    "processedTime": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 100,
+                      "minLength": 0,
+                      "pattern": "[a-zA-Z_/\\-\\+0-9]*"
+                    }
+                  },
+                  "required": [
+                    "approver",
+                    "description",
+                    "id",
+                    "processedTime",
+                    "requestedTime",
+                    "requester",
+                    "status",
+                    "subject"
+                  ]
+                },
+                {
+                  "type": [
+                    "null",
+                    "object"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "errorCode": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "enum": [
+                        "URL_NOT_FOUND",
+                        "UNAUTHORIZED",
+                        "INVALID_OAUTH",
+                        "SCOPE_MISMATCH",
+                        "FORBIDDEN",
+                        "LICENSE_ACCESS_LIMITED",
+                        "METHOD_NOT_ALLOWED",
+                        "RESOURCE_SIZE_EXCEEDED",
+                        "UNSUPPORTED_MEDIA_TYPE",
+                        "INVALID_DATA",
+                        "UNPROCESSABLE_ENTITY",
+                        "ONLY_LIVECHAT_USER",
+                        "INTEGRATION_ADMIN_ERROR",
+                        "THRESHOLD_EXCEEDED",
+                        "INTERNAL_SERVER_ERROR",
+                        "EMPTY_PAYLOAD"
+                      ],
+                      "maxLength": 100,
+                      "minLength": 0
+                    },
+                    "message": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 255,
+                      "minLength": 0
+                    }
+                  },
+                  "required": [
+                    "errorCode",
+                    "message"
+                  ]
+                }
+              ]
+            },
+            "examples": {
+              "Valid responses Definitions": {
+                "value": {
+                  "approver": {
+                    "firstName": "saran",
+                    "lastName": "raj",
+                    "photoUrl": "https://desk.zoho.com/api/v1/agent/4000000015001/photo",
+                    "id": "4000000015001",
+                    "email": null
+                  },
+                  "requester": {
+                    "firstName": "aravind",
+                    "lastName": "a",
+                    "photoUrl": "https://desk.zoho.com/api/v1/agent/4000000012629/photo",
+                    "id": "4000000012629",
+                    "email": null
+                  },
+                  "requestedTime": 1466514974000,
+                  "subject": "Testing",
+                  "processedTime ": 1517998355000,
+                  "description": "testing",
+                  "id": "1892000001054081",
+                  "status": "Rejected"
+                }
+              }
+            }
+          }
+        }
+      },
+      "addApprovalResponse": {
+        "description": "addApprovalResponse template definitions",
+        "content": {
+          "application/json": {
+            "schema": {
+              "oneOf": [
+                {
+                  "type": [
+                    "null",
+                    "object"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "approvals": {
+                      "type": [
+                        "null",
+                        "array"
+                      ],
+                      "items": {
+                        "type": [
+                          "null",
+                          "object"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "approver": {
+                            "type": [
+                              "null",
+                              "object"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                              "firstName": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "maxLength": 50,
+                                "minLength": 0
+                              },
+                              "lastName": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "maxLength": 50,
+                                "minLength": 0
+                              },
+                              "photoURL": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "maxLength": 200,
+                                "minLength": 0,
+                                "pattern": "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
+                              },
+                              "id": {
+                                "type": [
+                                  "string",
+                                  "null",
+                                  "integer"
+                                ],
+                                "format": "int64",
+                                "pattern": "([0-9]+)"
+                              },
+                              "email": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "maxLength": 100,
+                                "minLength": 0,
+                                "pattern": "^[a-zA-Z0-9\\_]([a-zA-Z0-9\\_\\+\\-\\.\\'&]*)@(?=.{4,256}$)(([a-zA-Z0-9]+)(([\\-\\_]*[a-zA-Z0-9])*)[\\.])+[a-zA-Z]{2,22}$"
+                              }
+                            },
+                            "required": [
+                              "email",
+                              "firstName",
+                              "id",
+                              "lastName",
+                              "photoURL"
+                            ]
+                          },
+                          "requester": {
+                            "type": [
+                              "null",
+                              "object"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                              "firstName": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "maxLength": 50,
+                                "minLength": 0
+                              },
+                              "lastName": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "maxLength": 50,
+                                "minLength": 0
+                              },
+                              "photoURL": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "maxLength": 200,
+                                "minLength": 0,
+                                "pattern": "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
+                              },
+                              "id": {
+                                "type": [
+                                  "string",
+                                  "null",
+                                  "integer"
+                                ],
+                                "format": "int64",
+                                "pattern": "([0-9]+)"
+                              },
+                              "email": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "maxLength": 100,
+                                "minLength": 0,
+                                "pattern": "^[a-zA-Z0-9\\_]([a-zA-Z0-9\\_\\+\\-\\.\\'&]*)@(?=.{4,256}$)(([a-zA-Z0-9]+)(([\\-\\_]*[a-zA-Z0-9])*)[\\.])+[a-zA-Z]{2,22}$"
+                              }
+                            },
+                            "required": [
+                              "email",
+                              "firstName",
+                              "id",
+                              "lastName",
+                              "photoURL"
+                            ]
+                          },
+                          "requestedTime": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "maxLength": 100,
+                            "minLength": 0,
+                            "pattern": "[a-zA-Z_/\\-\\+0-9]*"
+                          },
+                          "subject": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "maxLength": 1000,
+                            "minLength": 0
+                          },
+                          "description": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "maxLength": 65535,
+                            "minLength": 0
+                          },
+                          "id": {
+                            "type": [
+                              "string",
+                              "null",
+                              "integer"
+                            ],
+                            "format": "int64",
+                            "pattern": "([0-9]+)"
+                          },
+                          "status": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "enum": [
+                              "Approved",
+                              "Rejected",
+                              "Pending"
+                            ],
+                            "maxLength": 100,
+                            "minLength": 0
+                          },
+                          "processedTime": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "maxLength": 100,
+                            "minLength": 0,
+                            "pattern": "[a-zA-Z_/\\-\\+0-9]*"
+                          }
+                        },
+                        "required": [
+                          "approver",
+                          "description",
+                          "id",
+                          "processedTime",
+                          "requestedTime",
+                          "requester",
+                          "status",
+                          "subject"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "approvals"
+                  ]
+                },
+                {
+                  "type": [
+                    "null",
+                    "object"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "errorCode": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "enum": [
+                        "URL_NOT_FOUND",
+                        "UNAUTHORIZED",
+                        "INVALID_OAUTH",
+                        "SCOPE_MISMATCH",
+                        "FORBIDDEN",
+                        "LICENSE_ACCESS_LIMITED",
+                        "METHOD_NOT_ALLOWED",
+                        "RESOURCE_SIZE_EXCEEDED",
+                        "UNSUPPORTED_MEDIA_TYPE",
+                        "INVALID_DATA",
+                        "UNPROCESSABLE_ENTITY",
+                        "ONLY_LIVECHAT_USER",
+                        "INTEGRATION_ADMIN_ERROR",
+                        "THRESHOLD_EXCEEDED",
+                        "INTERNAL_SERVER_ERROR",
+                        "EMPTY_PAYLOAD"
+                      ],
+                      "maxLength": 100,
+                      "minLength": 0
+                    },
+                    "message": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 255,
+                      "minLength": 0
+                    }
+                  },
+                  "required": [
+                    "errorCode",
+                    "message"
+                  ]
+                }
+              ]
+            },
+            "examples": {
+              "Valid responses Definitions": {
+                "value": {
+                  "approvals": [
+                    {
+                      "approver": {
+                        "firstName": "saran",
+                        "lastName": "raj",
+                        "photoUrl": "https://desk.zoho.com/api/v1/agent/4000000015001/photo",
+                        "id": "4000000015001",
+                        "email": null
+                      },
+                      "requester": {
+                        "firstName": "aravind",
+                        "lastName": "a",
+                        "photoUrl": "https://desk.zoho.com/api/v1/agent/4000000012629/photo",
+                        "id": "4000000012629",
+                        "email": null
+                      },
+                      "requestedTime": 1466514974000,
+                      "subject": "Testing",
+                      "description": "testing",
+                      "id": "1892000001054081",
+                      "status": "PENDING",
+                      "processedTime": null
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "updateApprovalResponse": {
+        "description": "updateApprovalResponse template definitions",
+        "content": {
+          "application/json": {
+            "schema": {
+              "oneOf": [
+                {
+                  "type": [
+                    "null",
+                    "object"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "approver": {
+                      "type": [
+                        "null",
+                        "object"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "firstName": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 50,
+                          "minLength": 0
+                        },
+                        "lastName": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 50,
+                          "minLength": 0
+                        },
+                        "photoURL": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 200,
+                          "minLength": 0,
+                          "pattern": "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
+                        },
+                        "id": {
+                          "type": [
+                            "string",
+                            "null",
+                            "integer"
+                          ],
+                          "format": "int64",
+                          "pattern": "([0-9]+)"
+                        },
+                        "email": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 100,
+                          "minLength": 0,
+                          "pattern": "^[a-zA-Z0-9\\_]([a-zA-Z0-9\\_\\+\\-\\.\\'&]*)@(?=.{4,256}$)(([a-zA-Z0-9]+)(([\\-\\_]*[a-zA-Z0-9])*)[\\.])+[a-zA-Z]{2,22}$"
+                        }
+                      },
+                      "required": [
+                        "email",
+                        "firstName",
+                        "id",
+                        "lastName",
+                        "photoURL"
+                      ]
+                    },
+                    "requester": {
+                      "type": [
+                        "null",
+                        "object"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "firstName": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 50,
+                          "minLength": 0
+                        },
+                        "lastName": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 50,
+                          "minLength": 0
+                        },
+                        "photoURL": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 200,
+                          "minLength": 0,
+                          "pattern": "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
+                        },
+                        "id": {
+                          "type": [
+                            "string",
+                            "null",
+                            "integer"
+                          ],
+                          "format": "int64",
+                          "pattern": "([0-9]+)"
+                        },
+                        "email": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 100,
+                          "minLength": 0,
+                          "pattern": "^[a-zA-Z0-9\\_]([a-zA-Z0-9\\_\\+\\-\\.\\'&]*)@(?=.{4,256}$)(([a-zA-Z0-9]+)(([\\-\\_]*[a-zA-Z0-9])*)[\\.])+[a-zA-Z]{2,22}$"
+                        }
+                      },
+                      "required": [
+                        "email",
+                        "firstName",
+                        "id",
+                        "lastName",
+                        "photoURL"
+                      ]
+                    },
+                    "requestedTime": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 100,
+                      "minLength": 0,
+                      "pattern": "[a-zA-Z_/\\-\\+0-9]*"
+                    },
+                    "subject": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 1000,
+                      "minLength": 0
+                    },
+                    "description": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 65535,
+                      "minLength": 0
+                    },
+                    "id": {
+                      "type": [
+                        "string",
+                        "null",
+                        "integer"
+                      ],
+                      "format": "int64",
+                      "pattern": "([0-9]+)"
+                    },
+                    "status": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "enum": [
+                        "Approved",
+                        "Rejected",
+                        "Pending"
+                      ],
+                      "maxLength": 100,
+                      "minLength": 0
+                    },
+                    "processedTime": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 100,
+                      "minLength": 0,
+                      "pattern": "[a-zA-Z_/\\-\\+0-9]*"
+                    }
+                  },
+                  "required": [
+                    "approver",
+                    "description",
+                    "id",
+                    "processedTime",
+                    "requestedTime",
+                    "requester",
+                    "status",
+                    "subject"
+                  ]
+                },
+                {
+                  "type": [
+                    "null",
+                    "object"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "errorCode": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "enum": [
+                        "URL_NOT_FOUND",
+                        "UNAUTHORIZED",
+                        "INVALID_OAUTH",
+                        "SCOPE_MISMATCH",
+                        "FORBIDDEN",
+                        "LICENSE_ACCESS_LIMITED",
+                        "METHOD_NOT_ALLOWED",
+                        "RESOURCE_SIZE_EXCEEDED",
+                        "UNSUPPORTED_MEDIA_TYPE",
+                        "INVALID_DATA",
+                        "UNPROCESSABLE_ENTITY",
+                        "ONLY_LIVECHAT_USER",
+                        "INTEGRATION_ADMIN_ERROR",
+                        "THRESHOLD_EXCEEDED",
+                        "INTERNAL_SERVER_ERROR",
+                        "EMPTY_PAYLOAD"
+                      ],
+                      "maxLength": 100,
+                      "minLength": 0
+                    },
+                    "message": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 255,
+                      "minLength": 0
+                    }
+                  },
+                  "required": [
+                    "errorCode",
+                    "message"
+                  ]
+                }
+              ]
+            },
+            "examples": {
+              "Valid responses Definitions": {
+                "value": {
+                  "approver": {
+                    "firstName": "saran",
+                    "lastName": "raj",
+                    "photoUrl": "https://desk.zoho.com/api/v1/agent/4000000015001/photo",
+                    "id": "4000000015001",
+                    "email": null
+                  },
+                  "requester": {
+                    "firstName": "aravind",
+                    "lastName": "a",
+                    "photoUrl": "https://desk.zoho.com/api/v1/agent/4000000012629/photo",
+                    "id": "4000000012629",
+                    "email": null
+                  },
+                  "requesterId": "1892000000042001",
+                  "requestedTime": 1466514974000,
+                  "approverId": "1892000000042001",
+                  "subject": "Testing",
+                  "description": "testing",
+                  "id": "1892000001054081",
+                  "status": "Approved",
+                  "processedTime": 1517998355000
+                }
+              }
+            }
+          }
+        }
+      },
+      "multipleUnprocessEntityResponse": {
+        "description": "This errorCode value appears if the input does not fulfil the conditions necessary for successfully executing the API.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "errorCode": {
+                      "type": "string",
+                      "enum": [
+                        "BAD_REQUEST",
+                        "UNAUTHORIZED",
+                        "INVALID_OAUTH",
+                        "SCOPE_MISMATCH",
+                        "OAUTH_ORG_MISMATCH",
+                        "FORBIDDEN",
+                        "LICENSE_ACCESS_LIMITED",
+                        "URL_NOT_FOUND",
+                        "METHOD_NOT_ALLOWED",
+                        "RESOURCE_SIZE_EXCEEDED",
+                        "UNSUPPORTED_MEDIA_TYPE",
+                        "INVALID_DATA",
+                        "EMPTY_PAYLOAD",
+                        "UNPROCESSABLE_ENTITY",
+                        "ONLY_LIVECHAT_USER",
+                        "DUPLICATE_CONTRACT",
+                        "INTEGRATION_ADMIN_ERROR",
+                        "THRESHOLD_EXCEEDED",
+                        "TOO_MANY_REQUESTS",
+                        "INTERNAL_SERVER_ERROR"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "errorCode",
+                    "message"
+                  ]
+                },
+                {
+                  "additionalProperties": false,
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "message": {
+                          "type": "string"
+                        },
+                        "errorCode": {
+                          "type": "string",
+                          "enum": [
+                            "BAD_REQUEST",
+                            "UNAUTHORIZED",
+                            "INVALID_OAUTH",
+                            "SCOPE_MISMATCH",
+                            "OAUTH_ORG_MISMATCH",
+                            "FORBIDDEN",
+                            "LICENSE_ACCESS_LIMITED",
+                            "URL_NOT_FOUND",
+                            "METHOD_NOT_ALLOWED",
+                            "RESOURCE_SIZE_EXCEEDED",
+                            "UNSUPPORTED_MEDIA_TYPE",
+                            "INVALID_DATA",
+                            "EMPTY_PAYLOAD",
+                            "UNPROCESSABLE_ENTITY",
+                            "ONLY_LIVECHAT_USER",
+                            "DUPLICATE_CONTRACT",
+                            "INTEGRATION_ADMIN_ERROR",
+                            "THRESHOLD_EXCEEDED",
+                            "TOO_MANY_REQUESTS",
+                            "INTERNAL_SERVER_ERROR"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "errorCode",
+                        "message"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "errors": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "fieldName": {
+                                "type": "string"
+                              },
+                              "errorType": {
+                                "type": "string",
+                                "enum": [
+                                  "invalid",
+                                  "duplicate",
+                                  "missing"
+                                ]
+                              },
+                              "errorMessage": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "errorMessage",
+                              "errorType",
+                              "fieldName"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "errors"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      "internalErrorResponse": {
+        "description": "This errorCode value appears if the server encounters an unexpected condition that prevents it from fulfilling the request.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "message": {
+                  "type": "string"
+                },
+                "errorCode": {
+                  "type": "string",
+                  "enum": [
+                    "BAD_REQUEST",
+                    "UNAUTHORIZED",
+                    "INVALID_OAUTH",
+                    "SCOPE_MISMATCH",
+                    "OAUTH_ORG_MISMATCH",
+                    "FORBIDDEN",
+                    "LICENSE_ACCESS_LIMITED",
+                    "URL_NOT_FOUND",
+                    "METHOD_NOT_ALLOWED",
+                    "RESOURCE_SIZE_EXCEEDED",
+                    "UNSUPPORTED_MEDIA_TYPE",
+                    "INVALID_DATA",
+                    "EMPTY_PAYLOAD",
+                    "UNPROCESSABLE_ENTITY",
+                    "ONLY_LIVECHAT_USER",
+                    "DUPLICATE_CONTRACT",
+                    "INTEGRATION_ADMIN_ERROR",
+                    "THRESHOLD_EXCEEDED",
+                    "TOO_MANY_REQUESTS",
+                    "INTERNAL_SERVER_ERROR"
+                  ]
+                }
+              },
+              "required": [
+                "errorCode",
+                "message"
+              ]
+            },
+            "examples": {
+              "Internal Server Error Response": {
+                "value": {
+                  "errorCode": "INTERNAL_SERVER_ERROR",
+                  "message": "An internal server error occurred while performing this operation."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "parameters": {
+      "approvalId": {
+        "name": "approvalId",
+        "in": "path",
+        "required": true,
+        "style": "simple",
+        "explode": false,
+        "schema": {
+          "type": [
+            "string",
+            "null",
+            "integer"
+          ],
+          "format": "int64",
+          "pattern": "([0-9]+)"
+        }
+      },
+      "ticketId": {
+        "name": "ticketId",
+        "in": "path",
+        "required": true,
+        "style": "simple",
+        "explode": false,
+        "schema": {
+          "type": [
+            "string",
+            "null",
+            "integer"
+          ],
+          "format": "int64",
+          "pattern": "([0-9]+)"
+        }
+      },
+      "orgId": {
+        "name": "orgId",
+        "in": "query",
+        "description": "Unique ID of the organization",
+        "required": true,
+        "style": "form",
+        "explode": true,
+        "schema": {
+          "type": "string",
+          "format": "int32",
+          "pattern": "([0-9]+)",
+          "x-custom-parameters-attributes": {}
+        }
+      }
+    },
+    "requestBodies": {
+      "addApproval": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": [
+                "null",
+                "object"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "approverIds": {
+                  "type": [
+                    "null",
+                    "array"
+                  ],
+                  "items": {
+                    "type": [
+                      "string",
+                      "null",
+                      "integer"
+                    ],
+                    "format": "int64",
+                    "pattern": "([0-9]+)"
+                  },
+                  "uniqueItems": true
+                },
+                "subject": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 1000,
+                  "minLength": 0
+                },
+                "description": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 65535,
+                  "minLength": 0
+                }
+              },
+              "required": [
+                "approverIds",
+                "subject"
+              ]
+            },
+            "examples": {
+              "Valid requestBody Definitions": {
+                "value": {
+                  "approverIds": [
+                    "1892000000042001"
+                  ],
+                  "subject": "New approval",
+                  "description": "new app desc"
+                }
+              }
+            }
+          }
+        }
+      },
+      "updateApproval": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": [
+                "null",
+                "object"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "status": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Approved",
+                    "Rejected"
+                  ],
+                  "maxLength": 100,
+                  "minLength": 0
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "examples": {
+              "Valid requestBody Definitions": {
+                "value": {
+                  "status": "Approved/Rejected"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "cookie-auth": {
+        "type": "apiKey",
+        "name": "X-CSRF-TOKEN",
+        "in": "cookie"
+      },
+      "org-oauth": {
+        "type": "oauth2",
+        "description": "Org OAuth description",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "/oauth/v2/org/auth",
+            "tokenUrl": "/oauth/v2/token",
+            "scopes": {
+              "Desk.accessAll.ALL": "All Operations on data generated by Zoho Desk"
+            }
+          }
+        }
+      },
+      "iam-oauth2-schema": {
+        "type": "oauth2",
+        "description": "Oauth description",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "/oauth/v2/auth",
+            "tokenUrl": "/oauth/v2/token",
+            "scopes": {
+              "Desk.zia.create": "CREATE Operations on data generated by ZIA",
+              "Desk.zia.update": "UPDATE Operations on data generated by ZIA",
+              "Desk.zia.read": "READ Operations on data generated by ZIA",
+              "Desk.zia.delete": "DELETE Operations on data generated by ZIA",
+              "Desk.calls.create": "CREATE operations on calls module",
+              "Desk.calls.update": "UPDATE operations on calls module",
+              "Desk.calls.read": "READ operations on calls module",
+              "Desk.calls.delete": "DELETE operations on calls module",
+              "Desk.extensions.create": "To create stored data, extension logs, and configuration params",
+              "Desk.extensions.read": "To read stored data, extension logs, and configuration params",
+              "Desk.extensions.update": "To update stored data, extension logs, and configuration params",
+              "Desk.extensions.delete": "To delete stored data, extension logs, and configuration params",
+              "Desk.search.read": "READ Search across data in your desk account.",
+              "Desk.events.create": "CREATE Desk events",
+              "Desk.events.update": "UPDATE Desk events",
+              "Desk.events.read": "READ Desk events",
+              "Desk.events.delete": "DELETE Desk events",
+              "Desk.articles.create": "CREATE Articles and its sub resources",
+              "Desk.articles.update": "UPDATE Articles and its sub resources",
+              "Desk.articles.read": "READ Articles and its sub resources",
+              "Desk.articles.delete": "DELETE Articles and its sub resources",
+              "Desk.basic.create": "CREATE Basic desk data such as organizations,agents,departments,role,profile,group",
+              "Desk.basic.update": "UPDATE Basic desk data such as organizations,agents,departments,role,profile,group",
+              "Desk.basic.read": "READ Basic desk data such as organizations,agents,departments,role,profile,group",
+              "Desk.basic.delete": "DELETE Basic desk data such as organizations,agents,departments,role,profile,group",
+              "Desk.tasks.create": "CREATE Tasks and its sub resources",
+              "Desk.tasks.read": "READ Tasks and its sub resources",
+              "Desk.tasks.update": "UPDATE Tasks and its sub resources",
+              "Desk.tasks.delete": "DELETE Tasks and its sub resources",
+              "Desk.settings.create": "CREATE All settings data such as customizations,automations,permissions,organization,license",
+              "Desk.settings.update": "UPDATE All settings data such as customizations,automations,permissions,organization,license",
+              "Desk.settings.read": "READ All settings data such as customizations,automations,permissions,organization,license",
+              "Desk.settings.delete": "DELETE All settings data such as customizations,automations,permissions,organization,license",
+              "Desk.contacts.create": "CREATE Contacts and its sub resources",
+              "Desk.contacts.update": "UPDATE Contacts and its sub resources",
+              "Desk.contacts.read": "READ Contacts and its sub resources",
+              "Desk.contacts.delete": "DELETE Contacts and its sub resources",
+              "Desk.feeds.create": "CREATE Feeds resource",
+              "Desk.feeds.update": "UPDATE Feeds resource",
+              "Desk.feeds.read": "READ Feeds resource",
+              "Desk.feeds.delete": "DELETE Feeds resource",
+              "Desk.tickets.create": "CREATE Tickets and its sub resources",
+              "Desk.tickets.update": "UPDATE Tickets and its sub resources",
+              "Desk.tickets.read": "READ Tickets and its sub resources",
+              "Desk.tickets.delete": "DELETE Tickets and its sub resources",
+              "Desk.phonebridge.read": "READ phonebridge",
+              "Desk.phonebridge.create": "CREATE phonebridge",
+              "Desk.community.create": "CREATE Operations on community topics, comments and categories",
+              "Desk.community.update": "UPDATE Operations on community topics, comments and categories",
+              "Desk.community.read": "READ Operations on community topics, comments and categories",
+              "Desk.community.delete": "DELETE Operations on community topics, comments and categories",
+              "Desk.imports": "CUSTOM Grants access to import data into Zoho Desk modules",
+              "Desk.exports": "CUSTOM Scope for Zoho Desk Export API's for ZohoDesk Modules",
+              "Desk.products.create": "CREATE Allow operations on products",
+              "Desk.products.update": "UPDATE Allow operations on products",
+              "Desk.products.read": "READ Allow operations on products",
+              "Desk.products.delete": "DELETE Allow operations on products",
+              "Desk.settings.extension.create": "CREATE Allow access to all extension related data",
+              "Desk.settings.extension.update": "UPDATE Allow access to all extension related data",
+              "Desk.settings.extension.read": "READ Allow access to all extension related data",
+              "Desk.settings.extension.delete": "DELETE Allow access to all extension related data",
+              "Desk.activities.create": "CREATE To manage activities such as tasks, calls, events and its sub resources",
+              "Desk.activities.read": "READ To manage activities such as tasks, calls, events and its sub resources",
+              "Desk.activities.update": "UPDATE To manage activities such as tasks, calls, events and its sub resources",
+              "Desk.activities.delete": "DELETE To manage activities such as tasks, calls, events and its sub resources",
+              "Desk.deskOembed.read": "null",
+              "Desk.integrations.create": "Grants access to create integration related data",
+              "Desk.integrations.update": "Grants access to update integration related data",
+              "Desk.integrations.read": "Grants access to read integration related data",
+              "Desk.integrations.delete": "Grants access to delete integration related data"
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-entity": "TicketApprovals"
+}

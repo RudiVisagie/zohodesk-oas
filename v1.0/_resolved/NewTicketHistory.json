@@ -1,0 +1,2621 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "NewTicketHistory",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/tickets/{ticketId}/History": {
+      "get": {
+        "tags": [
+          "NewTicketHistory"
+        ],
+        "summary": "Get ticket history",
+        "description": "This API fetches details of all actions — called events — performed on a ticket and in the sub-tabs on the ticket detail page. To view a detailed documentation for this API, visit <a href='https://help.zoho.com/portal/en/kb/desk/for-developers/rest-apis/articles/get-ticket-history-api-explained-in-detail' target='_blank'>this page</a>.",
+        "operationId": "getTicketHistory",
+        "parameters": [
+          {
+            "name": "agentId",
+            "in": "query",
+            "description": "Key that filters details of actions performed by a particular agent. Value allowed is the agent's ID in Zoho Desk.",
+            "required": false,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": [
+                "string",
+                "null",
+                "integer"
+              ],
+              "format": "int64",
+              "description": "Key that filters details of actions performed by a particular agent. Value allowed is the agent's ID in Zoho Desk.",
+              "pattern": "([0-9]+)"
+            }
+          },
+          {
+            "name": "fieldName",
+            "in": "query",
+            "description": "Key that filters the history of a particular field. The value for this key must be the apiName of the field.",
+            "required": false,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Key that filters the history of a particular field. The value for this key must be the apiName of the field.",
+              "maxLength": 100,
+              "minLength": 0
+            }
+          },
+          {
+            "name": "eventFilter",
+            "in": "query",
+            "description": " Key that filters events, based on their type. Values allowed are: @CommentHistory@, @TimeEntryHistory@, @TaskHistory@, @CallHistory@, @EventHistory@, @AttachmentHistory@, @ApprovalHistory@, @SuperviseHistory@, @WorkflowHistory@, @MacroHistory@, @AssignmentRuleHistory@, @NotificationRuleHistory@, @SLAHistory@, @BlueprintHistory@ and @SkillRelatedHistory@",
+            "required": false,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": " Key that filters events, based on their type. Values allowed are: @CommentHistory@, @TimeEntryHistory@, @TaskHistory@, @CallHistory@, @EventHistory@, @AttachmentHistory@, @ApprovalHistory@, @SuperviseHistory@, @WorkflowHistory@, @MacroHistory@, @AssignmentRuleHistory@, @NotificationRuleHistory@, @SLAHistory@, @BlueprintHistory@ and @SkillRelatedHistory@",
+              "enum": [
+                "CommentHistory",
+                "TimeEntryHistory",
+                "TaskHistory",
+                "CallHistory",
+                "EventHistory",
+                "AttachmentHistory",
+                "ApprovalHistory",
+                "SuperviseHistory",
+                "WorkflowHistory",
+                "MacroHistory",
+                "AssignmentRuleHistory",
+                "NotificationRuleHistory",
+                "SLAHistory",
+                "BlueprintHistory",
+                "SkillRelatedHistory",
+                "ZiaRelatedHistory"
+              ],
+              "maxLength": 100,
+              "minLength": 0
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Number of events to list",
+            "required": false,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": [
+                "string",
+                "null",
+                "integer"
+              ],
+              "format": "int32",
+              "description": "Number of events to list",
+              "pattern": "([0-9]+)"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "description": "Index number, starting from which the events must be fetched",
+            "required": false,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": [
+                "string",
+                "null",
+                "integer"
+              ],
+              "format": "int32",
+              "description": "Index number, starting from which the events must be fetched",
+              "pattern": "([0-9]+)"
+            }
+          },
+          {
+            "name": "ticketId",
+            "in": "path",
+            "required": true,
+            "style": "simple",
+            "explode": false,
+            "schema": {
+              "type": [
+                "string",
+                "null",
+                "integer"
+              ],
+              "format": "int64",
+              "pattern": "([0-9]+)"
+            }
+          },
+          {
+            "name": "orgId",
+            "in": "query",
+            "description": "Unique ID of the organization",
+            "required": true,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "string",
+              "format": "int32",
+              "pattern": "([0-9]+)",
+              "x-custom-parameters-attributes": {}
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "newTicketHistoryRespns template definitions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": [
+                    "null",
+                    "object"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "data": {
+                      "type": [
+                        "null",
+                        "array"
+                      ],
+                      "items": {
+                        "type": [
+                          "null",
+                          "object"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "actor": {
+                            "additionalProperties": false,
+                            "allOf": [
+                              {
+                                "type": [
+                                  "null",
+                                  "object"
+                                ],
+                                "additionalProperties": false,
+                                "properties": {
+                                  "name": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "maxLength": 100,
+                                    "minLength": 0
+                                  },
+                                  "id": {
+                                    "type": [
+                                      "string",
+                                      "null",
+                                      "integer"
+                                    ],
+                                    "format": "int64",
+                                    "pattern": "([0-9]+)"
+                                  },
+                                  "type": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "enum": [
+                                      "Agent",
+                                      "Contact",
+                                      "DirectAssignment",
+                                      "RoundRobinAssignment",
+                                      "NotificationRule",
+                                      "SLA",
+                                      "Workflow",
+                                      "Macro",
+                                      "Supervise",
+                                      "Blueprint",
+                                      "ZIA",
+                                      "System"
+                                    ],
+                                    "maxLength": 100,
+                                    "minLength": 0
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "name",
+                                  "type"
+                                ]
+                              },
+                              {
+                                "type": [
+                                  "null",
+                                  "object"
+                                ],
+                                "properties": {
+                                  "name": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "maxLength": 100,
+                                    "minLength": 0
+                                  },
+                                  "id": {
+                                    "type": [
+                                      "string",
+                                      "null",
+                                      "integer"
+                                    ],
+                                    "format": "int64",
+                                    "pattern": "([0-9]+)"
+                                  },
+                                  "type": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "enum": [
+                                      "Agent",
+                                      "Contact",
+                                      "DirectAssignment",
+                                      "RoundRobinAssignment",
+                                      "NotificationRule",
+                                      "SLA",
+                                      "Workflow",
+                                      "Macro",
+                                      "Supervise",
+                                      "Blueprint",
+                                      "ZIA",
+                                      "System"
+                                    ],
+                                    "maxLength": 100,
+                                    "minLength": 0
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "name",
+                                  "type"
+                                ]
+                              }
+                            ]
+                          },
+                          "eventInfo": {
+                            "type": [
+                              "null",
+                              "array"
+                            ],
+                            "items": {
+                              "type": [
+                                "null",
+                                "object"
+                              ],
+                              "additionalProperties": false,
+                              "maxProperties": 4,
+                              "minProperties": 4,
+                              "properties": {
+                                "propertyName": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "maxLength": 100,
+                                  "minLength": 0
+                                },
+                                "propertyType": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "enum": [
+                                    "Text",
+                                    "TextList",
+                                    "Enum",
+                                    "Boolean",
+                                    "Numeric",
+                                    "Duration",
+                                    "Date",
+                                    "DateTime",
+                                    "Entity",
+                                    "EntityList",
+                                    "PropertyGroup",
+                                    "PropertyGroupList",
+                                    "ValueTransition"
+                                  ],
+                                  "maxLength": 100,
+                                  "minLength": 0
+                                },
+                                "systemProperty": {
+                                  "type": [
+                                    "boolean",
+                                    "null"
+                                  ]
+                                },
+                                "propertyValue": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "maxLength": 100,
+                                  "minLength": 0
+                                }
+                              },
+                              "required": [
+                                "propertyName",
+                                "propertyType",
+                                "propertyValue",
+                                "systemProperty"
+                              ]
+                            },
+                            "uniqueItems": false
+                          },
+                          "eventTime": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "maxLength": 100,
+                            "minLength": 0,
+                            "pattern": "(((19|20)\\d\\d)[-/.]{1}(0?[1-9]|1[012])[-/.]{1}(0?[1-9]|[12][0-9]|3[01])(T)([01]?[0-9]|2[0-3]):[0-5]?[0-9]:[0-5]?[0-9]([/.][\\d]{0,3})?(Z))"
+                          },
+                          "eventName": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "enum": [
+                              "TicketCreated",
+                              "TicketUpdated",
+                              "TicketDeleted",
+                              "TicketRestored",
+                              "TicketCloned",
+                              "TicketMergedMaster",
+                              "TicketMergedChild",
+                              "TicketSplitParent",
+                              "TicketSplitChild",
+                              "TicketArchived",
+                              "TicketEscalated",
+                              "TicketShared",
+                              "TicketShareModeUpdated",
+                              "TicketShareRevoked",
+                              "ThreadAdded",
+                              "ThreadDeleted",
+                              "ThreadResent",
+                              "CommentAdded",
+                              "CommentEdited",
+                              "CommentDeleted",
+                              "ApprovalSent",
+                              "ApprovalApproved",
+                              "ApprovalRejected",
+                              "FollowersAdded",
+                              "FollowersRemoved",
+                              "TagsAdded",
+                              "TagsRemoved",
+                              "AttachmentAdded",
+                              "AttachmentUpdated",
+                              "AttachmentDeleted",
+                              "AttachmentRestored",
+                              "AttachmentDeletedRB",
+                              "TimeEntryAdded",
+                              "TimeEntryUpdated",
+                              "TimeEntryDeleted",
+                              "TimeEntryRestored",
+                              "SecondaryContactsAdded",
+                              "SecondaryContactsUpdated",
+                              "OvershotDueTime",
+                              "BlueprintApplied",
+                              "BlueprintRevoked",
+                              "BlueprintTransitionPerformed",
+                              "BlueprintStateMoved",
+                              "CustomFunctionExecuted",
+                              "WorkflowActionFailed",
+                              "NotificationSent",
+                              "CallAdded",
+                              "CallUpdated",
+                              "CallDeleted",
+                              "CallRestored",
+                              "CallCommentAdded",
+                              "CallCommentEdited",
+                              "CallCommentDeleted",
+                              "CallTimeEntryAdded",
+                              "CallTimeEntryUpdated",
+                              "CallTimeEntryDeleted",
+                              "CallTimeEntryRestored",
+                              "EventAdded",
+                              "EventUpdated",
+                              "EventDeleted",
+                              "EventRestored",
+                              "EventCommentAdded",
+                              "EventCommentEdited",
+                              "EventCommentDeleted",
+                              "EventTimeEntryAdded",
+                              "EventTimeEntryUpdated",
+                              "EventTimeEntryDeleted",
+                              "EventTimeEntryRestored",
+                              "TaskAdded",
+                              "TaskUpdated",
+                              "TaskDeleted",
+                              "TaskRestored",
+                              "TaskCommentAdded",
+                              "TaskCommentEdited",
+                              "TaskCommentDeleted",
+                              "TaskTimeEntryAdded",
+                              "TaskTimeEntryUpdated",
+                              "TaskTimeEntryDeleted",
+                              "TaskTimeEntryRestored",
+                              "BugCreated",
+                              "BugLinked",
+                              "BugDelinked",
+                              "LanguageDetection",
+                              "InvoiceCreated",
+                              "EstimateCreated",
+                              "SalesOrderCreated"
+                            ],
+                            "maxLength": 100,
+                            "minLength": 0
+                          },
+                          "source": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "enum": [
+                              "Email",
+                              "Chat",
+                              "OfflineChat",
+                              "Helpcenter",
+                              "Forum",
+                              "Twitter",
+                              "Facebook",
+                              "Instagram",
+                              "FeedbackWidget",
+                              "WebForm",
+                              "CustomChannel",
+                              "Import",
+                              "IncomingResponse",
+                              "CustomerRating",
+                              "Setting",
+                              "LicenseDowngrade",
+                              "ZohoBugTracker",
+                              "Jira",
+                              "ZohoBooks",
+                              "ZohoInvoice",
+                              "ZohoInventory",
+                              null
+                            ],
+                            "maxLength": 100,
+                            "minLength": 0
+                          },
+                          "actorInfo": {
+                            "type": [
+                              "null",
+                              "array"
+                            ],
+                            "items": {
+                              "type": [
+                                "null",
+                                "object"
+                              ],
+                              "additionalProperties": false,
+                              "maxProperties": 4,
+                              "minProperties": 4,
+                              "properties": {
+                                "propertyName": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "maxLength": 100,
+                                  "minLength": 0
+                                },
+                                "propertyType": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "enum": [
+                                    "Text",
+                                    "TextList",
+                                    "Enum",
+                                    "Boolean",
+                                    "Numeric",
+                                    "Duration",
+                                    "Date",
+                                    "DateTime",
+                                    "Entity",
+                                    "EntityList",
+                                    "PropertyGroup",
+                                    "PropertyGroupList",
+                                    "ValueTransition"
+                                  ],
+                                  "maxLength": 100,
+                                  "minLength": 0
+                                },
+                                "systemProperty": {
+                                  "type": [
+                                    "boolean",
+                                    "null"
+                                  ]
+                                },
+                                "propertyValue": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "maxLength": 100,
+                                  "minLength": 0
+                                }
+                              },
+                              "required": [
+                                "propertyName",
+                                "propertyType",
+                                "propertyValue",
+                                "systemProperty"
+                              ]
+                            },
+                            "uniqueItems": false
+                          }
+                        },
+                        "required": [
+                          "actor",
+                          "actorInfo",
+                          "eventInfo",
+                          "eventName",
+                          "eventTime",
+                          "source"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                },
+                "examples": {
+                  "Valid responses Definitions": {
+                    "value": {
+                      "data": [
+                        {
+                          "actor": {
+                            "name": "Aadavan",
+                            "id": "7000000025001",
+                            "type": "Contact"
+                          },
+                          "eventInfo": [
+                            {
+                              "propertyName": "Department",
+                              "propertyType": "Entity",
+                              "systemProperty": true,
+                              "propertyValue": {
+                                "name": "Zylker Primary",
+                                "id": "7000000013224",
+                                "type": "Department"
+                              }
+                            },
+                            {
+                              "propertyName": "Account Name",
+                              "propertyType": "Text",
+                              "systemProperty": true,
+                              "propertyValue": "Primary Account"
+                            },
+                            {
+                              "propertyName": "Contact Name",
+                              "propertyType": "Text",
+                              "systemProperty": true,
+                              "propertyValue": "Aadavan"
+                            },
+                            {
+                              "propertyName": "Email",
+                              "propertyType": "Text",
+                              "systemProperty": true,
+                              "propertyValue": "aathavan@zylker.com"
+                            },
+                            {
+                              "propertyName": "Subject",
+                              "propertyType": "Text",
+                              "systemProperty": true,
+                              "propertyValue": "Ticket Subject"
+                            },
+                            {
+                              "propertyName": "Description",
+                              "propertyType": "Text",
+                              "systemProperty": true,
+                              "propertyValue": "<div>Description.<br /></div>"
+                            },
+                            {
+                              "propertyName": "Status",
+                              "propertyType": "Text",
+                              "systemProperty": true,
+                              "propertyValue": "Open"
+                            },
+                            {
+                              "propertyName": "Case Owner",
+                              "propertyType": "Entity",
+                              "systemProperty": true,
+                              "propertyValue": {
+                                "name": "Imman",
+                                "id": "7000000000059",
+                                "type": "Agent"
+                              }
+                            },
+                            {
+                              "propertyName": "Channel",
+                              "propertyType": "Text",
+                              "systemProperty": true,
+                              "propertyValue": "Email"
+                            },
+                            {
+                              "propertyName": "Is Escalated",
+                              "propertyType": "Boolean",
+                              "systemProperty": true,
+                              "propertyValue": false
+                            }
+                          ],
+                          "eventTime": 1591182892000,
+                          "eventName": "TicketCreated",
+                          "source": "Email",
+                          "actorInfo": []
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No content"
+          },
+          "403": {
+            "description": "This errorCode value appears if the user does not have all the permissions required to access the resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "errorCode": {
+                      "type": "string",
+                      "enum": [
+                        "BAD_REQUEST",
+                        "UNAUTHORIZED",
+                        "INVALID_OAUTH",
+                        "SCOPE_MISMATCH",
+                        "OAUTH_ORG_MISMATCH",
+                        "FORBIDDEN",
+                        "LICENSE_ACCESS_LIMITED",
+                        "URL_NOT_FOUND",
+                        "METHOD_NOT_ALLOWED",
+                        "RESOURCE_SIZE_EXCEEDED",
+                        "UNSUPPORTED_MEDIA_TYPE",
+                        "INVALID_DATA",
+                        "EMPTY_PAYLOAD",
+                        "UNPROCESSABLE_ENTITY",
+                        "ONLY_LIVECHAT_USER",
+                        "DUPLICATE_CONTRACT",
+                        "INTEGRATION_ADMIN_ERROR",
+                        "THRESHOLD_EXCEEDED",
+                        "TOO_MANY_REQUESTS",
+                        "INTERNAL_SERVER_ERROR"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "errorCode",
+                    "message"
+                  ]
+                },
+                "examples": {
+                  "Forbidden Error Response": {
+                    "value": {
+                      "errorCode": "FORBIDDEN",
+                      "message": "You are not authorized to access this resource."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "This errorCode value appears if the input does not fulfil the conditions necessary for successfully executing the API.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "message": {
+                          "type": "string"
+                        },
+                        "errorCode": {
+                          "type": "string",
+                          "enum": [
+                            "BAD_REQUEST",
+                            "UNAUTHORIZED",
+                            "INVALID_OAUTH",
+                            "SCOPE_MISMATCH",
+                            "OAUTH_ORG_MISMATCH",
+                            "FORBIDDEN",
+                            "LICENSE_ACCESS_LIMITED",
+                            "URL_NOT_FOUND",
+                            "METHOD_NOT_ALLOWED",
+                            "RESOURCE_SIZE_EXCEEDED",
+                            "UNSUPPORTED_MEDIA_TYPE",
+                            "INVALID_DATA",
+                            "EMPTY_PAYLOAD",
+                            "UNPROCESSABLE_ENTITY",
+                            "ONLY_LIVECHAT_USER",
+                            "DUPLICATE_CONTRACT",
+                            "INTEGRATION_ADMIN_ERROR",
+                            "THRESHOLD_EXCEEDED",
+                            "TOO_MANY_REQUESTS",
+                            "INTERNAL_SERVER_ERROR"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "errorCode",
+                        "message"
+                      ]
+                    },
+                    {
+                      "additionalProperties": false,
+                      "allOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "message": {
+                              "type": "string"
+                            },
+                            "errorCode": {
+                              "type": "string",
+                              "enum": [
+                                "BAD_REQUEST",
+                                "UNAUTHORIZED",
+                                "INVALID_OAUTH",
+                                "SCOPE_MISMATCH",
+                                "OAUTH_ORG_MISMATCH",
+                                "FORBIDDEN",
+                                "LICENSE_ACCESS_LIMITED",
+                                "URL_NOT_FOUND",
+                                "METHOD_NOT_ALLOWED",
+                                "RESOURCE_SIZE_EXCEEDED",
+                                "UNSUPPORTED_MEDIA_TYPE",
+                                "INVALID_DATA",
+                                "EMPTY_PAYLOAD",
+                                "UNPROCESSABLE_ENTITY",
+                                "ONLY_LIVECHAT_USER",
+                                "DUPLICATE_CONTRACT",
+                                "INTEGRATION_ADMIN_ERROR",
+                                "THRESHOLD_EXCEEDED",
+                                "TOO_MANY_REQUESTS",
+                                "INTERNAL_SERVER_ERROR"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "errorCode",
+                            "message"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "errors": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "fieldName": {
+                                    "type": "string"
+                                  },
+                                  "errorType": {
+                                    "type": "string",
+                                    "enum": [
+                                      "invalid",
+                                      "duplicate",
+                                      "missing"
+                                    ]
+                                  },
+                                  "errorMessage": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "errorMessage",
+                                  "errorType",
+                                  "fieldName"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "errors"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "Desk.tickets.READ"
+            ]
+          }
+        ],
+        "x-audience": [
+          "external-public"
+        ]
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "orgId": {
+        "name": "orgId",
+        "in": "query",
+        "description": "Unique ID of the organization",
+        "required": true,
+        "style": "form",
+        "explode": true,
+        "schema": {
+          "type": "string",
+          "format": "int32",
+          "pattern": "([0-9]+)",
+          "x-custom-parameters-attributes": {}
+        }
+      }
+    },
+    "schemas": {
+      "authorWithName": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 100,
+            "minLength": 0
+          },
+          "id": {
+            "type": [
+              "string",
+              "null",
+              "integer"
+            ],
+            "format": "int64",
+            "pattern": "([0-9]+)"
+          },
+          "type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "Agent",
+              "Contact",
+              "DirectAssignment",
+              "RoundRobinAssignment",
+              "NotificationRule",
+              "SLA",
+              "Workflow",
+              "Macro",
+              "Supervise",
+              "Blueprint",
+              "ZIA",
+              "System"
+            ],
+            "maxLength": 100,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "type"
+        ]
+      },
+      "schemas-authorWithName": {
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "type": [
+              "null",
+              "object"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 100,
+                "minLength": 0
+              },
+              "id": {
+                "type": [
+                  "string",
+                  "null",
+                  "integer"
+                ],
+                "format": "int64",
+                "pattern": "([0-9]+)"
+              },
+              "type": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  "Agent",
+                  "Contact",
+                  "DirectAssignment",
+                  "RoundRobinAssignment",
+                  "NotificationRule",
+                  "SLA",
+                  "Workflow",
+                  "Macro",
+                  "Supervise",
+                  "Blueprint",
+                  "ZIA",
+                  "System"
+                ],
+                "maxLength": 100,
+                "minLength": 0
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "type"
+            ]
+          },
+          {
+            "type": [
+              "null",
+              "object"
+            ],
+            "properties": {
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 100,
+                "minLength": 0
+              },
+              "id": {
+                "type": [
+                  "string",
+                  "null",
+                  "integer"
+                ],
+                "format": "int64",
+                "pattern": "([0-9]+)"
+              },
+              "type": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  "Agent",
+                  "Contact",
+                  "DirectAssignment",
+                  "RoundRobinAssignment",
+                  "NotificationRule",
+                  "SLA",
+                  "Workflow",
+                  "Macro",
+                  "Supervise",
+                  "Blueprint",
+                  "ZIA",
+                  "System"
+                ],
+                "maxLength": 100,
+                "minLength": 0
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "type"
+            ]
+          }
+        ]
+      },
+      "singleCaseHistoryRespns": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "actor": {
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "type": [
+                  "null",
+                  "object"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 100,
+                    "minLength": 0
+                  },
+                  "id": {
+                    "type": [
+                      "string",
+                      "null",
+                      "integer"
+                    ],
+                    "format": "int64",
+                    "pattern": "([0-9]+)"
+                  },
+                  "type": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "Agent",
+                      "Contact",
+                      "DirectAssignment",
+                      "RoundRobinAssignment",
+                      "NotificationRule",
+                      "SLA",
+                      "Workflow",
+                      "Macro",
+                      "Supervise",
+                      "Blueprint",
+                      "ZIA",
+                      "System"
+                    ],
+                    "maxLength": 100,
+                    "minLength": 0
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "type"
+                ]
+              },
+              {
+                "type": [
+                  "null",
+                  "object"
+                ],
+                "properties": {
+                  "name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 100,
+                    "minLength": 0
+                  },
+                  "id": {
+                    "type": [
+                      "string",
+                      "null",
+                      "integer"
+                    ],
+                    "format": "int64",
+                    "pattern": "([0-9]+)"
+                  },
+                  "type": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "Agent",
+                      "Contact",
+                      "DirectAssignment",
+                      "RoundRobinAssignment",
+                      "NotificationRule",
+                      "SLA",
+                      "Workflow",
+                      "Macro",
+                      "Supervise",
+                      "Blueprint",
+                      "ZIA",
+                      "System"
+                    ],
+                    "maxLength": 100,
+                    "minLength": 0
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "type"
+                ]
+              }
+            ]
+          },
+          "eventInfo": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": [
+                "null",
+                "object"
+              ],
+              "additionalProperties": false,
+              "maxProperties": 4,
+              "minProperties": 4,
+              "properties": {
+                "propertyName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 100,
+                  "minLength": 0
+                },
+                "propertyType": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Text",
+                    "TextList",
+                    "Enum",
+                    "Boolean",
+                    "Numeric",
+                    "Duration",
+                    "Date",
+                    "DateTime",
+                    "Entity",
+                    "EntityList",
+                    "PropertyGroup",
+                    "PropertyGroupList",
+                    "ValueTransition"
+                  ],
+                  "maxLength": 100,
+                  "minLength": 0
+                },
+                "systemProperty": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "propertyValue": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 100,
+                  "minLength": 0
+                }
+              },
+              "required": [
+                "propertyName",
+                "propertyType",
+                "propertyValue",
+                "systemProperty"
+              ]
+            },
+            "uniqueItems": false
+          },
+          "eventTime": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 100,
+            "minLength": 0,
+            "pattern": "(((19|20)\\d\\d)[-/.]{1}(0?[1-9]|1[012])[-/.]{1}(0?[1-9]|[12][0-9]|3[01])(T)([01]?[0-9]|2[0-3]):[0-5]?[0-9]:[0-5]?[0-9]([/.][\\d]{0,3})?(Z))"
+          },
+          "eventName": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "TicketCreated",
+              "TicketUpdated",
+              "TicketDeleted",
+              "TicketRestored",
+              "TicketCloned",
+              "TicketMergedMaster",
+              "TicketMergedChild",
+              "TicketSplitParent",
+              "TicketSplitChild",
+              "TicketArchived",
+              "TicketEscalated",
+              "TicketShared",
+              "TicketShareModeUpdated",
+              "TicketShareRevoked",
+              "ThreadAdded",
+              "ThreadDeleted",
+              "ThreadResent",
+              "CommentAdded",
+              "CommentEdited",
+              "CommentDeleted",
+              "ApprovalSent",
+              "ApprovalApproved",
+              "ApprovalRejected",
+              "FollowersAdded",
+              "FollowersRemoved",
+              "TagsAdded",
+              "TagsRemoved",
+              "AttachmentAdded",
+              "AttachmentUpdated",
+              "AttachmentDeleted",
+              "AttachmentRestored",
+              "AttachmentDeletedRB",
+              "TimeEntryAdded",
+              "TimeEntryUpdated",
+              "TimeEntryDeleted",
+              "TimeEntryRestored",
+              "SecondaryContactsAdded",
+              "SecondaryContactsUpdated",
+              "OvershotDueTime",
+              "BlueprintApplied",
+              "BlueprintRevoked",
+              "BlueprintTransitionPerformed",
+              "BlueprintStateMoved",
+              "CustomFunctionExecuted",
+              "WorkflowActionFailed",
+              "NotificationSent",
+              "CallAdded",
+              "CallUpdated",
+              "CallDeleted",
+              "CallRestored",
+              "CallCommentAdded",
+              "CallCommentEdited",
+              "CallCommentDeleted",
+              "CallTimeEntryAdded",
+              "CallTimeEntryUpdated",
+              "CallTimeEntryDeleted",
+              "CallTimeEntryRestored",
+              "EventAdded",
+              "EventUpdated",
+              "EventDeleted",
+              "EventRestored",
+              "EventCommentAdded",
+              "EventCommentEdited",
+              "EventCommentDeleted",
+              "EventTimeEntryAdded",
+              "EventTimeEntryUpdated",
+              "EventTimeEntryDeleted",
+              "EventTimeEntryRestored",
+              "TaskAdded",
+              "TaskUpdated",
+              "TaskDeleted",
+              "TaskRestored",
+              "TaskCommentAdded",
+              "TaskCommentEdited",
+              "TaskCommentDeleted",
+              "TaskTimeEntryAdded",
+              "TaskTimeEntryUpdated",
+              "TaskTimeEntryDeleted",
+              "TaskTimeEntryRestored",
+              "BugCreated",
+              "BugLinked",
+              "BugDelinked",
+              "LanguageDetection",
+              "InvoiceCreated",
+              "EstimateCreated",
+              "SalesOrderCreated"
+            ],
+            "maxLength": 100,
+            "minLength": 0
+          },
+          "source": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "Email",
+              "Chat",
+              "OfflineChat",
+              "Helpcenter",
+              "Forum",
+              "Twitter",
+              "Facebook",
+              "Instagram",
+              "FeedbackWidget",
+              "WebForm",
+              "CustomChannel",
+              "Import",
+              "IncomingResponse",
+              "CustomerRating",
+              "Setting",
+              "LicenseDowngrade",
+              "ZohoBugTracker",
+              "Jira",
+              "ZohoBooks",
+              "ZohoInvoice",
+              "ZohoInventory",
+              null
+            ],
+            "maxLength": 100,
+            "minLength": 0
+          },
+          "actorInfo": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": [
+                "null",
+                "object"
+              ],
+              "additionalProperties": false,
+              "maxProperties": 4,
+              "minProperties": 4,
+              "properties": {
+                "propertyName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 100,
+                  "minLength": 0
+                },
+                "propertyType": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Text",
+                    "TextList",
+                    "Enum",
+                    "Boolean",
+                    "Numeric",
+                    "Duration",
+                    "Date",
+                    "DateTime",
+                    "Entity",
+                    "EntityList",
+                    "PropertyGroup",
+                    "PropertyGroupList",
+                    "ValueTransition"
+                  ],
+                  "maxLength": 100,
+                  "minLength": 0
+                },
+                "systemProperty": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "propertyValue": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 100,
+                  "minLength": 0
+                }
+              },
+              "required": [
+                "propertyName",
+                "propertyType",
+                "propertyValue",
+                "systemProperty"
+              ]
+            },
+            "uniqueItems": false
+          }
+        },
+        "required": [
+          "actor",
+          "actorInfo",
+          "eventInfo",
+          "eventName",
+          "eventTime",
+          "source"
+        ]
+      },
+      "newTicketHistoryArray": {
+        "type": [
+          "null",
+          "array"
+        ],
+        "items": {
+          "type": [
+            "null",
+            "object"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "actor": {
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "type": [
+                    "null",
+                    "object"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "name": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 100,
+                      "minLength": 0
+                    },
+                    "id": {
+                      "type": [
+                        "string",
+                        "null",
+                        "integer"
+                      ],
+                      "format": "int64",
+                      "pattern": "([0-9]+)"
+                    },
+                    "type": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "enum": [
+                        "Agent",
+                        "Contact",
+                        "DirectAssignment",
+                        "RoundRobinAssignment",
+                        "NotificationRule",
+                        "SLA",
+                        "Workflow",
+                        "Macro",
+                        "Supervise",
+                        "Blueprint",
+                        "ZIA",
+                        "System"
+                      ],
+                      "maxLength": 100,
+                      "minLength": 0
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "type"
+                  ]
+                },
+                {
+                  "type": [
+                    "null",
+                    "object"
+                  ],
+                  "properties": {
+                    "name": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 100,
+                      "minLength": 0
+                    },
+                    "id": {
+                      "type": [
+                        "string",
+                        "null",
+                        "integer"
+                      ],
+                      "format": "int64",
+                      "pattern": "([0-9]+)"
+                    },
+                    "type": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "enum": [
+                        "Agent",
+                        "Contact",
+                        "DirectAssignment",
+                        "RoundRobinAssignment",
+                        "NotificationRule",
+                        "SLA",
+                        "Workflow",
+                        "Macro",
+                        "Supervise",
+                        "Blueprint",
+                        "ZIA",
+                        "System"
+                      ],
+                      "maxLength": 100,
+                      "minLength": 0
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "type"
+                  ]
+                }
+              ]
+            },
+            "eventInfo": {
+              "type": [
+                "null",
+                "array"
+              ],
+              "items": {
+                "type": [
+                  "null",
+                  "object"
+                ],
+                "additionalProperties": false,
+                "maxProperties": 4,
+                "minProperties": 4,
+                "properties": {
+                  "propertyName": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 100,
+                    "minLength": 0
+                  },
+                  "propertyType": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "Text",
+                      "TextList",
+                      "Enum",
+                      "Boolean",
+                      "Numeric",
+                      "Duration",
+                      "Date",
+                      "DateTime",
+                      "Entity",
+                      "EntityList",
+                      "PropertyGroup",
+                      "PropertyGroupList",
+                      "ValueTransition"
+                    ],
+                    "maxLength": 100,
+                    "minLength": 0
+                  },
+                  "systemProperty": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "propertyValue": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 100,
+                    "minLength": 0
+                  }
+                },
+                "required": [
+                  "propertyName",
+                  "propertyType",
+                  "propertyValue",
+                  "systemProperty"
+                ]
+              },
+              "uniqueItems": false
+            },
+            "eventTime": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 100,
+              "minLength": 0,
+              "pattern": "(((19|20)\\d\\d)[-/.]{1}(0?[1-9]|1[012])[-/.]{1}(0?[1-9]|[12][0-9]|3[01])(T)([01]?[0-9]|2[0-3]):[0-5]?[0-9]:[0-5]?[0-9]([/.][\\d]{0,3})?(Z))"
+            },
+            "eventName": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "TicketCreated",
+                "TicketUpdated",
+                "TicketDeleted",
+                "TicketRestored",
+                "TicketCloned",
+                "TicketMergedMaster",
+                "TicketMergedChild",
+                "TicketSplitParent",
+                "TicketSplitChild",
+                "TicketArchived",
+                "TicketEscalated",
+                "TicketShared",
+                "TicketShareModeUpdated",
+                "TicketShareRevoked",
+                "ThreadAdded",
+                "ThreadDeleted",
+                "ThreadResent",
+                "CommentAdded",
+                "CommentEdited",
+                "CommentDeleted",
+                "ApprovalSent",
+                "ApprovalApproved",
+                "ApprovalRejected",
+                "FollowersAdded",
+                "FollowersRemoved",
+                "TagsAdded",
+                "TagsRemoved",
+                "AttachmentAdded",
+                "AttachmentUpdated",
+                "AttachmentDeleted",
+                "AttachmentRestored",
+                "AttachmentDeletedRB",
+                "TimeEntryAdded",
+                "TimeEntryUpdated",
+                "TimeEntryDeleted",
+                "TimeEntryRestored",
+                "SecondaryContactsAdded",
+                "SecondaryContactsUpdated",
+                "OvershotDueTime",
+                "BlueprintApplied",
+                "BlueprintRevoked",
+                "BlueprintTransitionPerformed",
+                "BlueprintStateMoved",
+                "CustomFunctionExecuted",
+                "WorkflowActionFailed",
+                "NotificationSent",
+                "CallAdded",
+                "CallUpdated",
+                "CallDeleted",
+                "CallRestored",
+                "CallCommentAdded",
+                "CallCommentEdited",
+                "CallCommentDeleted",
+                "CallTimeEntryAdded",
+                "CallTimeEntryUpdated",
+                "CallTimeEntryDeleted",
+                "CallTimeEntryRestored",
+                "EventAdded",
+                "EventUpdated",
+                "EventDeleted",
+                "EventRestored",
+                "EventCommentAdded",
+                "EventCommentEdited",
+                "EventCommentDeleted",
+                "EventTimeEntryAdded",
+                "EventTimeEntryUpdated",
+                "EventTimeEntryDeleted",
+                "EventTimeEntryRestored",
+                "TaskAdded",
+                "TaskUpdated",
+                "TaskDeleted",
+                "TaskRestored",
+                "TaskCommentAdded",
+                "TaskCommentEdited",
+                "TaskCommentDeleted",
+                "TaskTimeEntryAdded",
+                "TaskTimeEntryUpdated",
+                "TaskTimeEntryDeleted",
+                "TaskTimeEntryRestored",
+                "BugCreated",
+                "BugLinked",
+                "BugDelinked",
+                "LanguageDetection",
+                "InvoiceCreated",
+                "EstimateCreated",
+                "SalesOrderCreated"
+              ],
+              "maxLength": 100,
+              "minLength": 0
+            },
+            "source": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "Email",
+                "Chat",
+                "OfflineChat",
+                "Helpcenter",
+                "Forum",
+                "Twitter",
+                "Facebook",
+                "Instagram",
+                "FeedbackWidget",
+                "WebForm",
+                "CustomChannel",
+                "Import",
+                "IncomingResponse",
+                "CustomerRating",
+                "Setting",
+                "LicenseDowngrade",
+                "ZohoBugTracker",
+                "Jira",
+                "ZohoBooks",
+                "ZohoInvoice",
+                "ZohoInventory",
+                null
+              ],
+              "maxLength": 100,
+              "minLength": 0
+            },
+            "actorInfo": {
+              "type": [
+                "null",
+                "array"
+              ],
+              "items": {
+                "type": [
+                  "null",
+                  "object"
+                ],
+                "additionalProperties": false,
+                "maxProperties": 4,
+                "minProperties": 4,
+                "properties": {
+                  "propertyName": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 100,
+                    "minLength": 0
+                  },
+                  "propertyType": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "Text",
+                      "TextList",
+                      "Enum",
+                      "Boolean",
+                      "Numeric",
+                      "Duration",
+                      "Date",
+                      "DateTime",
+                      "Entity",
+                      "EntityList",
+                      "PropertyGroup",
+                      "PropertyGroupList",
+                      "ValueTransition"
+                    ],
+                    "maxLength": 100,
+                    "minLength": 0
+                  },
+                  "systemProperty": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "propertyValue": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 100,
+                    "minLength": 0
+                  }
+                },
+                "required": [
+                  "propertyName",
+                  "propertyType",
+                  "propertyValue",
+                  "systemProperty"
+                ]
+              },
+              "uniqueItems": false
+            }
+          },
+          "required": [
+            "actor",
+            "actorInfo",
+            "eventInfo",
+            "eventName",
+            "eventTime",
+            "source"
+          ]
+        }
+      },
+      "errorJson": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "errorCode": {
+            "type": "string",
+            "enum": [
+              "BAD_REQUEST",
+              "UNAUTHORIZED",
+              "INVALID_OAUTH",
+              "SCOPE_MISMATCH",
+              "OAUTH_ORG_MISMATCH",
+              "FORBIDDEN",
+              "LICENSE_ACCESS_LIMITED",
+              "URL_NOT_FOUND",
+              "METHOD_NOT_ALLOWED",
+              "RESOURCE_SIZE_EXCEEDED",
+              "UNSUPPORTED_MEDIA_TYPE",
+              "INVALID_DATA",
+              "EMPTY_PAYLOAD",
+              "UNPROCESSABLE_ENTITY",
+              "ONLY_LIVECHAT_USER",
+              "DUPLICATE_CONTRACT",
+              "INTEGRATION_ADMIN_ERROR",
+              "THRESHOLD_EXCEEDED",
+              "TOO_MANY_REQUESTS",
+              "INTERNAL_SERVER_ERROR"
+            ]
+          }
+        },
+        "required": [
+          "errorCode",
+          "message"
+        ]
+      },
+      "errorDetailArr": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "fieldName": {
+              "type": "string"
+            },
+            "errorType": {
+              "type": "string",
+              "enum": [
+                "invalid",
+                "duplicate",
+                "missing"
+              ]
+            },
+            "errorMessage": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "errorMessage",
+            "errorType",
+            "fieldName"
+          ]
+        }
+      }
+    },
+    "responses": {
+      "newTicketHistoryRespns": {
+        "description": "newTicketHistoryRespns template definitions",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": [
+                "null",
+                "object"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "data": {
+                  "type": [
+                    "null",
+                    "array"
+                  ],
+                  "items": {
+                    "type": [
+                      "null",
+                      "object"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "actor": {
+                        "additionalProperties": false,
+                        "allOf": [
+                          {
+                            "type": [
+                              "null",
+                              "object"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                              "name": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "maxLength": 100,
+                                "minLength": 0
+                              },
+                              "id": {
+                                "type": [
+                                  "string",
+                                  "null",
+                                  "integer"
+                                ],
+                                "format": "int64",
+                                "pattern": "([0-9]+)"
+                              },
+                              "type": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "enum": [
+                                  "Agent",
+                                  "Contact",
+                                  "DirectAssignment",
+                                  "RoundRobinAssignment",
+                                  "NotificationRule",
+                                  "SLA",
+                                  "Workflow",
+                                  "Macro",
+                                  "Supervise",
+                                  "Blueprint",
+                                  "ZIA",
+                                  "System"
+                                ],
+                                "maxLength": 100,
+                                "minLength": 0
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name",
+                              "type"
+                            ]
+                          },
+                          {
+                            "type": [
+                              "null",
+                              "object"
+                            ],
+                            "properties": {
+                              "name": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "maxLength": 100,
+                                "minLength": 0
+                              },
+                              "id": {
+                                "type": [
+                                  "string",
+                                  "null",
+                                  "integer"
+                                ],
+                                "format": "int64",
+                                "pattern": "([0-9]+)"
+                              },
+                              "type": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "enum": [
+                                  "Agent",
+                                  "Contact",
+                                  "DirectAssignment",
+                                  "RoundRobinAssignment",
+                                  "NotificationRule",
+                                  "SLA",
+                                  "Workflow",
+                                  "Macro",
+                                  "Supervise",
+                                  "Blueprint",
+                                  "ZIA",
+                                  "System"
+                                ],
+                                "maxLength": 100,
+                                "minLength": 0
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name",
+                              "type"
+                            ]
+                          }
+                        ]
+                      },
+                      "eventInfo": {
+                        "type": [
+                          "null",
+                          "array"
+                        ],
+                        "items": {
+                          "type": [
+                            "null",
+                            "object"
+                          ],
+                          "additionalProperties": false,
+                          "maxProperties": 4,
+                          "minProperties": 4,
+                          "properties": {
+                            "propertyName": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 100,
+                              "minLength": 0
+                            },
+                            "propertyType": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "enum": [
+                                "Text",
+                                "TextList",
+                                "Enum",
+                                "Boolean",
+                                "Numeric",
+                                "Duration",
+                                "Date",
+                                "DateTime",
+                                "Entity",
+                                "EntityList",
+                                "PropertyGroup",
+                                "PropertyGroupList",
+                                "ValueTransition"
+                              ],
+                              "maxLength": 100,
+                              "minLength": 0
+                            },
+                            "systemProperty": {
+                              "type": [
+                                "boolean",
+                                "null"
+                              ]
+                            },
+                            "propertyValue": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 100,
+                              "minLength": 0
+                            }
+                          },
+                          "required": [
+                            "propertyName",
+                            "propertyType",
+                            "propertyValue",
+                            "systemProperty"
+                          ]
+                        },
+                        "uniqueItems": false
+                      },
+                      "eventTime": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "maxLength": 100,
+                        "minLength": 0,
+                        "pattern": "(((19|20)\\d\\d)[-/.]{1}(0?[1-9]|1[012])[-/.]{1}(0?[1-9]|[12][0-9]|3[01])(T)([01]?[0-9]|2[0-3]):[0-5]?[0-9]:[0-5]?[0-9]([/.][\\d]{0,3})?(Z))"
+                      },
+                      "eventName": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "enum": [
+                          "TicketCreated",
+                          "TicketUpdated",
+                          "TicketDeleted",
+                          "TicketRestored",
+                          "TicketCloned",
+                          "TicketMergedMaster",
+                          "TicketMergedChild",
+                          "TicketSplitParent",
+                          "TicketSplitChild",
+                          "TicketArchived",
+                          "TicketEscalated",
+                          "TicketShared",
+                          "TicketShareModeUpdated",
+                          "TicketShareRevoked",
+                          "ThreadAdded",
+                          "ThreadDeleted",
+                          "ThreadResent",
+                          "CommentAdded",
+                          "CommentEdited",
+                          "CommentDeleted",
+                          "ApprovalSent",
+                          "ApprovalApproved",
+                          "ApprovalRejected",
+                          "FollowersAdded",
+                          "FollowersRemoved",
+                          "TagsAdded",
+                          "TagsRemoved",
+                          "AttachmentAdded",
+                          "AttachmentUpdated",
+                          "AttachmentDeleted",
+                          "AttachmentRestored",
+                          "AttachmentDeletedRB",
+                          "TimeEntryAdded",
+                          "TimeEntryUpdated",
+                          "TimeEntryDeleted",
+                          "TimeEntryRestored",
+                          "SecondaryContactsAdded",
+                          "SecondaryContactsUpdated",
+                          "OvershotDueTime",
+                          "BlueprintApplied",
+                          "BlueprintRevoked",
+                          "BlueprintTransitionPerformed",
+                          "BlueprintStateMoved",
+                          "CustomFunctionExecuted",
+                          "WorkflowActionFailed",
+                          "NotificationSent",
+                          "CallAdded",
+                          "CallUpdated",
+                          "CallDeleted",
+                          "CallRestored",
+                          "CallCommentAdded",
+                          "CallCommentEdited",
+                          "CallCommentDeleted",
+                          "CallTimeEntryAdded",
+                          "CallTimeEntryUpdated",
+                          "CallTimeEntryDeleted",
+                          "CallTimeEntryRestored",
+                          "EventAdded",
+                          "EventUpdated",
+                          "EventDeleted",
+                          "EventRestored",
+                          "EventCommentAdded",
+                          "EventCommentEdited",
+                          "EventCommentDeleted",
+                          "EventTimeEntryAdded",
+                          "EventTimeEntryUpdated",
+                          "EventTimeEntryDeleted",
+                          "EventTimeEntryRestored",
+                          "TaskAdded",
+                          "TaskUpdated",
+                          "TaskDeleted",
+                          "TaskRestored",
+                          "TaskCommentAdded",
+                          "TaskCommentEdited",
+                          "TaskCommentDeleted",
+                          "TaskTimeEntryAdded",
+                          "TaskTimeEntryUpdated",
+                          "TaskTimeEntryDeleted",
+                          "TaskTimeEntryRestored",
+                          "BugCreated",
+                          "BugLinked",
+                          "BugDelinked",
+                          "LanguageDetection",
+                          "InvoiceCreated",
+                          "EstimateCreated",
+                          "SalesOrderCreated"
+                        ],
+                        "maxLength": 100,
+                        "minLength": 0
+                      },
+                      "source": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "enum": [
+                          "Email",
+                          "Chat",
+                          "OfflineChat",
+                          "Helpcenter",
+                          "Forum",
+                          "Twitter",
+                          "Facebook",
+                          "Instagram",
+                          "FeedbackWidget",
+                          "WebForm",
+                          "CustomChannel",
+                          "Import",
+                          "IncomingResponse",
+                          "CustomerRating",
+                          "Setting",
+                          "LicenseDowngrade",
+                          "ZohoBugTracker",
+                          "Jira",
+                          "ZohoBooks",
+                          "ZohoInvoice",
+                          "ZohoInventory",
+                          null
+                        ],
+                        "maxLength": 100,
+                        "minLength": 0
+                      },
+                      "actorInfo": {
+                        "type": [
+                          "null",
+                          "array"
+                        ],
+                        "items": {
+                          "type": [
+                            "null",
+                            "object"
+                          ],
+                          "additionalProperties": false,
+                          "maxProperties": 4,
+                          "minProperties": 4,
+                          "properties": {
+                            "propertyName": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 100,
+                              "minLength": 0
+                            },
+                            "propertyType": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "enum": [
+                                "Text",
+                                "TextList",
+                                "Enum",
+                                "Boolean",
+                                "Numeric",
+                                "Duration",
+                                "Date",
+                                "DateTime",
+                                "Entity",
+                                "EntityList",
+                                "PropertyGroup",
+                                "PropertyGroupList",
+                                "ValueTransition"
+                              ],
+                              "maxLength": 100,
+                              "minLength": 0
+                            },
+                            "systemProperty": {
+                              "type": [
+                                "boolean",
+                                "null"
+                              ]
+                            },
+                            "propertyValue": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 100,
+                              "minLength": 0
+                            }
+                          },
+                          "required": [
+                            "propertyName",
+                            "propertyType",
+                            "propertyValue",
+                            "systemProperty"
+                          ]
+                        },
+                        "uniqueItems": false
+                      }
+                    },
+                    "required": [
+                      "actor",
+                      "actorInfo",
+                      "eventInfo",
+                      "eventName",
+                      "eventTime",
+                      "source"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "data"
+              ]
+            },
+            "examples": {
+              "Valid responses Definitions": {
+                "value": {
+                  "data": [
+                    {
+                      "actor": {
+                        "name": "Aadavan",
+                        "id": "7000000025001",
+                        "type": "Contact"
+                      },
+                      "eventInfo": [
+                        {
+                          "propertyName": "Department",
+                          "propertyType": "Entity",
+                          "systemProperty": true,
+                          "propertyValue": {
+                            "name": "Zylker Primary",
+                            "id": "7000000013224",
+                            "type": "Department"
+                          }
+                        },
+                        {
+                          "propertyName": "Account Name",
+                          "propertyType": "Text",
+                          "systemProperty": true,
+                          "propertyValue": "Primary Account"
+                        },
+                        {
+                          "propertyName": "Contact Name",
+                          "propertyType": "Text",
+                          "systemProperty": true,
+                          "propertyValue": "Aadavan"
+                        },
+                        {
+                          "propertyName": "Email",
+                          "propertyType": "Text",
+                          "systemProperty": true,
+                          "propertyValue": "aathavan@zylker.com"
+                        },
+                        {
+                          "propertyName": "Subject",
+                          "propertyType": "Text",
+                          "systemProperty": true,
+                          "propertyValue": "Ticket Subject"
+                        },
+                        {
+                          "propertyName": "Description",
+                          "propertyType": "Text",
+                          "systemProperty": true,
+                          "propertyValue": "<div>Description.<br /></div>"
+                        },
+                        {
+                          "propertyName": "Status",
+                          "propertyType": "Text",
+                          "systemProperty": true,
+                          "propertyValue": "Open"
+                        },
+                        {
+                          "propertyName": "Case Owner",
+                          "propertyType": "Entity",
+                          "systemProperty": true,
+                          "propertyValue": {
+                            "name": "Imman",
+                            "id": "7000000000059",
+                            "type": "Agent"
+                          }
+                        },
+                        {
+                          "propertyName": "Channel",
+                          "propertyType": "Text",
+                          "systemProperty": true,
+                          "propertyValue": "Email"
+                        },
+                        {
+                          "propertyName": "Is Escalated",
+                          "propertyType": "Boolean",
+                          "systemProperty": true,
+                          "propertyValue": false
+                        }
+                      ],
+                      "eventTime": 1591182892000,
+                      "eventName": "TicketCreated",
+                      "source": "Email",
+                      "actorInfo": []
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "emptyResponse": {
+        "description": "No content"
+      },
+      "forbiddenErrorResponse": {
+        "description": "This errorCode value appears if the user does not have all the permissions required to access the resource.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "message": {
+                  "type": "string"
+                },
+                "errorCode": {
+                  "type": "string",
+                  "enum": [
+                    "BAD_REQUEST",
+                    "UNAUTHORIZED",
+                    "INVALID_OAUTH",
+                    "SCOPE_MISMATCH",
+                    "OAUTH_ORG_MISMATCH",
+                    "FORBIDDEN",
+                    "LICENSE_ACCESS_LIMITED",
+                    "URL_NOT_FOUND",
+                    "METHOD_NOT_ALLOWED",
+                    "RESOURCE_SIZE_EXCEEDED",
+                    "UNSUPPORTED_MEDIA_TYPE",
+                    "INVALID_DATA",
+                    "EMPTY_PAYLOAD",
+                    "UNPROCESSABLE_ENTITY",
+                    "ONLY_LIVECHAT_USER",
+                    "DUPLICATE_CONTRACT",
+                    "INTEGRATION_ADMIN_ERROR",
+                    "THRESHOLD_EXCEEDED",
+                    "TOO_MANY_REQUESTS",
+                    "INTERNAL_SERVER_ERROR"
+                  ]
+                }
+              },
+              "required": [
+                "errorCode",
+                "message"
+              ]
+            },
+            "examples": {
+              "Forbidden Error Response": {
+                "value": {
+                  "errorCode": "FORBIDDEN",
+                  "message": "You are not authorized to access this resource."
+                }
+              }
+            }
+          }
+        }
+      },
+      "multipleUnprocessEntityResponse": {
+        "description": "This errorCode value appears if the input does not fulfil the conditions necessary for successfully executing the API.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "errorCode": {
+                      "type": "string",
+                      "enum": [
+                        "BAD_REQUEST",
+                        "UNAUTHORIZED",
+                        "INVALID_OAUTH",
+                        "SCOPE_MISMATCH",
+                        "OAUTH_ORG_MISMATCH",
+                        "FORBIDDEN",
+                        "LICENSE_ACCESS_LIMITED",
+                        "URL_NOT_FOUND",
+                        "METHOD_NOT_ALLOWED",
+                        "RESOURCE_SIZE_EXCEEDED",
+                        "UNSUPPORTED_MEDIA_TYPE",
+                        "INVALID_DATA",
+                        "EMPTY_PAYLOAD",
+                        "UNPROCESSABLE_ENTITY",
+                        "ONLY_LIVECHAT_USER",
+                        "DUPLICATE_CONTRACT",
+                        "INTEGRATION_ADMIN_ERROR",
+                        "THRESHOLD_EXCEEDED",
+                        "TOO_MANY_REQUESTS",
+                        "INTERNAL_SERVER_ERROR"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "errorCode",
+                    "message"
+                  ]
+                },
+                {
+                  "additionalProperties": false,
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "message": {
+                          "type": "string"
+                        },
+                        "errorCode": {
+                          "type": "string",
+                          "enum": [
+                            "BAD_REQUEST",
+                            "UNAUTHORIZED",
+                            "INVALID_OAUTH",
+                            "SCOPE_MISMATCH",
+                            "OAUTH_ORG_MISMATCH",
+                            "FORBIDDEN",
+                            "LICENSE_ACCESS_LIMITED",
+                            "URL_NOT_FOUND",
+                            "METHOD_NOT_ALLOWED",
+                            "RESOURCE_SIZE_EXCEEDED",
+                            "UNSUPPORTED_MEDIA_TYPE",
+                            "INVALID_DATA",
+                            "EMPTY_PAYLOAD",
+                            "UNPROCESSABLE_ENTITY",
+                            "ONLY_LIVECHAT_USER",
+                            "DUPLICATE_CONTRACT",
+                            "INTEGRATION_ADMIN_ERROR",
+                            "THRESHOLD_EXCEEDED",
+                            "TOO_MANY_REQUESTS",
+                            "INTERNAL_SERVER_ERROR"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "errorCode",
+                        "message"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "errors": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "fieldName": {
+                                "type": "string"
+                              },
+                              "errorType": {
+                                "type": "string",
+                                "enum": [
+                                  "invalid",
+                                  "duplicate",
+                                  "missing"
+                                ]
+                              },
+                              "errorMessage": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "errorMessage",
+                              "errorType",
+                              "fieldName"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "errors"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-entity": "NewTicketHistory"
+}

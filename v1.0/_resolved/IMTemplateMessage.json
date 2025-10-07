@@ -1,0 +1,2291 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "IMTemplateMessage",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/im/cannedMessages/{id}": {
+      "get": {
+        "tags": [
+          "IMTemplateMessage"
+        ],
+        "summary": "Get a Template Message",
+        "description": "This API fetches details of a template message.",
+        "operationId": "getTemplateMessage",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "style": "simple",
+            "explode": false,
+            "schema": {
+              "type": [
+                "string",
+                "null",
+                "integer"
+              ],
+              "format": "int64",
+              "pattern": "([0-9]+)"
+            }
+          },
+          {
+            "name": "orgId",
+            "in": "query",
+            "description": "Unique ID of the organization",
+            "required": true,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "string",
+              "format": "int32",
+              "pattern": "([0-9]+)",
+              "x-custom-parameters-attributes": {}
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "getTemplateMessage template definitions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": [
+                    "null",
+                    "object"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "modifiedTime": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 100,
+                      "minLength": 0
+                    },
+                    "contactId": {
+                      "type": [
+                        "string",
+                        "null",
+                        "integer"
+                      ],
+                      "format": "int64",
+                      "pattern": "([0-9]+)"
+                    },
+                    "departmentId": {
+                      "type": [
+                        "string",
+                        "null",
+                        "integer"
+                      ],
+                      "format": "int64",
+                      "pattern": "([0-9]+)"
+                    },
+                    "title": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 65535,
+                      "minLength": 0
+                    },
+                    "message": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 65535,
+                      "minLength": 0
+                    },
+                    "type": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "enum": [
+                        "TEMPLATE"
+                      ],
+                      "maxLength": 100,
+                      "minLength": 0
+                    },
+                    "isActive": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "tags": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 100,
+                      "minLength": 0
+                    },
+                    "actor": {
+                      "type": [
+                        "null",
+                        "object"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "displayMessage": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 65535,
+                      "minLength": 0
+                    },
+                    "translations": {
+                      "type": [
+                        "null",
+                        "array"
+                      ],
+                      "items": {
+                        "type": [
+                          "null",
+                          "object"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 0,
+                      "uniqueItems": false
+                    },
+                    "id": {
+                      "type": [
+                        "string",
+                        "null",
+                        "integer"
+                      ],
+                      "format": "int64",
+                      "pattern": "([0-9]+)"
+                    },
+                    "status": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "enum": [
+                        "SUBMITTED",
+                        "FAILED",
+                        "APPROVED",
+                        "REJECTED",
+                        "PENDING"
+                      ],
+                      "maxLength": 100,
+                      "minLength": 0
+                    }
+                  },
+                  "required": [
+                    "actor",
+                    "contactId",
+                    "departmentId",
+                    "displayMessage",
+                    "id",
+                    "isActive",
+                    "message",
+                    "modifiedTime",
+                    "status",
+                    "tags",
+                    "title",
+                    "translations",
+                    "type"
+                  ]
+                },
+                "examples": {
+                  "Valid responses Definitions": {
+                    "value": {
+                      "modifiedTime": 1711085762000,
+                      "departmentId": "186543000000006907",
+                      "title": "fb marketing",
+                      "message": "Welcome to Tasty Bakery. What would you like to eat?",
+                      "type": "TEMPLATE",
+                      "isActive": true,
+                      "tags": "MARKETING",
+                      "actor": {
+                        "photoURL": "https://desk.zoho.com/api/v1/agents/186543000000190001/photo?orgId=78412359",
+                        "name": "Abhishek Aich",
+                        "id": "186543000000190001",
+                        "type": "AGENT",
+                        "email": "zykler@sales.com"
+                      },
+                      "wabaId": "102086489526176",
+                      "displayMessage": "Welcome to Tasty Bakery. What would you like to eat?",
+                      "translations": [
+                        {
+                          "displayMessage": "Welcome to Tasty Bakery. What would you like to eat?",
+                          "templateItems": {
+                            "buttons": [
+                              {
+                                "action": null,
+                                "type": "QUICK_REPLY",
+                                "message": "Cakes"
+                              },
+                              {
+                                "action": null,
+                                "type": "QUICK_REPLY",
+                                "message": "pizza"
+                              }
+                            ],
+                            "footer": {
+                              "type": "TEXT",
+                              "message": "Thank you"
+                            },
+                            "header": null
+                          },
+                          "language": "en",
+                          "id": "3942000001074177",
+                          "message": "Welcome to Tasty Bakery. What would you like to eat?",
+                          "rejectionReason": null,
+                          "status": "APPROVED"
+                        }
+                      ],
+                      "id": "3942000001074175",
+                      "status": "APPROVED"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "This errorCode value appears if the authentication token in the API request is invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "errorCode": {
+                      "type": "string",
+                      "enum": [
+                        "BAD_REQUEST",
+                        "UNAUTHORIZED",
+                        "INVALID_OAUTH",
+                        "SCOPE_MISMATCH",
+                        "OAUTH_ORG_MISMATCH",
+                        "FORBIDDEN",
+                        "LICENSE_ACCESS_LIMITED",
+                        "URL_NOT_FOUND",
+                        "METHOD_NOT_ALLOWED",
+                        "RESOURCE_SIZE_EXCEEDED",
+                        "UNSUPPORTED_MEDIA_TYPE",
+                        "INVALID_DATA",
+                        "EMPTY_PAYLOAD",
+                        "UNPROCESSABLE_ENTITY",
+                        "ONLY_LIVECHAT_USER",
+                        "DUPLICATE_CONTRACT",
+                        "INTEGRATION_ADMIN_ERROR",
+                        "THRESHOLD_EXCEEDED",
+                        "TOO_MANY_REQUESTS",
+                        "INTERNAL_SERVER_ERROR"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "errorCode",
+                    "message"
+                  ]
+                },
+                "examples": {
+                  "UnAuthenticatedErrorResponse": {
+                    "value": {
+                      "errorCode": "BAD_REQUEST",
+                      "message": "You are not authorized to perform this operation."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "This errorCode value appears if the URL provided is invalid or does not exist.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "errorCode": {
+                      "type": "string",
+                      "enum": [
+                        "BAD_REQUEST",
+                        "UNAUTHORIZED",
+                        "INVALID_OAUTH",
+                        "SCOPE_MISMATCH",
+                        "OAUTH_ORG_MISMATCH",
+                        "FORBIDDEN",
+                        "LICENSE_ACCESS_LIMITED",
+                        "URL_NOT_FOUND",
+                        "METHOD_NOT_ALLOWED",
+                        "RESOURCE_SIZE_EXCEEDED",
+                        "UNSUPPORTED_MEDIA_TYPE",
+                        "INVALID_DATA",
+                        "EMPTY_PAYLOAD",
+                        "UNPROCESSABLE_ENTITY",
+                        "ONLY_LIVECHAT_USER",
+                        "DUPLICATE_CONTRACT",
+                        "INTEGRATION_ADMIN_ERROR",
+                        "THRESHOLD_EXCEEDED",
+                        "TOO_MANY_REQUESTS",
+                        "INTERNAL_SERVER_ERROR"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "errorCode",
+                    "message"
+                  ]
+                },
+                "examples": {
+                  "Url Not Found Error Response": {
+                    "value": {
+                      "errorCode": "URL_NOT_FOUND",
+                      "message": "The URL you requested could not be found."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "This errorCode value appears if the input does not fulfil the conditions necessary for successfully executing the API.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "message": {
+                          "type": "string"
+                        },
+                        "errorCode": {
+                          "type": "string",
+                          "enum": [
+                            "BAD_REQUEST",
+                            "UNAUTHORIZED",
+                            "INVALID_OAUTH",
+                            "SCOPE_MISMATCH",
+                            "OAUTH_ORG_MISMATCH",
+                            "FORBIDDEN",
+                            "LICENSE_ACCESS_LIMITED",
+                            "URL_NOT_FOUND",
+                            "METHOD_NOT_ALLOWED",
+                            "RESOURCE_SIZE_EXCEEDED",
+                            "UNSUPPORTED_MEDIA_TYPE",
+                            "INVALID_DATA",
+                            "EMPTY_PAYLOAD",
+                            "UNPROCESSABLE_ENTITY",
+                            "ONLY_LIVECHAT_USER",
+                            "DUPLICATE_CONTRACT",
+                            "INTEGRATION_ADMIN_ERROR",
+                            "THRESHOLD_EXCEEDED",
+                            "TOO_MANY_REQUESTS",
+                            "INTERNAL_SERVER_ERROR"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "errorCode",
+                        "message"
+                      ]
+                    },
+                    {
+                      "additionalProperties": false,
+                      "allOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "message": {
+                              "type": "string"
+                            },
+                            "errorCode": {
+                              "type": "string",
+                              "enum": [
+                                "BAD_REQUEST",
+                                "UNAUTHORIZED",
+                                "INVALID_OAUTH",
+                                "SCOPE_MISMATCH",
+                                "OAUTH_ORG_MISMATCH",
+                                "FORBIDDEN",
+                                "LICENSE_ACCESS_LIMITED",
+                                "URL_NOT_FOUND",
+                                "METHOD_NOT_ALLOWED",
+                                "RESOURCE_SIZE_EXCEEDED",
+                                "UNSUPPORTED_MEDIA_TYPE",
+                                "INVALID_DATA",
+                                "EMPTY_PAYLOAD",
+                                "UNPROCESSABLE_ENTITY",
+                                "ONLY_LIVECHAT_USER",
+                                "DUPLICATE_CONTRACT",
+                                "INTEGRATION_ADMIN_ERROR",
+                                "THRESHOLD_EXCEEDED",
+                                "TOO_MANY_REQUESTS",
+                                "INTERNAL_SERVER_ERROR"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "errorCode",
+                            "message"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "errors": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "fieldName": {
+                                    "type": "string"
+                                  },
+                                  "errorType": {
+                                    "type": "string",
+                                    "enum": [
+                                      "invalid",
+                                      "duplicate",
+                                      "missing"
+                                    ]
+                                  },
+                                  "errorMessage": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "errorMessage",
+                                  "errorType",
+                                  "fieldName"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "errors"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "Desk.basic.READ",
+              "Desk.InstantMessages.READ"
+            ]
+          }
+        ],
+        "x-audience": [
+          "external-public"
+        ]
+      }
+    },
+    "/api/v1/im/cannedMessages": {
+      "get": {
+        "tags": [
+          "IMTemplateMessage"
+        ],
+        "summary": "List Template Message",
+        "description": "This API lists all sessions",
+        "operationId": "getTemplateMessages",
+        "parameters": [
+          {
+            "name": "departmentId",
+            "in": "query",
+            "description": "Department ID for which the canned messages to be fetched",
+            "required": true,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": [
+                "string",
+                "null",
+                "integer"
+              ],
+              "format": "int64",
+              "description": "Department ID for which the canned messages to be fetched",
+              "pattern": "([0-9]+)"
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "description": "Filter by MessageType. Allowed values are @TEMPLATE@",
+            "required": true,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Filter by MessageType. Allowed values are @TEMPLATE@",
+              "enum": [
+                "TEMPLATE"
+              ],
+              "maxLength": 100,
+              "minLength": 0
+            }
+          },
+          {
+            "name": "orgId",
+            "in": "query",
+            "description": "Unique ID of the organization",
+            "required": true,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "string",
+              "format": "int32",
+              "pattern": "([0-9]+)",
+              "x-custom-parameters-attributes": {}
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "getTemplateMessages template definitions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": [
+                    "null",
+                    "object"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "data": {
+                      "type": [
+                        "null",
+                        "array"
+                      ],
+                      "items": {
+                        "type": [
+                          "null",
+                          "object"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "modifiedTime": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "maxLength": 100,
+                            "minLength": 0
+                          },
+                          "contactId": {
+                            "type": [
+                              "string",
+                              "null",
+                              "integer"
+                            ],
+                            "format": "int64",
+                            "pattern": "([0-9]+)"
+                          },
+                          "departmentId": {
+                            "type": [
+                              "string",
+                              "null",
+                              "integer"
+                            ],
+                            "format": "int64",
+                            "pattern": "([0-9]+)"
+                          },
+                          "title": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "maxLength": 65535,
+                            "minLength": 0
+                          },
+                          "message": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "maxLength": 65535,
+                            "minLength": 0
+                          },
+                          "type": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "enum": [
+                              "TEMPLATE"
+                            ],
+                            "maxLength": 100,
+                            "minLength": 0
+                          },
+                          "isActive": {
+                            "type": [
+                              "boolean",
+                              "null"
+                            ]
+                          },
+                          "tags": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "maxLength": 100,
+                            "minLength": 0
+                          },
+                          "actor": {
+                            "type": [
+                              "null",
+                              "object"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "displayMessage": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "maxLength": 65535,
+                            "minLength": 0
+                          },
+                          "translations": {
+                            "type": [
+                              "null",
+                              "array"
+                            ],
+                            "items": {
+                              "type": [
+                                "null",
+                                "object"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "minItems": 0,
+                            "uniqueItems": false
+                          },
+                          "id": {
+                            "type": [
+                              "string",
+                              "null",
+                              "integer"
+                            ],
+                            "format": "int64",
+                            "pattern": "([0-9]+)"
+                          },
+                          "status": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "enum": [
+                              "SUBMITTED",
+                              "FAILED",
+                              "APPROVED",
+                              "REJECTED",
+                              "PENDING"
+                            ],
+                            "maxLength": 100,
+                            "minLength": 0
+                          }
+                        },
+                        "required": [
+                          "actor",
+                          "contactId",
+                          "departmentId",
+                          "displayMessage",
+                          "id",
+                          "isActive",
+                          "message",
+                          "modifiedTime",
+                          "status",
+                          "tags",
+                          "title",
+                          "translations",
+                          "type"
+                        ]
+                      }
+                    },
+                    "hasMore": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "hasMore"
+                  ]
+                },
+                "examples": {
+                  "Valid responses Definitions": {
+                    "value": {
+                      "data": [
+                        {
+                          "modifiedTime": 1711085762000,
+                          "departmentId": "186543000000006907",
+                          "title": "fb marketing",
+                          "message": "Welcome to Tasty Bakery. What would you like to eat?",
+                          "type": "TEMPLATE",
+                          "isActive": true,
+                          "tags": "MARKETING",
+                          "actor": {
+                            "photoURL": "https://desk.zoho.com/api/v1/agents/186543000000190001/photo?orgId=78412359",
+                            "name": "Abhishek Aich",
+                            "id": "186543000000190001",
+                            "type": "AGENT",
+                            "email": "zykler@sales.com"
+                          },
+                          "wabaId": "102086489526176",
+                          "displayMessage": "Welcome to Tasty Bakery. What would you like to eat?",
+                          "translations": [
+                            {
+                              "displayMessage": "Welcome to Tasty Bakery. What would you like to eat?",
+                              "templateItems": {
+                                "buttons": [
+                                  {
+                                    "action": null,
+                                    "type": "QUICK_REPLY",
+                                    "message": "Cakes"
+                                  },
+                                  {
+                                    "action": null,
+                                    "type": "QUICK_REPLY",
+                                    "message": "pizza"
+                                  }
+                                ],
+                                "footer": null,
+                                "header": null
+                              },
+                              "language": "en",
+                              "id": "3942000001074177",
+                              "message": "Welcome to Tasty Bakery. What would you like to eat?",
+                              "rejectionReason": null,
+                              "status": "APPROVED"
+                            }
+                          ],
+                          "id": "3942000001074175",
+                          "status": "APPROVED"
+                        },
+                        {
+                          "modifiedTime": 1711085753000,
+                          "departmentId": "186543000000006907",
+                          "title": "Rice Marketing",
+                          "message": "Hello please select our new rice items",
+                          "type": "TEMPLATE",
+                          "isActive": true,
+                          "tags": "MARKETING",
+                          "actor": {
+                            "photoURL": "https://desk.zoho.com/api/v1/agents/186543000000190001/photo?orgId=78412359",
+                            "name": "Abhishek Aich",
+                            "id": "186543000000190001",
+                            "type": "AGENT",
+                            "email": "zykler@sales.com"
+                          },
+                          "wabaId": "102086489526176",
+                          "displayMessage": "Hello please select our new rice items",
+                          "translations": [
+                            {
+                              "displayMessage": "Hello please select our new rice items",
+                              "templateItems": {
+                                "buttons": [
+                                  {
+                                    "action": null,
+                                    "type": "QUICK_REPLY",
+                                    "message": "Boiled Rice"
+                                  },
+                                  {
+                                    "action": null,
+                                    "type": "QUICK_REPLY",
+                                    "message": "Rice Cake"
+                                  },
+                                  {
+                                    "action": null,
+                                    "type": "QUICK_REPLY",
+                                    "message": "Fried Rice"
+                                  }
+                                ],
+                                "footer": null,
+                                "header": {
+                                  "attachment": null,
+                                  "type": "TEXT",
+                                  "message": "Welcome Back"
+                                }
+                              },
+                              "language": "en",
+                              "id": "3942000001423160",
+                              "message": "Hello please select our new rice items",
+                              "rejectionReason": null,
+                              "status": "APPROVED"
+                            }
+                          ],
+                          "id": "3942000001423158",
+                          "status": "APPROVED"
+                        },
+                        {
+                          "modifiedTime": 1711082873000,
+                          "departmentId": "186543000000006907",
+                          "title": "Whatsapp marketing",
+                          "message": "Welcome to Tasty Bakery. What would you like to eat?\nHere are our new products",
+                          "type": "TEMPLATE",
+                          "isActive": true,
+                          "tags": "UTILITY",
+                          "actor": {
+                            "photoURL": "https://desk.zoho.com/api/v1/agents/186543000000190001/photo?orgId=78412359",
+                            "name": "Abhishek Aich",
+                            "id": "186543000000190001",
+                            "type": "AGENT",
+                            "email": "zykler@sales.com"
+                          },
+                          "wabaId": "102086489526176",
+                          "displayMessage": "Welcome to Tasty Bakery. What would you like to eat?\nHere are our new products",
+                          "translations": [
+                            {
+                              "displayMessage": "Welcome to Tasty Bakery. What would you like to eat?\nHere are our new products",
+                              "templateItems": {
+                                "buttons": [
+                                  {
+                                    "action": null,
+                                    "type": "QUICK_REPLY",
+                                    "message": "Croissants"
+                                  },
+                                  {
+                                    "action": null,
+                                    "type": "QUICK_REPLY",
+                                    "message": "Pizza"
+                                  }
+                                ],
+                                "footer": null,
+                                "header": null
+                              },
+                              "language": "en",
+                              "id": "3942000001262607",
+                              "message": "Welcome to Tasty Bakery. What would you like to eat?\nHere are our new products",
+                              "rejectionReason": null,
+                              "status": "APPROVED"
+                            }
+                          ],
+                          "id": "3942000001262605",
+                          "status": "APPROVED"
+                        }
+                      ],
+                      "hasMore": false
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No content"
+          },
+          "422": {
+            "description": "This errorCode value appears if the input does not fulfil the conditions necessary for successfully executing the API.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "message": {
+                          "type": "string"
+                        },
+                        "errorCode": {
+                          "type": "string",
+                          "enum": [
+                            "BAD_REQUEST",
+                            "UNAUTHORIZED",
+                            "INVALID_OAUTH",
+                            "SCOPE_MISMATCH",
+                            "OAUTH_ORG_MISMATCH",
+                            "FORBIDDEN",
+                            "LICENSE_ACCESS_LIMITED",
+                            "URL_NOT_FOUND",
+                            "METHOD_NOT_ALLOWED",
+                            "RESOURCE_SIZE_EXCEEDED",
+                            "UNSUPPORTED_MEDIA_TYPE",
+                            "INVALID_DATA",
+                            "EMPTY_PAYLOAD",
+                            "UNPROCESSABLE_ENTITY",
+                            "ONLY_LIVECHAT_USER",
+                            "DUPLICATE_CONTRACT",
+                            "INTEGRATION_ADMIN_ERROR",
+                            "THRESHOLD_EXCEEDED",
+                            "TOO_MANY_REQUESTS",
+                            "INTERNAL_SERVER_ERROR"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "errorCode",
+                        "message"
+                      ]
+                    },
+                    {
+                      "additionalProperties": false,
+                      "allOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "message": {
+                              "type": "string"
+                            },
+                            "errorCode": {
+                              "type": "string",
+                              "enum": [
+                                "BAD_REQUEST",
+                                "UNAUTHORIZED",
+                                "INVALID_OAUTH",
+                                "SCOPE_MISMATCH",
+                                "OAUTH_ORG_MISMATCH",
+                                "FORBIDDEN",
+                                "LICENSE_ACCESS_LIMITED",
+                                "URL_NOT_FOUND",
+                                "METHOD_NOT_ALLOWED",
+                                "RESOURCE_SIZE_EXCEEDED",
+                                "UNSUPPORTED_MEDIA_TYPE",
+                                "INVALID_DATA",
+                                "EMPTY_PAYLOAD",
+                                "UNPROCESSABLE_ENTITY",
+                                "ONLY_LIVECHAT_USER",
+                                "DUPLICATE_CONTRACT",
+                                "INTEGRATION_ADMIN_ERROR",
+                                "THRESHOLD_EXCEEDED",
+                                "TOO_MANY_REQUESTS",
+                                "INTERNAL_SERVER_ERROR"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "errorCode",
+                            "message"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "errors": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "fieldName": {
+                                    "type": "string"
+                                  },
+                                  "errorType": {
+                                    "type": "string",
+                                    "enum": [
+                                      "invalid",
+                                      "duplicate",
+                                      "missing"
+                                    ]
+                                  },
+                                  "errorMessage": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "errorMessage",
+                                  "errorType",
+                                  "fieldName"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "errors"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "Desk.basic.READ",
+              "Desk.InstantMessages.READ"
+            ]
+          }
+        ],
+        "x-audience": [
+          "external-public"
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "getTemplateMessage": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "modifiedTime": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 100,
+            "minLength": 0
+          },
+          "contactId": {
+            "type": [
+              "string",
+              "null",
+              "integer"
+            ],
+            "format": "int64",
+            "pattern": "([0-9]+)"
+          },
+          "departmentId": {
+            "type": [
+              "string",
+              "null",
+              "integer"
+            ],
+            "format": "int64",
+            "pattern": "([0-9]+)"
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 65535,
+            "minLength": 0
+          },
+          "message": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 65535,
+            "minLength": 0
+          },
+          "type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "TEMPLATE"
+            ],
+            "maxLength": 100,
+            "minLength": 0
+          },
+          "isActive": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "tags": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 100,
+            "minLength": 0
+          },
+          "actor": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "additionalProperties": false
+          },
+          "displayMessage": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 65535,
+            "minLength": 0
+          },
+          "translations": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": [
+                "null",
+                "object"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "uniqueItems": false
+          },
+          "id": {
+            "type": [
+              "string",
+              "null",
+              "integer"
+            ],
+            "format": "int64",
+            "pattern": "([0-9]+)"
+          },
+          "status": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "SUBMITTED",
+              "FAILED",
+              "APPROVED",
+              "REJECTED",
+              "PENDING"
+            ],
+            "maxLength": 100,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "actor",
+          "contactId",
+          "departmentId",
+          "displayMessage",
+          "id",
+          "isActive",
+          "message",
+          "modifiedTime",
+          "status",
+          "tags",
+          "title",
+          "translations",
+          "type"
+        ]
+      },
+      "listofTemplateMessages": {
+        "type": [
+          "null",
+          "array"
+        ],
+        "items": {
+          "type": [
+            "null",
+            "object"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "modifiedTime": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 100,
+              "minLength": 0
+            },
+            "contactId": {
+              "type": [
+                "string",
+                "null",
+                "integer"
+              ],
+              "format": "int64",
+              "pattern": "([0-9]+)"
+            },
+            "departmentId": {
+              "type": [
+                "string",
+                "null",
+                "integer"
+              ],
+              "format": "int64",
+              "pattern": "([0-9]+)"
+            },
+            "title": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 65535,
+              "minLength": 0
+            },
+            "message": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 65535,
+              "minLength": 0
+            },
+            "type": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "TEMPLATE"
+              ],
+              "maxLength": 100,
+              "minLength": 0
+            },
+            "isActive": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "tags": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 100,
+              "minLength": 0
+            },
+            "actor": {
+              "type": [
+                "null",
+                "object"
+              ],
+              "additionalProperties": false
+            },
+            "displayMessage": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 65535,
+              "minLength": 0
+            },
+            "translations": {
+              "type": [
+                "null",
+                "array"
+              ],
+              "items": {
+                "type": [
+                  "null",
+                  "object"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 0,
+              "uniqueItems": false
+            },
+            "id": {
+              "type": [
+                "string",
+                "null",
+                "integer"
+              ],
+              "format": "int64",
+              "pattern": "([0-9]+)"
+            },
+            "status": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "SUBMITTED",
+                "FAILED",
+                "APPROVED",
+                "REJECTED",
+                "PENDING"
+              ],
+              "maxLength": 100,
+              "minLength": 0
+            }
+          },
+          "required": [
+            "actor",
+            "contactId",
+            "departmentId",
+            "displayMessage",
+            "id",
+            "isActive",
+            "message",
+            "modifiedTime",
+            "status",
+            "tags",
+            "title",
+            "translations",
+            "type"
+          ]
+        }
+      },
+      "errorJson": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "errorCode": {
+            "type": "string",
+            "enum": [
+              "BAD_REQUEST",
+              "UNAUTHORIZED",
+              "INVALID_OAUTH",
+              "SCOPE_MISMATCH",
+              "OAUTH_ORG_MISMATCH",
+              "FORBIDDEN",
+              "LICENSE_ACCESS_LIMITED",
+              "URL_NOT_FOUND",
+              "METHOD_NOT_ALLOWED",
+              "RESOURCE_SIZE_EXCEEDED",
+              "UNSUPPORTED_MEDIA_TYPE",
+              "INVALID_DATA",
+              "EMPTY_PAYLOAD",
+              "UNPROCESSABLE_ENTITY",
+              "ONLY_LIVECHAT_USER",
+              "DUPLICATE_CONTRACT",
+              "INTEGRATION_ADMIN_ERROR",
+              "THRESHOLD_EXCEEDED",
+              "TOO_MANY_REQUESTS",
+              "INTERNAL_SERVER_ERROR"
+            ]
+          }
+        },
+        "required": [
+          "errorCode",
+          "message"
+        ]
+      },
+      "errorDetailArr": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "fieldName": {
+              "type": "string"
+            },
+            "errorType": {
+              "type": "string",
+              "enum": [
+                "invalid",
+                "duplicate",
+                "missing"
+              ]
+            },
+            "errorMessage": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "errorMessage",
+            "errorType",
+            "fieldName"
+          ]
+        }
+      }
+    },
+    "responses": {
+      "getTemplateMessage": {
+        "description": "getTemplateMessage template definitions",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": [
+                "null",
+                "object"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "modifiedTime": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 100,
+                  "minLength": 0
+                },
+                "contactId": {
+                  "type": [
+                    "string",
+                    "null",
+                    "integer"
+                  ],
+                  "format": "int64",
+                  "pattern": "([0-9]+)"
+                },
+                "departmentId": {
+                  "type": [
+                    "string",
+                    "null",
+                    "integer"
+                  ],
+                  "format": "int64",
+                  "pattern": "([0-9]+)"
+                },
+                "title": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 65535,
+                  "minLength": 0
+                },
+                "message": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 65535,
+                  "minLength": 0
+                },
+                "type": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "TEMPLATE"
+                  ],
+                  "maxLength": 100,
+                  "minLength": 0
+                },
+                "isActive": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "tags": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 100,
+                  "minLength": 0
+                },
+                "actor": {
+                  "type": [
+                    "null",
+                    "object"
+                  ],
+                  "additionalProperties": false
+                },
+                "displayMessage": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 65535,
+                  "minLength": 0
+                },
+                "translations": {
+                  "type": [
+                    "null",
+                    "array"
+                  ],
+                  "items": {
+                    "type": [
+                      "null",
+                      "object"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 0,
+                  "uniqueItems": false
+                },
+                "id": {
+                  "type": [
+                    "string",
+                    "null",
+                    "integer"
+                  ],
+                  "format": "int64",
+                  "pattern": "([0-9]+)"
+                },
+                "status": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "SUBMITTED",
+                    "FAILED",
+                    "APPROVED",
+                    "REJECTED",
+                    "PENDING"
+                  ],
+                  "maxLength": 100,
+                  "minLength": 0
+                }
+              },
+              "required": [
+                "actor",
+                "contactId",
+                "departmentId",
+                "displayMessage",
+                "id",
+                "isActive",
+                "message",
+                "modifiedTime",
+                "status",
+                "tags",
+                "title",
+                "translations",
+                "type"
+              ]
+            },
+            "examples": {
+              "Valid responses Definitions": {
+                "value": {
+                  "modifiedTime": 1711085762000,
+                  "departmentId": "186543000000006907",
+                  "title": "fb marketing",
+                  "message": "Welcome to Tasty Bakery. What would you like to eat?",
+                  "type": "TEMPLATE",
+                  "isActive": true,
+                  "tags": "MARKETING",
+                  "actor": {
+                    "photoURL": "https://desk.zoho.com/api/v1/agents/186543000000190001/photo?orgId=78412359",
+                    "name": "Abhishek Aich",
+                    "id": "186543000000190001",
+                    "type": "AGENT",
+                    "email": "zykler@sales.com"
+                  },
+                  "wabaId": "102086489526176",
+                  "displayMessage": "Welcome to Tasty Bakery. What would you like to eat?",
+                  "translations": [
+                    {
+                      "displayMessage": "Welcome to Tasty Bakery. What would you like to eat?",
+                      "templateItems": {
+                        "buttons": [
+                          {
+                            "action": null,
+                            "type": "QUICK_REPLY",
+                            "message": "Cakes"
+                          },
+                          {
+                            "action": null,
+                            "type": "QUICK_REPLY",
+                            "message": "pizza"
+                          }
+                        ],
+                        "footer": {
+                          "type": "TEXT",
+                          "message": "Thank you"
+                        },
+                        "header": null
+                      },
+                      "language": "en",
+                      "id": "3942000001074177",
+                      "message": "Welcome to Tasty Bakery. What would you like to eat?",
+                      "rejectionReason": null,
+                      "status": "APPROVED"
+                    }
+                  ],
+                  "id": "3942000001074175",
+                  "status": "APPROVED"
+                }
+              }
+            }
+          }
+        }
+      },
+      "getTemplateMessages": {
+        "description": "getTemplateMessages template definitions",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": [
+                "null",
+                "object"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "data": {
+                  "type": [
+                    "null",
+                    "array"
+                  ],
+                  "items": {
+                    "type": [
+                      "null",
+                      "object"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "modifiedTime": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "maxLength": 100,
+                        "minLength": 0
+                      },
+                      "contactId": {
+                        "type": [
+                          "string",
+                          "null",
+                          "integer"
+                        ],
+                        "format": "int64",
+                        "pattern": "([0-9]+)"
+                      },
+                      "departmentId": {
+                        "type": [
+                          "string",
+                          "null",
+                          "integer"
+                        ],
+                        "format": "int64",
+                        "pattern": "([0-9]+)"
+                      },
+                      "title": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "maxLength": 65535,
+                        "minLength": 0
+                      },
+                      "message": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "maxLength": 65535,
+                        "minLength": 0
+                      },
+                      "type": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "enum": [
+                          "TEMPLATE"
+                        ],
+                        "maxLength": 100,
+                        "minLength": 0
+                      },
+                      "isActive": {
+                        "type": [
+                          "boolean",
+                          "null"
+                        ]
+                      },
+                      "tags": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "maxLength": 100,
+                        "minLength": 0
+                      },
+                      "actor": {
+                        "type": [
+                          "null",
+                          "object"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "displayMessage": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "maxLength": 65535,
+                        "minLength": 0
+                      },
+                      "translations": {
+                        "type": [
+                          "null",
+                          "array"
+                        ],
+                        "items": {
+                          "type": [
+                            "null",
+                            "object"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "minItems": 0,
+                        "uniqueItems": false
+                      },
+                      "id": {
+                        "type": [
+                          "string",
+                          "null",
+                          "integer"
+                        ],
+                        "format": "int64",
+                        "pattern": "([0-9]+)"
+                      },
+                      "status": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "enum": [
+                          "SUBMITTED",
+                          "FAILED",
+                          "APPROVED",
+                          "REJECTED",
+                          "PENDING"
+                        ],
+                        "maxLength": 100,
+                        "minLength": 0
+                      }
+                    },
+                    "required": [
+                      "actor",
+                      "contactId",
+                      "departmentId",
+                      "displayMessage",
+                      "id",
+                      "isActive",
+                      "message",
+                      "modifiedTime",
+                      "status",
+                      "tags",
+                      "title",
+                      "translations",
+                      "type"
+                    ]
+                  }
+                },
+                "hasMore": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "data",
+                "hasMore"
+              ]
+            },
+            "examples": {
+              "Valid responses Definitions": {
+                "value": {
+                  "data": [
+                    {
+                      "modifiedTime": 1711085762000,
+                      "departmentId": "186543000000006907",
+                      "title": "fb marketing",
+                      "message": "Welcome to Tasty Bakery. What would you like to eat?",
+                      "type": "TEMPLATE",
+                      "isActive": true,
+                      "tags": "MARKETING",
+                      "actor": {
+                        "photoURL": "https://desk.zoho.com/api/v1/agents/186543000000190001/photo?orgId=78412359",
+                        "name": "Abhishek Aich",
+                        "id": "186543000000190001",
+                        "type": "AGENT",
+                        "email": "zykler@sales.com"
+                      },
+                      "wabaId": "102086489526176",
+                      "displayMessage": "Welcome to Tasty Bakery. What would you like to eat?",
+                      "translations": [
+                        {
+                          "displayMessage": "Welcome to Tasty Bakery. What would you like to eat?",
+                          "templateItems": {
+                            "buttons": [
+                              {
+                                "action": null,
+                                "type": "QUICK_REPLY",
+                                "message": "Cakes"
+                              },
+                              {
+                                "action": null,
+                                "type": "QUICK_REPLY",
+                                "message": "pizza"
+                              }
+                            ],
+                            "footer": null,
+                            "header": null
+                          },
+                          "language": "en",
+                          "id": "3942000001074177",
+                          "message": "Welcome to Tasty Bakery. What would you like to eat?",
+                          "rejectionReason": null,
+                          "status": "APPROVED"
+                        }
+                      ],
+                      "id": "3942000001074175",
+                      "status": "APPROVED"
+                    },
+                    {
+                      "modifiedTime": 1711085753000,
+                      "departmentId": "186543000000006907",
+                      "title": "Rice Marketing",
+                      "message": "Hello please select our new rice items",
+                      "type": "TEMPLATE",
+                      "isActive": true,
+                      "tags": "MARKETING",
+                      "actor": {
+                        "photoURL": "https://desk.zoho.com/api/v1/agents/186543000000190001/photo?orgId=78412359",
+                        "name": "Abhishek Aich",
+                        "id": "186543000000190001",
+                        "type": "AGENT",
+                        "email": "zykler@sales.com"
+                      },
+                      "wabaId": "102086489526176",
+                      "displayMessage": "Hello please select our new rice items",
+                      "translations": [
+                        {
+                          "displayMessage": "Hello please select our new rice items",
+                          "templateItems": {
+                            "buttons": [
+                              {
+                                "action": null,
+                                "type": "QUICK_REPLY",
+                                "message": "Boiled Rice"
+                              },
+                              {
+                                "action": null,
+                                "type": "QUICK_REPLY",
+                                "message": "Rice Cake"
+                              },
+                              {
+                                "action": null,
+                                "type": "QUICK_REPLY",
+                                "message": "Fried Rice"
+                              }
+                            ],
+                            "footer": null,
+                            "header": {
+                              "attachment": null,
+                              "type": "TEXT",
+                              "message": "Welcome Back"
+                            }
+                          },
+                          "language": "en",
+                          "id": "3942000001423160",
+                          "message": "Hello please select our new rice items",
+                          "rejectionReason": null,
+                          "status": "APPROVED"
+                        }
+                      ],
+                      "id": "3942000001423158",
+                      "status": "APPROVED"
+                    },
+                    {
+                      "modifiedTime": 1711082873000,
+                      "departmentId": "186543000000006907",
+                      "title": "Whatsapp marketing",
+                      "message": "Welcome to Tasty Bakery. What would you like to eat?\nHere are our new products",
+                      "type": "TEMPLATE",
+                      "isActive": true,
+                      "tags": "UTILITY",
+                      "actor": {
+                        "photoURL": "https://desk.zoho.com/api/v1/agents/186543000000190001/photo?orgId=78412359",
+                        "name": "Abhishek Aich",
+                        "id": "186543000000190001",
+                        "type": "AGENT",
+                        "email": "zykler@sales.com"
+                      },
+                      "wabaId": "102086489526176",
+                      "displayMessage": "Welcome to Tasty Bakery. What would you like to eat?\nHere are our new products",
+                      "translations": [
+                        {
+                          "displayMessage": "Welcome to Tasty Bakery. What would you like to eat?\nHere are our new products",
+                          "templateItems": {
+                            "buttons": [
+                              {
+                                "action": null,
+                                "type": "QUICK_REPLY",
+                                "message": "Croissants"
+                              },
+                              {
+                                "action": null,
+                                "type": "QUICK_REPLY",
+                                "message": "Pizza"
+                              }
+                            ],
+                            "footer": null,
+                            "header": null
+                          },
+                          "language": "en",
+                          "id": "3942000001262607",
+                          "message": "Welcome to Tasty Bakery. What would you like to eat?\nHere are our new products",
+                          "rejectionReason": null,
+                          "status": "APPROVED"
+                        }
+                      ],
+                      "id": "3942000001262605",
+                      "status": "APPROVED"
+                    }
+                  ],
+                  "hasMore": false
+                }
+              }
+            }
+          }
+        }
+      },
+      "badRequestErrorResponse": {
+        "description": "This errorCode value appears if the authentication token in the API request is invalid",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "message": {
+                  "type": "string"
+                },
+                "errorCode": {
+                  "type": "string",
+                  "enum": [
+                    "BAD_REQUEST",
+                    "UNAUTHORIZED",
+                    "INVALID_OAUTH",
+                    "SCOPE_MISMATCH",
+                    "OAUTH_ORG_MISMATCH",
+                    "FORBIDDEN",
+                    "LICENSE_ACCESS_LIMITED",
+                    "URL_NOT_FOUND",
+                    "METHOD_NOT_ALLOWED",
+                    "RESOURCE_SIZE_EXCEEDED",
+                    "UNSUPPORTED_MEDIA_TYPE",
+                    "INVALID_DATA",
+                    "EMPTY_PAYLOAD",
+                    "UNPROCESSABLE_ENTITY",
+                    "ONLY_LIVECHAT_USER",
+                    "DUPLICATE_CONTRACT",
+                    "INTEGRATION_ADMIN_ERROR",
+                    "THRESHOLD_EXCEEDED",
+                    "TOO_MANY_REQUESTS",
+                    "INTERNAL_SERVER_ERROR"
+                  ]
+                }
+              },
+              "required": [
+                "errorCode",
+                "message"
+              ]
+            },
+            "examples": {
+              "UnAuthenticatedErrorResponse": {
+                "value": {
+                  "errorCode": "BAD_REQUEST",
+                  "message": "You are not authorized to perform this operation."
+                }
+              }
+            }
+          }
+        }
+      },
+      "urlNotFoundErrorResponse": {
+        "description": "This errorCode value appears if the URL provided is invalid or does not exist.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "message": {
+                  "type": "string"
+                },
+                "errorCode": {
+                  "type": "string",
+                  "enum": [
+                    "BAD_REQUEST",
+                    "UNAUTHORIZED",
+                    "INVALID_OAUTH",
+                    "SCOPE_MISMATCH",
+                    "OAUTH_ORG_MISMATCH",
+                    "FORBIDDEN",
+                    "LICENSE_ACCESS_LIMITED",
+                    "URL_NOT_FOUND",
+                    "METHOD_NOT_ALLOWED",
+                    "RESOURCE_SIZE_EXCEEDED",
+                    "UNSUPPORTED_MEDIA_TYPE",
+                    "INVALID_DATA",
+                    "EMPTY_PAYLOAD",
+                    "UNPROCESSABLE_ENTITY",
+                    "ONLY_LIVECHAT_USER",
+                    "DUPLICATE_CONTRACT",
+                    "INTEGRATION_ADMIN_ERROR",
+                    "THRESHOLD_EXCEEDED",
+                    "TOO_MANY_REQUESTS",
+                    "INTERNAL_SERVER_ERROR"
+                  ]
+                }
+              },
+              "required": [
+                "errorCode",
+                "message"
+              ]
+            },
+            "examples": {
+              "Url Not Found Error Response": {
+                "value": {
+                  "errorCode": "URL_NOT_FOUND",
+                  "message": "The URL you requested could not be found."
+                }
+              }
+            }
+          }
+        }
+      },
+      "multipleUnprocessEntityResponse": {
+        "description": "This errorCode value appears if the input does not fulfil the conditions necessary for successfully executing the API.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "errorCode": {
+                      "type": "string",
+                      "enum": [
+                        "BAD_REQUEST",
+                        "UNAUTHORIZED",
+                        "INVALID_OAUTH",
+                        "SCOPE_MISMATCH",
+                        "OAUTH_ORG_MISMATCH",
+                        "FORBIDDEN",
+                        "LICENSE_ACCESS_LIMITED",
+                        "URL_NOT_FOUND",
+                        "METHOD_NOT_ALLOWED",
+                        "RESOURCE_SIZE_EXCEEDED",
+                        "UNSUPPORTED_MEDIA_TYPE",
+                        "INVALID_DATA",
+                        "EMPTY_PAYLOAD",
+                        "UNPROCESSABLE_ENTITY",
+                        "ONLY_LIVECHAT_USER",
+                        "DUPLICATE_CONTRACT",
+                        "INTEGRATION_ADMIN_ERROR",
+                        "THRESHOLD_EXCEEDED",
+                        "TOO_MANY_REQUESTS",
+                        "INTERNAL_SERVER_ERROR"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "errorCode",
+                    "message"
+                  ]
+                },
+                {
+                  "additionalProperties": false,
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "message": {
+                          "type": "string"
+                        },
+                        "errorCode": {
+                          "type": "string",
+                          "enum": [
+                            "BAD_REQUEST",
+                            "UNAUTHORIZED",
+                            "INVALID_OAUTH",
+                            "SCOPE_MISMATCH",
+                            "OAUTH_ORG_MISMATCH",
+                            "FORBIDDEN",
+                            "LICENSE_ACCESS_LIMITED",
+                            "URL_NOT_FOUND",
+                            "METHOD_NOT_ALLOWED",
+                            "RESOURCE_SIZE_EXCEEDED",
+                            "UNSUPPORTED_MEDIA_TYPE",
+                            "INVALID_DATA",
+                            "EMPTY_PAYLOAD",
+                            "UNPROCESSABLE_ENTITY",
+                            "ONLY_LIVECHAT_USER",
+                            "DUPLICATE_CONTRACT",
+                            "INTEGRATION_ADMIN_ERROR",
+                            "THRESHOLD_EXCEEDED",
+                            "TOO_MANY_REQUESTS",
+                            "INTERNAL_SERVER_ERROR"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "errorCode",
+                        "message"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "errors": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "fieldName": {
+                                "type": "string"
+                              },
+                              "errorType": {
+                                "type": "string",
+                                "enum": [
+                                  "invalid",
+                                  "duplicate",
+                                  "missing"
+                                ]
+                              },
+                              "errorMessage": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "errorMessage",
+                              "errorType",
+                              "fieldName"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "errors"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      "emptyResponse": {
+        "description": "No content"
+      }
+    },
+    "securitySchemes": {
+      "cookie-auth": {
+        "type": "apiKey",
+        "name": "X-CSRF-TOKEN",
+        "in": "cookie"
+      },
+      "org-oauth": {
+        "type": "oauth2",
+        "description": "Org OAuth description",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "/oauth/v2/org/auth",
+            "tokenUrl": "/oauth/v2/token",
+            "scopes": {
+              "Desk.accessAll.ALL": "All Operations on data generated by Zoho Desk"
+            }
+          }
+        }
+      },
+      "iam-oauth2-schema": {
+        "type": "oauth2",
+        "description": "Oauth description",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "/oauth/v2/auth",
+            "tokenUrl": "/oauth/v2/token",
+            "scopes": {
+              "Desk.zia.create": "CREATE Operations on data generated by ZIA",
+              "Desk.zia.update": "UPDATE Operations on data generated by ZIA",
+              "Desk.zia.read": "READ Operations on data generated by ZIA",
+              "Desk.zia.delete": "DELETE Operations on data generated by ZIA",
+              "Desk.calls.create": "CREATE operations on calls module",
+              "Desk.calls.update": "UPDATE operations on calls module",
+              "Desk.calls.read": "READ operations on calls module",
+              "Desk.calls.delete": "DELETE operations on calls module",
+              "Desk.extensions.create": "To create stored data, extension logs, and configuration params",
+              "Desk.extensions.read": "To read stored data, extension logs, and configuration params",
+              "Desk.extensions.update": "To update stored data, extension logs, and configuration params",
+              "Desk.extensions.delete": "To delete stored data, extension logs, and configuration params",
+              "Desk.search.read": "READ Search across data in your desk account.",
+              "Desk.events.create": "CREATE Desk events",
+              "Desk.events.update": "UPDATE Desk events",
+              "Desk.events.read": "READ Desk events",
+              "Desk.events.delete": "DELETE Desk events",
+              "Desk.articles.create": "CREATE Articles and its sub resources",
+              "Desk.articles.update": "UPDATE Articles and its sub resources",
+              "Desk.articles.read": "READ Articles and its sub resources",
+              "Desk.articles.delete": "DELETE Articles and its sub resources",
+              "Desk.basic.create": "CREATE Basic desk data such as organizations,agents,departments,role,profile,group",
+              "Desk.basic.update": "UPDATE Basic desk data such as organizations,agents,departments,role,profile,group",
+              "Desk.basic.read": "READ Basic desk data such as organizations,agents,departments,role,profile,group",
+              "Desk.basic.delete": "DELETE Basic desk data such as organizations,agents,departments,role,profile,group",
+              "Desk.tasks.create": "CREATE Tasks and its sub resources",
+              "Desk.tasks.read": "READ Tasks and its sub resources",
+              "Desk.tasks.update": "UPDATE Tasks and its sub resources",
+              "Desk.tasks.delete": "DELETE Tasks and its sub resources",
+              "Desk.settings.create": "CREATE All settings data such as customizations,automations,permissions,organization,license",
+              "Desk.settings.update": "UPDATE All settings data such as customizations,automations,permissions,organization,license",
+              "Desk.settings.read": "READ All settings data such as customizations,automations,permissions,organization,license",
+              "Desk.settings.delete": "DELETE All settings data such as customizations,automations,permissions,organization,license",
+              "Desk.contacts.create": "CREATE Contacts and its sub resources",
+              "Desk.contacts.update": "UPDATE Contacts and its sub resources",
+              "Desk.contacts.read": "READ Contacts and its sub resources",
+              "Desk.contacts.delete": "DELETE Contacts and its sub resources",
+              "Desk.feeds.create": "CREATE Feeds resource",
+              "Desk.feeds.update": "UPDATE Feeds resource",
+              "Desk.feeds.read": "READ Feeds resource",
+              "Desk.feeds.delete": "DELETE Feeds resource",
+              "Desk.tickets.create": "CREATE Tickets and its sub resources",
+              "Desk.tickets.update": "UPDATE Tickets and its sub resources",
+              "Desk.tickets.read": "READ Tickets and its sub resources",
+              "Desk.tickets.delete": "DELETE Tickets and its sub resources",
+              "Desk.phonebridge.read": "READ phonebridge",
+              "Desk.phonebridge.create": "CREATE phonebridge",
+              "Desk.community.create": "CREATE Operations on community topics, comments and categories",
+              "Desk.community.update": "UPDATE Operations on community topics, comments and categories",
+              "Desk.community.read": "READ Operations on community topics, comments and categories",
+              "Desk.community.delete": "DELETE Operations on community topics, comments and categories",
+              "Desk.imports": "CUSTOM Grants access to import data into Zoho Desk modules",
+              "Desk.exports": "CUSTOM Scope for Zoho Desk Export API's for ZohoDesk Modules",
+              "Desk.products.create": "CREATE Allow operations on products",
+              "Desk.products.update": "UPDATE Allow operations on products",
+              "Desk.products.read": "READ Allow operations on products",
+              "Desk.products.delete": "DELETE Allow operations on products",
+              "Desk.settings.extension.create": "CREATE Allow access to all extension related data",
+              "Desk.settings.extension.update": "UPDATE Allow access to all extension related data",
+              "Desk.settings.extension.read": "READ Allow access to all extension related data",
+              "Desk.settings.extension.delete": "DELETE Allow access to all extension related data",
+              "Desk.activities.create": "CREATE To manage activities such as tasks, calls, events and its sub resources",
+              "Desk.activities.read": "READ To manage activities such as tasks, calls, events and its sub resources",
+              "Desk.activities.update": "UPDATE To manage activities such as tasks, calls, events and its sub resources",
+              "Desk.activities.delete": "DELETE To manage activities such as tasks, calls, events and its sub resources",
+              "Desk.deskOembed.read": "null",
+              "Desk.integrations.create": "Grants access to create integration related data",
+              "Desk.integrations.update": "Grants access to update integration related data",
+              "Desk.integrations.read": "Grants access to read integration related data",
+              "Desk.integrations.delete": "Grants access to delete integration related data"
+            }
+          }
+        }
+      }
+    },
+    "parameters": {
+      "orgId": {
+        "name": "orgId",
+        "in": "query",
+        "description": "Unique ID of the organization",
+        "required": true,
+        "style": "form",
+        "explode": true,
+        "schema": {
+          "type": "string",
+          "format": "int32",
+          "pattern": "([0-9]+)",
+          "x-custom-parameters-attributes": {}
+        }
+      }
+    }
+  },
+  "x-entity": "IMTemplateMessage"
+}

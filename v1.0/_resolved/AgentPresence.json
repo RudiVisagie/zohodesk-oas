@@ -1,0 +1,2112 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "AgentPresence",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/agentAvailabilityConfig": {
+      "get": {
+        "tags": [
+          "AgentPresence"
+        ],
+        "summary": "Get Agent Availability Configuration",
+        "description": "This API fetches the agent availability setting configured in your help desk portal. ",
+        "operationId": "getConfig",
+        "parameters": [
+          {
+            "name": "orgId",
+            "in": "query",
+            "description": "Unique ID of the organization",
+            "required": true,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "string",
+              "format": "int32",
+              "pattern": "([0-9]+)",
+              "x-custom-parameters-attributes": {}
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "getConfig template definitions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": [
+                    "null",
+                    "object"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "agentIdleTime": {
+                      "type": [
+                        "string",
+                        "null",
+                        "integer"
+                      ],
+                      "format": "int32",
+                      "maximum": 360,
+                      "minimum": 1,
+                      "pattern": "([0-9]+)"
+                    },
+                    "treatIdleAgentsAsOffline": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "agentIdleTime",
+                    "treatIdleAgentsAsOffline"
+                  ]
+                },
+                "examples": {
+                  "Valid responses Definitions": {
+                    "value": {
+                      "agentIdleTime": "30",
+                      "treatIdleAgentsAsOffline": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "Desk.basic.READ",
+              "Desk.settings.READ"
+            ]
+          }
+        ],
+        "x-audience": [
+          "external-public"
+        ]
+      },
+      "post": {
+        "tags": [
+          "AgentPresence"
+        ],
+        "summary": "Update Agent Availability Configuration",
+        "description": "This API updates the agent availability setting configured in your help desk portal.",
+        "operationId": "updateConfig",
+        "parameters": [
+          {
+            "name": "orgId",
+            "in": "query",
+            "description": "Unique ID of the organization",
+            "required": true,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "string",
+              "format": "int32",
+              "pattern": "([0-9]+)",
+              "x-custom-parameters-attributes": {}
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": [
+                  "null",
+                  "object"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "agentIdleTime": {
+                    "type": [
+                      "string",
+                      "null",
+                      "integer"
+                    ],
+                    "format": "int32",
+                    "maximum": 360,
+                    "minimum": 1,
+                    "pattern": "([0-9]+)"
+                  },
+                  "treatIdleAgentsAsOffline": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              "examples": {
+                "Valid requestBody Definitions": {
+                  "value": {
+                    "agentIdleTime": "30",
+                    "treatIdleAgentsAsOffline": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "No content"
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "Desk.basic.UPDATE",
+              "Desk.settings.UPDATE"
+            ]
+          }
+        ],
+        "x-audience": [
+          "external-public"
+        ]
+      }
+    },
+    "/api/v1/offlineAgents": {
+      "get": {
+        "tags": [
+          "AgentPresence"
+        ],
+        "summary": "Get Offline Agents",
+        "description": "This API lists the agents who are currently offline in a particular department.",
+        "operationId": "getOfflineAgents",
+        "parameters": [
+          {
+            "name": "include",
+            "in": "query",
+            "description": "Key that includes additional, channel-specific information. Values allowed are: mailStatus, phoneStatus, phoneMode, chatStatus, and presenceStatus",
+            "required": false,
+            "style": "simple",
+            "explode": true,
+            "schema": {
+              "type": [
+                "null",
+                "array"
+              ],
+              "description": "Key that includes additional, channel-specific information. Values allowed are: @mailStatus@, @phoneStatus@, @phoneMode@, @chatStatus@, and @presenceStatus@.",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "chatStatus",
+                  "mailStatus",
+                  "phoneStatus",
+                  "presenceStatus",
+                  "phoneMode"
+                ]
+              },
+              "maxItems": 5,
+              "uniqueItems": true
+            }
+          },
+          {
+            "name": "departmentId",
+            "in": "query",
+            "description": "ID of the department from which the availability details should be fetched. To include all accessible departments, pass the value of this key as @-1@.",
+            "required": true,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": [
+                "string",
+                "null",
+                "integer"
+              ],
+              "format": "int64",
+              "description": "ID of the department from which the availability details should be fetched. To include all accessible departments, pass the value of this key as @-1@.",
+              "pattern": "([0-9]+)"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Number of agents to list. The default value is 20 and the maximum value allowed is 6000.",
+            "required": false,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": [
+                "string",
+                "null",
+                "integer"
+              ],
+              "format": "int32",
+              "description": "Number of agents to list. The default value is 20 and the maximum value allowed is 6000.",
+              "pattern": "([0-9]+)"
+            }
+          },
+          {
+            "name": "orgId",
+            "in": "query",
+            "description": "Unique ID of the organization",
+            "required": true,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "string",
+              "format": "int32",
+              "pattern": "([0-9]+)",
+              "x-custom-parameters-attributes": {}
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "getCurrentAvailability template definitions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "chatStatus": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "enum": [
+                                  "ONLINE",
+                                  "OFFLINE"
+                                ],
+                                "maxLength": 100,
+                                "minLength": 0
+                              },
+                              "phoneMode": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "enum": [
+                                  "PHONE",
+                                  "WEB",
+                                  null
+                                ],
+                                "maxLength": 100,
+                                "minLength": 0
+                              },
+                              "phoneStatus": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "enum": [
+                                  "ONLINE",
+                                  "OFFLINE",
+                                  "BUSY"
+                                ],
+                                "maxLength": 100,
+                                "minLength": 0
+                              },
+                              "mailStatus": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "enum": [
+                                  "ONLINE",
+                                  "OFFLINE"
+                                ],
+                                "maxLength": 100,
+                                "minLength": 0
+                              },
+                              "presenceStatus": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "enum": [
+                                  "ONLINE",
+                                  "OFFLINE"
+                                ],
+                                "maxLength": 100,
+                                "minLength": 0
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": [
+                        "null",
+                        "object"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "data": {
+                          "type": [
+                            "null",
+                            "array"
+                          ],
+                          "items": {
+                            "type": [
+                              "null",
+                              "object"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                              "agentId": {
+                                "type": [
+                                  "string",
+                                  "null",
+                                  "integer"
+                                ],
+                                "format": "int64",
+                                "pattern": "([0-9]+)"
+                              },
+                              "status": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "enum": [
+                                  "ONLINE",
+                                  "OFFLINE"
+                                ],
+                                "maxLength": 100,
+                                "minLength": 0
+                              }
+                            },
+                            "required": [
+                              "agentId",
+                              "status"
+                            ]
+                          }
+                        },
+                        "hasMore": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
+                        },
+                        "totalAgentsCount": {
+                          "type": [
+                            "string",
+                            "null",
+                            "integer"
+                          ],
+                          "format": "int32",
+                          "pattern": "([0-9]+)"
+                        }
+                      },
+                      "required": [
+                        "data",
+                        "hasMore",
+                        "totalAgentsCount"
+                      ]
+                    }
+                  ]
+                },
+                "examples": {
+                  "Valid responses Definitions": {
+                    "value": {
+                      "data": [
+                        {
+                          "chatStatus": "ONLINE",
+                          "agentId": "892000000008734",
+                          "phoneMode": "WEB",
+                          "phoneStatus": "ONLINE",
+                          "mailStatus": "OFFLINE",
+                          "presenceStatus": "ONLINE",
+                          "status": "ONLINE"
+                        },
+                        {
+                          "chatStatus": "ONLINE",
+                          "agentId": "8920000000056010",
+                          "phoneMode": "WEB",
+                          "phoneStatus": "ONLINE",
+                          "mailStatus": "OFFLINE",
+                          "presenceStatus": "ONLINE",
+                          "status": "ONLINE"
+                        }
+                      ],
+                      "totalAgentsCount": "2",
+                      "hasMore": false
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "This errorCode value appears if the input does not fulfil the conditions necessary for successfully executing the API.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "message": {
+                          "type": "string"
+                        },
+                        "errorCode": {
+                          "type": "string",
+                          "enum": [
+                            "BAD_REQUEST",
+                            "UNAUTHORIZED",
+                            "INVALID_OAUTH",
+                            "SCOPE_MISMATCH",
+                            "OAUTH_ORG_MISMATCH",
+                            "FORBIDDEN",
+                            "LICENSE_ACCESS_LIMITED",
+                            "URL_NOT_FOUND",
+                            "METHOD_NOT_ALLOWED",
+                            "RESOURCE_SIZE_EXCEEDED",
+                            "UNSUPPORTED_MEDIA_TYPE",
+                            "INVALID_DATA",
+                            "EMPTY_PAYLOAD",
+                            "UNPROCESSABLE_ENTITY",
+                            "ONLY_LIVECHAT_USER",
+                            "DUPLICATE_CONTRACT",
+                            "INTEGRATION_ADMIN_ERROR",
+                            "THRESHOLD_EXCEEDED",
+                            "TOO_MANY_REQUESTS",
+                            "INTERNAL_SERVER_ERROR"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "errorCode",
+                        "message"
+                      ]
+                    },
+                    {
+                      "additionalProperties": false,
+                      "allOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "message": {
+                              "type": "string"
+                            },
+                            "errorCode": {
+                              "type": "string",
+                              "enum": [
+                                "BAD_REQUEST",
+                                "UNAUTHORIZED",
+                                "INVALID_OAUTH",
+                                "SCOPE_MISMATCH",
+                                "OAUTH_ORG_MISMATCH",
+                                "FORBIDDEN",
+                                "LICENSE_ACCESS_LIMITED",
+                                "URL_NOT_FOUND",
+                                "METHOD_NOT_ALLOWED",
+                                "RESOURCE_SIZE_EXCEEDED",
+                                "UNSUPPORTED_MEDIA_TYPE",
+                                "INVALID_DATA",
+                                "EMPTY_PAYLOAD",
+                                "UNPROCESSABLE_ENTITY",
+                                "ONLY_LIVECHAT_USER",
+                                "DUPLICATE_CONTRACT",
+                                "INTEGRATION_ADMIN_ERROR",
+                                "THRESHOLD_EXCEEDED",
+                                "TOO_MANY_REQUESTS",
+                                "INTERNAL_SERVER_ERROR"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "errorCode",
+                            "message"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "errors": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "fieldName": {
+                                    "type": "string"
+                                  },
+                                  "errorType": {
+                                    "type": "string",
+                                    "enum": [
+                                      "invalid",
+                                      "duplicate",
+                                      "missing"
+                                    ]
+                                  },
+                                  "errorMessage": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "errorMessage",
+                                  "errorType",
+                                  "fieldName"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "errors"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "Desk.basic.READ",
+              "Desk.settings.READ"
+            ]
+          }
+        ],
+        "x-audience": [
+          "external-public"
+        ]
+      }
+    },
+    "/api/v1/agentAvailability": {
+      "get": {
+        "tags": [
+          "AgentPresence"
+        ],
+        "summary": "Get Current Availability",
+        "description": "This API lists the current availability of agents in a particular department.",
+        "operationId": "getCurrentAvailability",
+        "parameters": [
+          {
+            "name": "include",
+            "in": "query",
+            "description": "Key that includes additional, channel-specific information. Values allowed are: mailStatus, phoneStatus, phoneMode, chatStatus, and presenceStatus",
+            "required": false,
+            "style": "simple",
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "description": "Key that includes additional, channel-specific information. Values allowed are: @mailStatus@, @phoneStatus@, @phoneMode@, @chatStatus@, and @presenceStatus@.",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "chatStatus",
+                  "mailStatus",
+                  "phoneStatus",
+                  "presenceStatus",
+                  "phoneMode"
+                ]
+              },
+              "maxItems": 5,
+              "uniqueItems": true
+            }
+          },
+          {
+            "name": "departmentId",
+            "in": "query",
+            "description": "ID of the department from which the availability details should be fetched. To include all accessible departments, pass the value of this key as @-1@.",
+            "required": true,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": [
+                "string",
+                "null",
+                "integer"
+              ],
+              "format": "int64",
+              "description": "ID of the department from which the availability details should be fetched. To include all accessible departments, pass the value of this key as @-1@.",
+              "pattern": "([0-9]+)"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Number of agents to list. The default value is 20 and the maximum value allowed is 6000.",
+            "required": false,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": [
+                "string",
+                "null",
+                "integer"
+              ],
+              "format": "int32",
+              "description": "Number of agents to list. The default value is 20 and the maximum value allowed is 6000.",
+              "pattern": "([0-9]+)"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "description": "Index number, starting from which the agents must be fetched. The default value is 0 and the maximum value allowed is 5999.",
+            "required": false,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": [
+                "string",
+                "null",
+                "integer"
+              ],
+              "format": "int32",
+              "description": "Index number, starting from which the agents must be fetched. The default value is 0 and the maximum value allowed is 5999.",
+              "pattern": "([0-9]+)"
+            }
+          },
+          {
+            "name": "orgId",
+            "in": "query",
+            "description": "Unique ID of the organization",
+            "required": true,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "string",
+              "format": "int32",
+              "pattern": "([0-9]+)",
+              "x-custom-parameters-attributes": {}
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "getCurrentAvailability template definitions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "chatStatus": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "enum": [
+                                  "ONLINE",
+                                  "OFFLINE"
+                                ],
+                                "maxLength": 100,
+                                "minLength": 0
+                              },
+                              "phoneMode": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "enum": [
+                                  "PHONE",
+                                  "WEB",
+                                  null
+                                ],
+                                "maxLength": 100,
+                                "minLength": 0
+                              },
+                              "phoneStatus": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "enum": [
+                                  "ONLINE",
+                                  "OFFLINE",
+                                  "BUSY"
+                                ],
+                                "maxLength": 100,
+                                "minLength": 0
+                              },
+                              "mailStatus": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "enum": [
+                                  "ONLINE",
+                                  "OFFLINE"
+                                ],
+                                "maxLength": 100,
+                                "minLength": 0
+                              },
+                              "presenceStatus": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "enum": [
+                                  "ONLINE",
+                                  "OFFLINE"
+                                ],
+                                "maxLength": 100,
+                                "minLength": 0
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": [
+                        "null",
+                        "object"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "data": {
+                          "type": [
+                            "null",
+                            "array"
+                          ],
+                          "items": {
+                            "type": [
+                              "null",
+                              "object"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                              "agentId": {
+                                "type": [
+                                  "string",
+                                  "null",
+                                  "integer"
+                                ],
+                                "format": "int64",
+                                "pattern": "([0-9]+)"
+                              },
+                              "status": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "enum": [
+                                  "ONLINE",
+                                  "OFFLINE"
+                                ],
+                                "maxLength": 100,
+                                "minLength": 0
+                              }
+                            },
+                            "required": [
+                              "agentId",
+                              "status"
+                            ]
+                          }
+                        },
+                        "hasMore": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
+                        },
+                        "totalAgentsCount": {
+                          "type": [
+                            "string",
+                            "null",
+                            "integer"
+                          ],
+                          "format": "int32",
+                          "pattern": "([0-9]+)"
+                        }
+                      },
+                      "required": [
+                        "data",
+                        "hasMore",
+                        "totalAgentsCount"
+                      ]
+                    }
+                  ]
+                },
+                "examples": {
+                  "Valid responses Definitions": {
+                    "value": {
+                      "data": [
+                        {
+                          "chatStatus": "ONLINE",
+                          "agentId": "892000000008734",
+                          "phoneMode": "WEB",
+                          "phoneStatus": "ONLINE",
+                          "mailStatus": "OFFLINE",
+                          "presenceStatus": "ONLINE",
+                          "status": "ONLINE"
+                        },
+                        {
+                          "chatStatus": "ONLINE",
+                          "agentId": "8920000000056010",
+                          "phoneMode": "WEB",
+                          "phoneStatus": "ONLINE",
+                          "mailStatus": "OFFLINE",
+                          "presenceStatus": "ONLINE",
+                          "status": "ONLINE"
+                        }
+                      ],
+                      "totalAgentsCount": "2",
+                      "hasMore": false
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "This errorCode value appears if the input does not fulfil the conditions necessary for successfully executing the API.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "message": {
+                          "type": "string"
+                        },
+                        "errorCode": {
+                          "type": "string",
+                          "enum": [
+                            "BAD_REQUEST",
+                            "UNAUTHORIZED",
+                            "INVALID_OAUTH",
+                            "SCOPE_MISMATCH",
+                            "OAUTH_ORG_MISMATCH",
+                            "FORBIDDEN",
+                            "LICENSE_ACCESS_LIMITED",
+                            "URL_NOT_FOUND",
+                            "METHOD_NOT_ALLOWED",
+                            "RESOURCE_SIZE_EXCEEDED",
+                            "UNSUPPORTED_MEDIA_TYPE",
+                            "INVALID_DATA",
+                            "EMPTY_PAYLOAD",
+                            "UNPROCESSABLE_ENTITY",
+                            "ONLY_LIVECHAT_USER",
+                            "DUPLICATE_CONTRACT",
+                            "INTEGRATION_ADMIN_ERROR",
+                            "THRESHOLD_EXCEEDED",
+                            "TOO_MANY_REQUESTS",
+                            "INTERNAL_SERVER_ERROR"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "errorCode",
+                        "message"
+                      ]
+                    },
+                    {
+                      "additionalProperties": false,
+                      "allOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "message": {
+                              "type": "string"
+                            },
+                            "errorCode": {
+                              "type": "string",
+                              "enum": [
+                                "BAD_REQUEST",
+                                "UNAUTHORIZED",
+                                "INVALID_OAUTH",
+                                "SCOPE_MISMATCH",
+                                "OAUTH_ORG_MISMATCH",
+                                "FORBIDDEN",
+                                "LICENSE_ACCESS_LIMITED",
+                                "URL_NOT_FOUND",
+                                "METHOD_NOT_ALLOWED",
+                                "RESOURCE_SIZE_EXCEEDED",
+                                "UNSUPPORTED_MEDIA_TYPE",
+                                "INVALID_DATA",
+                                "EMPTY_PAYLOAD",
+                                "UNPROCESSABLE_ENTITY",
+                                "ONLY_LIVECHAT_USER",
+                                "DUPLICATE_CONTRACT",
+                                "INTEGRATION_ADMIN_ERROR",
+                                "THRESHOLD_EXCEEDED",
+                                "TOO_MANY_REQUESTS",
+                                "INTERNAL_SERVER_ERROR"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "errorCode",
+                            "message"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "errors": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "fieldName": {
+                                    "type": "string"
+                                  },
+                                  "errorType": {
+                                    "type": "string",
+                                    "enum": [
+                                      "invalid",
+                                      "duplicate",
+                                      "missing"
+                                    ]
+                                  },
+                                  "errorMessage": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "errorMessage",
+                                  "errorType",
+                                  "fieldName"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "errors"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "Desk.basic.READ",
+              "Desk.settings.READ"
+            ]
+          }
+        ],
+        "x-audience": [
+          "external-public"
+        ]
+      }
+    },
+    "/api/v1/onlineAgents": {
+      "get": {
+        "tags": [
+          "AgentPresence"
+        ],
+        "summary": "Get Online Agents",
+        "description": "This API lists the agents who are currently online in a particular department.",
+        "operationId": "getOnlineAgents",
+        "parameters": [
+          {
+            "name": "include",
+            "in": "query",
+            "description": "Key that includes additional, channel-specific information. Values allowed are: mailStatus, phoneStatus, phoneMode, chatStatus, and presenceStatus",
+            "required": false,
+            "style": "simple",
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "description": "Key that includes additional, channel-specific information. Values allowed are: @mailStatus@, @phoneStatus@, @phoneMode@, @chatStatus@, and @presenceStatus@.",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "chatStatus",
+                  "mailStatus",
+                  "phoneStatus",
+                  "presenceStatus",
+                  "phoneMode"
+                ]
+              },
+              "maxItems": 5,
+              "uniqueItems": true
+            }
+          },
+          {
+            "name": "departmentId",
+            "in": "query",
+            "description": "ID of the department from which the availability details should be fetched. To include all accessible departments, pass the value of this key as @-1@.",
+            "required": true,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": [
+                "string",
+                "null",
+                "integer"
+              ],
+              "format": "int64",
+              "description": "ID of the department from which the availability details should be fetched. To include all accessible departments, pass the value of this key as @-1@.",
+              "pattern": "([0-9]+)"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Number of agents to list. The default value is 20 and the maximum value allowed is 6000.",
+            "required": false,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": [
+                "string",
+                "null",
+                "integer"
+              ],
+              "format": "int32",
+              "description": "Number of agents to list. The default value is 20 and the maximum value allowed is 6000.",
+              "pattern": "([0-9]+)"
+            }
+          },
+          {
+            "name": "orgId",
+            "in": "query",
+            "description": "Unique ID of the organization",
+            "required": true,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "string",
+              "format": "int32",
+              "pattern": "([0-9]+)",
+              "x-custom-parameters-attributes": {}
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "getCurrentAvailability template definitions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "chatStatus": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "enum": [
+                                  "ONLINE",
+                                  "OFFLINE"
+                                ],
+                                "maxLength": 100,
+                                "minLength": 0
+                              },
+                              "phoneMode": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "enum": [
+                                  "PHONE",
+                                  "WEB",
+                                  null
+                                ],
+                                "maxLength": 100,
+                                "minLength": 0
+                              },
+                              "phoneStatus": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "enum": [
+                                  "ONLINE",
+                                  "OFFLINE",
+                                  "BUSY"
+                                ],
+                                "maxLength": 100,
+                                "minLength": 0
+                              },
+                              "mailStatus": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "enum": [
+                                  "ONLINE",
+                                  "OFFLINE"
+                                ],
+                                "maxLength": 100,
+                                "minLength": 0
+                              },
+                              "presenceStatus": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "enum": [
+                                  "ONLINE",
+                                  "OFFLINE"
+                                ],
+                                "maxLength": 100,
+                                "minLength": 0
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": [
+                        "null",
+                        "object"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "data": {
+                          "type": [
+                            "null",
+                            "array"
+                          ],
+                          "items": {
+                            "type": [
+                              "null",
+                              "object"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                              "agentId": {
+                                "type": [
+                                  "string",
+                                  "null",
+                                  "integer"
+                                ],
+                                "format": "int64",
+                                "pattern": "([0-9]+)"
+                              },
+                              "status": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "enum": [
+                                  "ONLINE",
+                                  "OFFLINE"
+                                ],
+                                "maxLength": 100,
+                                "minLength": 0
+                              }
+                            },
+                            "required": [
+                              "agentId",
+                              "status"
+                            ]
+                          }
+                        },
+                        "hasMore": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
+                        },
+                        "totalAgentsCount": {
+                          "type": [
+                            "string",
+                            "null",
+                            "integer"
+                          ],
+                          "format": "int32",
+                          "pattern": "([0-9]+)"
+                        }
+                      },
+                      "required": [
+                        "data",
+                        "hasMore",
+                        "totalAgentsCount"
+                      ]
+                    }
+                  ]
+                },
+                "examples": {
+                  "Valid responses Definitions": {
+                    "value": {
+                      "data": [
+                        {
+                          "chatStatus": "ONLINE",
+                          "agentId": "892000000008734",
+                          "phoneMode": "WEB",
+                          "phoneStatus": "ONLINE",
+                          "mailStatus": "OFFLINE",
+                          "presenceStatus": "ONLINE",
+                          "status": "ONLINE"
+                        },
+                        {
+                          "chatStatus": "ONLINE",
+                          "agentId": "8920000000056010",
+                          "phoneMode": "WEB",
+                          "phoneStatus": "ONLINE",
+                          "mailStatus": "OFFLINE",
+                          "presenceStatus": "ONLINE",
+                          "status": "ONLINE"
+                        }
+                      ],
+                      "totalAgentsCount": "2",
+                      "hasMore": false
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "This errorCode value appears if the input does not fulfil the conditions necessary for successfully executing the API.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "message": {
+                          "type": "string"
+                        },
+                        "errorCode": {
+                          "type": "string",
+                          "enum": [
+                            "BAD_REQUEST",
+                            "UNAUTHORIZED",
+                            "INVALID_OAUTH",
+                            "SCOPE_MISMATCH",
+                            "OAUTH_ORG_MISMATCH",
+                            "FORBIDDEN",
+                            "LICENSE_ACCESS_LIMITED",
+                            "URL_NOT_FOUND",
+                            "METHOD_NOT_ALLOWED",
+                            "RESOURCE_SIZE_EXCEEDED",
+                            "UNSUPPORTED_MEDIA_TYPE",
+                            "INVALID_DATA",
+                            "EMPTY_PAYLOAD",
+                            "UNPROCESSABLE_ENTITY",
+                            "ONLY_LIVECHAT_USER",
+                            "DUPLICATE_CONTRACT",
+                            "INTEGRATION_ADMIN_ERROR",
+                            "THRESHOLD_EXCEEDED",
+                            "TOO_MANY_REQUESTS",
+                            "INTERNAL_SERVER_ERROR"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "errorCode",
+                        "message"
+                      ]
+                    },
+                    {
+                      "additionalProperties": false,
+                      "allOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "message": {
+                              "type": "string"
+                            },
+                            "errorCode": {
+                              "type": "string",
+                              "enum": [
+                                "BAD_REQUEST",
+                                "UNAUTHORIZED",
+                                "INVALID_OAUTH",
+                                "SCOPE_MISMATCH",
+                                "OAUTH_ORG_MISMATCH",
+                                "FORBIDDEN",
+                                "LICENSE_ACCESS_LIMITED",
+                                "URL_NOT_FOUND",
+                                "METHOD_NOT_ALLOWED",
+                                "RESOURCE_SIZE_EXCEEDED",
+                                "UNSUPPORTED_MEDIA_TYPE",
+                                "INVALID_DATA",
+                                "EMPTY_PAYLOAD",
+                                "UNPROCESSABLE_ENTITY",
+                                "ONLY_LIVECHAT_USER",
+                                "DUPLICATE_CONTRACT",
+                                "INTEGRATION_ADMIN_ERROR",
+                                "THRESHOLD_EXCEEDED",
+                                "TOO_MANY_REQUESTS",
+                                "INTERNAL_SERVER_ERROR"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "errorCode",
+                            "message"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "errors": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "fieldName": {
+                                    "type": "string"
+                                  },
+                                  "errorType": {
+                                    "type": "string",
+                                    "enum": [
+                                      "invalid",
+                                      "duplicate",
+                                      "missing"
+                                    ]
+                                  },
+                                  "errorMessage": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "errorMessage",
+                                  "errorType",
+                                  "fieldName"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "errors"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "Desk.basic.READ",
+              "Desk.settings.READ"
+            ]
+          }
+        ],
+        "x-audience": [
+          "external-public"
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "presenceObject": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "agentId": {
+            "type": [
+              "string",
+              "null",
+              "integer"
+            ],
+            "format": "int64",
+            "pattern": "([0-9]+)"
+          },
+          "status": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "ONLINE",
+              "OFFLINE"
+            ],
+            "maxLength": 100,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "agentId",
+          "status"
+        ]
+      },
+      "data": {
+        "type": [
+          "null",
+          "array"
+        ],
+        "items": {
+          "type": [
+            "null",
+            "object"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "agentId": {
+              "type": [
+                "string",
+                "null",
+                "integer"
+              ],
+              "format": "int64",
+              "pattern": "([0-9]+)"
+            },
+            "status": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "ONLINE",
+                "OFFLINE"
+              ],
+              "maxLength": 100,
+              "minLength": 0
+            }
+          },
+          "required": [
+            "agentId",
+            "status"
+          ]
+        }
+      },
+      "errorJson": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "errorCode": {
+            "type": "string",
+            "enum": [
+              "BAD_REQUEST",
+              "UNAUTHORIZED",
+              "INVALID_OAUTH",
+              "SCOPE_MISMATCH",
+              "OAUTH_ORG_MISMATCH",
+              "FORBIDDEN",
+              "LICENSE_ACCESS_LIMITED",
+              "URL_NOT_FOUND",
+              "METHOD_NOT_ALLOWED",
+              "RESOURCE_SIZE_EXCEEDED",
+              "UNSUPPORTED_MEDIA_TYPE",
+              "INVALID_DATA",
+              "EMPTY_PAYLOAD",
+              "UNPROCESSABLE_ENTITY",
+              "ONLY_LIVECHAT_USER",
+              "DUPLICATE_CONTRACT",
+              "INTEGRATION_ADMIN_ERROR",
+              "THRESHOLD_EXCEEDED",
+              "TOO_MANY_REQUESTS",
+              "INTERNAL_SERVER_ERROR"
+            ]
+          }
+        },
+        "required": [
+          "errorCode",
+          "message"
+        ]
+      },
+      "errorDetailArr": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "fieldName": {
+              "type": "string"
+            },
+            "errorType": {
+              "type": "string",
+              "enum": [
+                "invalid",
+                "duplicate",
+                "missing"
+              ]
+            },
+            "errorMessage": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "errorMessage",
+            "errorType",
+            "fieldName"
+          ]
+        }
+      }
+    },
+    "responses": {
+      "getCurrentAvailability": {
+        "description": "getCurrentAvailability template definitions",
+        "content": {
+          "application/json": {
+            "schema": {
+              "allOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "chatStatus": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "enum": [
+                              "ONLINE",
+                              "OFFLINE"
+                            ],
+                            "maxLength": 100,
+                            "minLength": 0
+                          },
+                          "phoneMode": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "enum": [
+                              "PHONE",
+                              "WEB",
+                              null
+                            ],
+                            "maxLength": 100,
+                            "minLength": 0
+                          },
+                          "phoneStatus": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "enum": [
+                              "ONLINE",
+                              "OFFLINE",
+                              "BUSY"
+                            ],
+                            "maxLength": 100,
+                            "minLength": 0
+                          },
+                          "mailStatus": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "enum": [
+                              "ONLINE",
+                              "OFFLINE"
+                            ],
+                            "maxLength": 100,
+                            "minLength": 0
+                          },
+                          "presenceStatus": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "enum": [
+                              "ONLINE",
+                              "OFFLINE"
+                            ],
+                            "maxLength": 100,
+                            "minLength": 0
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": [
+                    "null",
+                    "object"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "data": {
+                      "type": [
+                        "null",
+                        "array"
+                      ],
+                      "items": {
+                        "type": [
+                          "null",
+                          "object"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "agentId": {
+                            "type": [
+                              "string",
+                              "null",
+                              "integer"
+                            ],
+                            "format": "int64",
+                            "pattern": "([0-9]+)"
+                          },
+                          "status": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "enum": [
+                              "ONLINE",
+                              "OFFLINE"
+                            ],
+                            "maxLength": 100,
+                            "minLength": 0
+                          }
+                        },
+                        "required": [
+                          "agentId",
+                          "status"
+                        ]
+                      }
+                    },
+                    "hasMore": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "totalAgentsCount": {
+                      "type": [
+                        "string",
+                        "null",
+                        "integer"
+                      ],
+                      "format": "int32",
+                      "pattern": "([0-9]+)"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "hasMore",
+                    "totalAgentsCount"
+                  ]
+                }
+              ]
+            },
+            "examples": {
+              "Valid responses Definitions": {
+                "value": {
+                  "data": [
+                    {
+                      "chatStatus": "ONLINE",
+                      "agentId": "892000000008734",
+                      "phoneMode": "WEB",
+                      "phoneStatus": "ONLINE",
+                      "mailStatus": "OFFLINE",
+                      "presenceStatus": "ONLINE",
+                      "status": "ONLINE"
+                    },
+                    {
+                      "chatStatus": "ONLINE",
+                      "agentId": "8920000000056010",
+                      "phoneMode": "WEB",
+                      "phoneStatus": "ONLINE",
+                      "mailStatus": "OFFLINE",
+                      "presenceStatus": "ONLINE",
+                      "status": "ONLINE"
+                    }
+                  ],
+                  "totalAgentsCount": "2",
+                  "hasMore": false
+                }
+              }
+            }
+          }
+        }
+      },
+      "getConfig": {
+        "description": "getConfig template definitions",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": [
+                "null",
+                "object"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "agentIdleTime": {
+                  "type": [
+                    "string",
+                    "null",
+                    "integer"
+                  ],
+                  "format": "int32",
+                  "maximum": 360,
+                  "minimum": 1,
+                  "pattern": "([0-9]+)"
+                },
+                "treatIdleAgentsAsOffline": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "agentIdleTime",
+                "treatIdleAgentsAsOffline"
+              ]
+            },
+            "examples": {
+              "Valid responses Definitions": {
+                "value": {
+                  "agentIdleTime": "30",
+                  "treatIdleAgentsAsOffline": true
+                }
+              }
+            }
+          }
+        }
+      },
+      "emptyResponse": {
+        "description": "No content"
+      },
+      "multipleUnprocessEntityResponse": {
+        "description": "This errorCode value appears if the input does not fulfil the conditions necessary for successfully executing the API.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "errorCode": {
+                      "type": "string",
+                      "enum": [
+                        "BAD_REQUEST",
+                        "UNAUTHORIZED",
+                        "INVALID_OAUTH",
+                        "SCOPE_MISMATCH",
+                        "OAUTH_ORG_MISMATCH",
+                        "FORBIDDEN",
+                        "LICENSE_ACCESS_LIMITED",
+                        "URL_NOT_FOUND",
+                        "METHOD_NOT_ALLOWED",
+                        "RESOURCE_SIZE_EXCEEDED",
+                        "UNSUPPORTED_MEDIA_TYPE",
+                        "INVALID_DATA",
+                        "EMPTY_PAYLOAD",
+                        "UNPROCESSABLE_ENTITY",
+                        "ONLY_LIVECHAT_USER",
+                        "DUPLICATE_CONTRACT",
+                        "INTEGRATION_ADMIN_ERROR",
+                        "THRESHOLD_EXCEEDED",
+                        "TOO_MANY_REQUESTS",
+                        "INTERNAL_SERVER_ERROR"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "errorCode",
+                    "message"
+                  ]
+                },
+                {
+                  "additionalProperties": false,
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "message": {
+                          "type": "string"
+                        },
+                        "errorCode": {
+                          "type": "string",
+                          "enum": [
+                            "BAD_REQUEST",
+                            "UNAUTHORIZED",
+                            "INVALID_OAUTH",
+                            "SCOPE_MISMATCH",
+                            "OAUTH_ORG_MISMATCH",
+                            "FORBIDDEN",
+                            "LICENSE_ACCESS_LIMITED",
+                            "URL_NOT_FOUND",
+                            "METHOD_NOT_ALLOWED",
+                            "RESOURCE_SIZE_EXCEEDED",
+                            "UNSUPPORTED_MEDIA_TYPE",
+                            "INVALID_DATA",
+                            "EMPTY_PAYLOAD",
+                            "UNPROCESSABLE_ENTITY",
+                            "ONLY_LIVECHAT_USER",
+                            "DUPLICATE_CONTRACT",
+                            "INTEGRATION_ADMIN_ERROR",
+                            "THRESHOLD_EXCEEDED",
+                            "TOO_MANY_REQUESTS",
+                            "INTERNAL_SERVER_ERROR"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "errorCode",
+                        "message"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "errors": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "fieldName": {
+                                "type": "string"
+                              },
+                              "errorType": {
+                                "type": "string",
+                                "enum": [
+                                  "invalid",
+                                  "duplicate",
+                                  "missing"
+                                ]
+                              },
+                              "errorMessage": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "errorMessage",
+                              "errorType",
+                              "fieldName"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "errors"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "parameters": {
+      "departmentId": {
+        "name": "departmentId",
+        "in": "query",
+        "description": "ID of the department from which the availability details should be fetched. To include all accessible departments, pass the value of this key as @-1@.",
+        "required": true,
+        "style": "form",
+        "explode": true,
+        "schema": {
+          "type": [
+            "string",
+            "null",
+            "integer"
+          ],
+          "format": "int64",
+          "description": "ID of the department from which the availability details should be fetched. To include all accessible departments, pass the value of this key as @-1@.",
+          "pattern": "([0-9]+)"
+        }
+      },
+      "limit": {
+        "name": "limit",
+        "in": "query",
+        "description": "Number of agents to list. The default value is 20 and the maximum value allowed is 6000.",
+        "required": false,
+        "style": "form",
+        "explode": true,
+        "schema": {
+          "type": [
+            "string",
+            "null",
+            "integer"
+          ],
+          "format": "int32",
+          "description": "Number of agents to list. The default value is 20 and the maximum value allowed is 6000.",
+          "pattern": "([0-9]+)"
+        }
+      },
+      "orgId": {
+        "name": "orgId",
+        "in": "query",
+        "description": "Unique ID of the organization",
+        "required": true,
+        "style": "form",
+        "explode": true,
+        "schema": {
+          "type": "string",
+          "format": "int32",
+          "pattern": "([0-9]+)",
+          "x-custom-parameters-attributes": {}
+        }
+      }
+    },
+    "requestBodies": {
+      "getConfig": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": [
+                "null",
+                "object"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "agentIdleTime": {
+                  "type": [
+                    "string",
+                    "null",
+                    "integer"
+                  ],
+                  "format": "int32",
+                  "maximum": 360,
+                  "minimum": 1,
+                  "pattern": "([0-9]+)"
+                },
+                "treatIdleAgentsAsOffline": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "examples": {
+              "Valid requestBody Definitions": {
+                "value": {
+                  "agentIdleTime": "30",
+                  "treatIdleAgentsAsOffline": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "cookie-auth": {
+        "type": "apiKey",
+        "name": "X-CSRF-TOKEN",
+        "in": "cookie"
+      },
+      "org-oauth": {
+        "type": "oauth2",
+        "description": "Org OAuth description",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "/oauth/v2/org/auth",
+            "tokenUrl": "/oauth/v2/token",
+            "scopes": {
+              "Desk.accessAll.ALL": "All Operations on data generated by Zoho Desk"
+            }
+          }
+        }
+      },
+      "iam-oauth2-schema": {
+        "type": "oauth2",
+        "description": "Oauth description",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "/oauth/v2/auth",
+            "tokenUrl": "/oauth/v2/token",
+            "scopes": {
+              "Desk.zia.create": "CREATE Operations on data generated by ZIA",
+              "Desk.zia.update": "UPDATE Operations on data generated by ZIA",
+              "Desk.zia.read": "READ Operations on data generated by ZIA",
+              "Desk.zia.delete": "DELETE Operations on data generated by ZIA",
+              "Desk.calls.create": "CREATE operations on calls module",
+              "Desk.calls.update": "UPDATE operations on calls module",
+              "Desk.calls.read": "READ operations on calls module",
+              "Desk.calls.delete": "DELETE operations on calls module",
+              "Desk.extensions.create": "To create stored data, extension logs, and configuration params",
+              "Desk.extensions.read": "To read stored data, extension logs, and configuration params",
+              "Desk.extensions.update": "To update stored data, extension logs, and configuration params",
+              "Desk.extensions.delete": "To delete stored data, extension logs, and configuration params",
+              "Desk.search.read": "READ Search across data in your desk account.",
+              "Desk.events.create": "CREATE Desk events",
+              "Desk.events.update": "UPDATE Desk events",
+              "Desk.events.read": "READ Desk events",
+              "Desk.events.delete": "DELETE Desk events",
+              "Desk.articles.create": "CREATE Articles and its sub resources",
+              "Desk.articles.update": "UPDATE Articles and its sub resources",
+              "Desk.articles.read": "READ Articles and its sub resources",
+              "Desk.articles.delete": "DELETE Articles and its sub resources",
+              "Desk.basic.create": "CREATE Basic desk data such as organizations,agents,departments,role,profile,group",
+              "Desk.basic.update": "UPDATE Basic desk data such as organizations,agents,departments,role,profile,group",
+              "Desk.basic.read": "READ Basic desk data such as organizations,agents,departments,role,profile,group",
+              "Desk.basic.delete": "DELETE Basic desk data such as organizations,agents,departments,role,profile,group",
+              "Desk.tasks.create": "CREATE Tasks and its sub resources",
+              "Desk.tasks.read": "READ Tasks and its sub resources",
+              "Desk.tasks.update": "UPDATE Tasks and its sub resources",
+              "Desk.tasks.delete": "DELETE Tasks and its sub resources",
+              "Desk.settings.create": "CREATE All settings data such as customizations,automations,permissions,organization,license",
+              "Desk.settings.update": "UPDATE All settings data such as customizations,automations,permissions,organization,license",
+              "Desk.settings.read": "READ All settings data such as customizations,automations,permissions,organization,license",
+              "Desk.settings.delete": "DELETE All settings data such as customizations,automations,permissions,organization,license",
+              "Desk.contacts.create": "CREATE Contacts and its sub resources",
+              "Desk.contacts.update": "UPDATE Contacts and its sub resources",
+              "Desk.contacts.read": "READ Contacts and its sub resources",
+              "Desk.contacts.delete": "DELETE Contacts and its sub resources",
+              "Desk.feeds.create": "CREATE Feeds resource",
+              "Desk.feeds.update": "UPDATE Feeds resource",
+              "Desk.feeds.read": "READ Feeds resource",
+              "Desk.feeds.delete": "DELETE Feeds resource",
+              "Desk.tickets.create": "CREATE Tickets and its sub resources",
+              "Desk.tickets.update": "UPDATE Tickets and its sub resources",
+              "Desk.tickets.read": "READ Tickets and its sub resources",
+              "Desk.tickets.delete": "DELETE Tickets and its sub resources",
+              "Desk.phonebridge.read": "READ phonebridge",
+              "Desk.phonebridge.create": "CREATE phonebridge",
+              "Desk.community.create": "CREATE Operations on community topics, comments and categories",
+              "Desk.community.update": "UPDATE Operations on community topics, comments and categories",
+              "Desk.community.read": "READ Operations on community topics, comments and categories",
+              "Desk.community.delete": "DELETE Operations on community topics, comments and categories",
+              "Desk.imports": "CUSTOM Grants access to import data into Zoho Desk modules",
+              "Desk.exports": "CUSTOM Scope for Zoho Desk Export API's for ZohoDesk Modules",
+              "Desk.products.create": "CREATE Allow operations on products",
+              "Desk.products.update": "UPDATE Allow operations on products",
+              "Desk.products.read": "READ Allow operations on products",
+              "Desk.products.delete": "DELETE Allow operations on products",
+              "Desk.settings.extension.create": "CREATE Allow access to all extension related data",
+              "Desk.settings.extension.update": "UPDATE Allow access to all extension related data",
+              "Desk.settings.extension.read": "READ Allow access to all extension related data",
+              "Desk.settings.extension.delete": "DELETE Allow access to all extension related data",
+              "Desk.activities.create": "CREATE To manage activities such as tasks, calls, events and its sub resources",
+              "Desk.activities.read": "READ To manage activities such as tasks, calls, events and its sub resources",
+              "Desk.activities.update": "UPDATE To manage activities such as tasks, calls, events and its sub resources",
+              "Desk.activities.delete": "DELETE To manage activities such as tasks, calls, events and its sub resources",
+              "Desk.deskOembed.read": "null",
+              "Desk.integrations.create": "Grants access to create integration related data",
+              "Desk.integrations.update": "Grants access to update integration related data",
+              "Desk.integrations.read": "Grants access to read integration related data",
+              "Desk.integrations.delete": "Grants access to delete integration related data"
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-entity": "AgentPresence"
+}

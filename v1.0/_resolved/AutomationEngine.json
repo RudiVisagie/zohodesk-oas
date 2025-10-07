@@ -1,0 +1,2236 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "AutomationEngine",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/automationEngine/engineSupportedActions": {
+      "get": {
+        "tags": [
+          "AutomationEngine"
+        ],
+        "summary": "Get Supported Actions of an Engine",
+        "description": "This API fetches the supported Actions of an AutomationEngine",
+        "operationId": "getSupportedActionsEngine",
+        "parameters": [
+          {
+            "name": "engineSysName",
+            "in": "query",
+            "description": " AutomationEngine's system name",
+            "required": false,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": " AutomationEngine's system name",
+              "maxLength": 100,
+              "minLength": 0
+            }
+          },
+          {
+            "name": "engineId",
+            "in": "query",
+            "description": "AutomationEngine's id",
+            "required": true,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": [
+                "string",
+                "null",
+                "integer"
+              ],
+              "format": "int32",
+              "description": "AutomationEngine's id",
+              "pattern": "([0-9]+)"
+            }
+          },
+          {
+            "name": "orgId",
+            "in": "query",
+            "description": "Unique ID of the organization",
+            "required": true,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "string",
+              "format": "int32",
+              "pattern": "([0-9]+)",
+              "x-custom-parameters-attributes": {}
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "supportedActionsResponse template definitions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": [
+                    "null",
+                    "object"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "engineName": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 100,
+                      "minLength": 0
+                    },
+                    "actions": {
+                      "type": [
+                        "null",
+                        "array"
+                      ],
+                      "items": {
+                        "type": [
+                          "null",
+                          "object"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "async": {
+                            "type": [
+                              "boolean",
+                              "null"
+                            ]
+                          },
+                          "name": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "maxLength": 200,
+                            "minLength": 0
+                          },
+                          "reusable": {
+                            "type": [
+                              "boolean",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "async",
+                          "name",
+                          "reusable"
+                        ]
+                      }
+                    },
+                    "modules": {
+                      "type": [
+                        "null",
+                        "array"
+                      ],
+                      "items": {
+                        "type": [
+                          "null",
+                          "object"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "name": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "maxLength": 100,
+                            "minLength": 0
+                          },
+                          "actions": {
+                            "type": [
+                              "null",
+                              "array"
+                            ],
+                            "items": {
+                              "type": [
+                                "null",
+                                "object"
+                              ],
+                              "additionalProperties": false,
+                              "properties": {
+                                "async": {
+                                  "type": [
+                                    "boolean",
+                                    "null"
+                                  ]
+                                },
+                                "name": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "maxLength": 200,
+                                  "minLength": 0
+                                },
+                                "reusable": {
+                                  "type": [
+                                    "boolean",
+                                    "null"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "async",
+                                "name",
+                                "reusable"
+                              ]
+                            }
+                          },
+                          "events": {
+                            "type": [
+                              "null",
+                              "array"
+                            ],
+                            "items": {
+                              "type": [
+                                "null",
+                                "object"
+                              ],
+                              "additionalProperties": false,
+                              "properties": {
+                                "name": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "maxLength": 100,
+                                  "minLength": 0
+                                },
+                                "submodule": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "maxLength": 100,
+                                  "minLength": 0
+                                },
+                                "actions": {
+                                  "type": [
+                                    "null",
+                                    "array"
+                                  ],
+                                  "items": {
+                                    "type": [
+                                      "null",
+                                      "object"
+                                    ],
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "async": {
+                                        "type": [
+                                          "boolean",
+                                          "null"
+                                        ]
+                                      },
+                                      "name": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ],
+                                        "maxLength": 200,
+                                        "minLength": 0
+                                      },
+                                      "reusable": {
+                                        "type": [
+                                          "boolean",
+                                          "null"
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "async",
+                                      "name",
+                                      "reusable"
+                                    ]
+                                  }
+                                }
+                              },
+                              "required": [
+                                "actions",
+                                "name",
+                                "submodule"
+                              ]
+                            }
+                          }
+                        },
+                        "required": [
+                          "actions",
+                          "events",
+                          "name"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "actions",
+                    "engineName",
+                    "modules"
+                  ]
+                },
+                "examples": {
+                  "Valid responses Definitions": {
+                    "value": {
+                      "engineName": "WORKFLOWS",
+                      "actions": [
+                        {
+                          "async": true,
+                          "name": "StopEngine",
+                          "reusable": true
+                        },
+                        {
+                          "async": true,
+                          "name": "StartEngine",
+                          "reusable": true
+                        }
+                      ],
+                      "modules": [
+                        {
+                          "name": "TICKETS",
+                          "actions": [
+                            {
+                              "async": true,
+                              "name": "StopEngine",
+                              "reusable": true
+                            },
+                            {
+                              "async": true,
+                              "name": "StartEngine",
+                              "reusable": true
+                            }
+                          ],
+                          "events": [
+                            {
+                              "name": "CREATE",
+                              "submodule": "",
+                              "actions": [
+                                {
+                                  "async": true,
+                                  "name": "LogCreate",
+                                  "reusable": true
+                                },
+                                {
+                                  "async": true,
+                                  "name": "NotifyCreate",
+                                  "reusable": true
+                                }
+                              ]
+                            },
+                            {
+                              "name": "UPDATE",
+                              "submodule": null,
+                              "actions": [
+                                {
+                                  "async": true,
+                                  "name": "NotifyUpdate",
+                                  "reusable": true
+                                },
+                                {
+                                  "async": true,
+                                  "name": "LogUpdate",
+                                  "reusable": true
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "name": "CUSTOM_MODULE",
+                          "actions": [
+                            {
+                              "async": true,
+                              "name": "StartEngine",
+                              "reusable": true
+                            },
+                            {
+                              "async": true,
+                              "name": "StopEngine",
+                              "reusable": true
+                            }
+                          ],
+                          "events": [
+                            {
+                              "name": "CREATE",
+                              "submodule": "",
+                              "actions": [
+                                {
+                                  "async": true,
+                                  "name": "LogCreate",
+                                  "reusable": true
+                                },
+                                {
+                                  "async": true,
+                                  "name": "NotifyCreate",
+                                  "reusable": true
+                                }
+                              ]
+                            },
+                            {
+                              "name": "UPDATE",
+                              "submodule": null,
+                              "actions": [
+                                {
+                                  "async": true,
+                                  "name": "LogUpdate",
+                                  "reusable": true
+                                },
+                                {
+                                  "async": true,
+                                  "name": "NotifyUpdate",
+                                  "reusable": true
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "Desk.settings.READ"
+            ]
+          }
+        ],
+        "x-audience": [
+          "external-public"
+        ]
+      }
+    },
+    "/api/v1/engines/{engineId}/modules": {
+      "get": {
+        "tags": [
+          "AutomationEngine"
+        ],
+        "summary": "Get supported modules of an engine",
+        "description": "This API gives the supported modules of an engine.",
+        "operationId": "getSupportedModulesOfEngine",
+        "parameters": [
+          {
+            "name": "engineId",
+            "in": "path",
+            "description": "The id  of the engine.",
+            "required": true,
+            "style": "simple",
+            "explode": false,
+            "schema": {
+              "type": [
+                "string",
+                "null",
+                "integer"
+              ],
+              "format": "int64",
+              "pattern": "([0-9]+)"
+            }
+          },
+          {
+            "name": "orgId",
+            "in": "query",
+            "description": "Unique ID of the organization",
+            "required": true,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "string",
+              "format": "int32",
+              "pattern": "([0-9]+)",
+              "x-custom-parameters-attributes": {}
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Supported modules of the engine",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": [
+                        "array",
+                        "null"
+                      ],
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "displayLabel": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "apiName": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "id": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "isCustomModule": {
+                            "type": [
+                              "boolean",
+                              "null"
+                            ]
+                          },
+                          "isDeptSpecific": {
+                            "type": [
+                              "boolean",
+                              "null"
+                            ]
+                          },
+                          "i18NLabel": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "apiName",
+                          "displayLabel",
+                          "i18NLabel",
+                          "id",
+                          "isCustomModule",
+                          "isDeptSpecific"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                },
+                "examples": {
+                  "default": {
+                    "value": {
+                      "data": [
+                        {
+                          "displayLabel": "Tickets",
+                          "apiName": "tickets",
+                          "id": "1000000000585",
+                          "isCustomModule": false,
+                          "isDeptSpecific": true,
+                          "i18NLabel": "Tickets"
+                        },
+                        {
+                          "displayLabel": "Contacts",
+                          "apiName": "contacts",
+                          "id": "1000000000587",
+                          "isCustomModule": false,
+                          "isDeptSpecific": false,
+                          "i18NLabel": "Contacts"
+                        },
+                        {
+                          "displayLabel": "Accounts",
+                          "apiName": "accounts",
+                          "id": "1000000000589",
+                          "isCustomModule": false,
+                          "isDeptSpecific": true,
+                          "i18NLabel": "Accounts"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "Desk.settings.READ"
+            ]
+          }
+        ],
+        "x-audience": [
+          "external-public"
+        ],
+        "x-custom-url-attributes": {
+          "security": {
+            "throttle": {
+              "policy": "ReadAPI_Standard_UserPolicy"
+            },
+            "extraparams": {
+              "disable": true,
+              "ignore": false
+            },
+            "authentication": {}
+          },
+          "clan-group": "automation",
+          "apihash": "552a042d480a07bf0ec5243391e3a355",
+          "module-group": "automation",
+          "apimethod": "com.zoho.desk.automationengine.restapi.AutomationEngineService.getEngineSupportedModules"
+        }
+      }
+    },
+    "/api/v1/engines/{engineId}/modules/{moduleId}/events": {
+      "get": {
+        "tags": [
+          "AutomationEngine"
+        ],
+        "summary": "Get supported events in a module of a specific engine",
+        "description": "This API gives the supported events in a module of a specific engine.",
+        "operationId": "getSupportedEventsOfModule",
+        "parameters": [
+          {
+            "name": "engineId",
+            "in": "path",
+            "description": "The id of the engine.",
+            "required": true,
+            "style": "simple",
+            "explode": false,
+            "schema": {
+              "type": [
+                "string",
+                "null",
+                "integer"
+              ],
+              "format": "int64",
+              "pattern": "([0-9]+)"
+            }
+          },
+          {
+            "name": "moduleId",
+            "in": "path",
+            "description": "The id of the module.",
+            "required": true,
+            "style": "simple",
+            "explode": false,
+            "schema": {
+              "type": [
+                "string",
+                "null",
+                "integer"
+              ],
+              "format": "int64",
+              "pattern": "([0-9]+)"
+            }
+          },
+          {
+            "name": "orgId",
+            "in": "query",
+            "description": "Unique ID of the organization",
+            "required": true,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "string",
+              "format": "int32",
+              "pattern": "([0-9]+)",
+              "x-custom-parameters-attributes": {}
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Supported events in a module of a specific engine",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": [
+                        "array",
+                        "null"
+                      ],
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "displayLabel": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "module": {
+                            "type": "object",
+                            "properties": {
+                              "displayLabel": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "apiName": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "id": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "apiName",
+                              "displayLabel",
+                              "id"
+                            ]
+                          },
+                          "baseEvent": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "sysName": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "baseEvent",
+                          "displayLabel",
+                          "module",
+                          "sysName"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                },
+                "examples": {
+                  "default": {
+                    "value": {
+                      "data": [
+                        {
+                          "displayLabel": "Ticket Created",
+                          "module": {
+                            "displayLabel": "Tickets",
+                            "apiName": "tickets",
+                            "id": "1000000000585"
+                          },
+                          "baseEvent": "CREATE",
+                          "sysName": "tickets_create"
+                        },
+                        {
+                          "displayLabel": "Ticket Updated",
+                          "module": {
+                            "displayLabel": "Tickets",
+                            "apiName": "tickets",
+                            "id": "1000000000585"
+                          },
+                          "baseEvent": "UPDATE",
+                          "sysName": "tickets_update"
+                        },
+                        {
+                          "displayLabel": "Ticket Deleted",
+                          "module": {
+                            "displayLabel": "Tickets",
+                            "apiName": "tickets",
+                            "id": "1000000000585"
+                          },
+                          "baseEvent": "DELETE",
+                          "sysName": "tickets_delete"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "Desk.settings.READ"
+            ]
+          }
+        ],
+        "x-audience": [
+          "external-public"
+        ],
+        "x-custom-url-attributes": {
+          "security": {
+            "throttle": {
+              "policy": "ReadAPI_Standard_UserPolicy"
+            },
+            "extraparams": {
+              "disable": true,
+              "ignore": false
+            },
+            "authentication": {}
+          },
+          "clan-group": "automation",
+          "apihash": "0b8de3fa4b4fd3b05739f4193ed5bdfa",
+          "module-group": "automation",
+          "apimethod": "com.zoho.desk.automationengine.restapi.AutomationEngineService.getModuleSupportedEvents"
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "actionObject": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "async": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 200,
+            "minLength": 0
+          },
+          "reusable": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "async",
+          "name",
+          "reusable"
+        ]
+      },
+      "actions": {
+        "type": [
+          "null",
+          "array"
+        ],
+        "items": {
+          "type": [
+            "null",
+            "object"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "async": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 200,
+              "minLength": 0
+            },
+            "reusable": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "async",
+            "name",
+            "reusable"
+          ]
+        }
+      },
+      "eventsObject": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 100,
+            "minLength": 0
+          },
+          "submodule": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 100,
+            "minLength": 0
+          },
+          "actions": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": [
+                "null",
+                "object"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "async": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 200,
+                  "minLength": 0
+                },
+                "reusable": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "async",
+                "name",
+                "reusable"
+              ]
+            }
+          }
+        },
+        "required": [
+          "actions",
+          "name",
+          "submodule"
+        ]
+      },
+      "events": {
+        "type": [
+          "null",
+          "array"
+        ],
+        "items": {
+          "type": [
+            "null",
+            "object"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 100,
+              "minLength": 0
+            },
+            "submodule": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 100,
+              "minLength": 0
+            },
+            "actions": {
+              "type": [
+                "null",
+                "array"
+              ],
+              "items": {
+                "type": [
+                  "null",
+                  "object"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "async": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 200,
+                    "minLength": 0
+                  },
+                  "reusable": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "async",
+                  "name",
+                  "reusable"
+                ]
+              }
+            }
+          },
+          "required": [
+            "actions",
+            "name",
+            "submodule"
+          ]
+        }
+      },
+      "modulesObject": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 100,
+            "minLength": 0
+          },
+          "actions": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": [
+                "null",
+                "object"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "async": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 200,
+                  "minLength": 0
+                },
+                "reusable": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "async",
+                "name",
+                "reusable"
+              ]
+            }
+          },
+          "events": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": [
+                "null",
+                "object"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 100,
+                  "minLength": 0
+                },
+                "submodule": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 100,
+                  "minLength": 0
+                },
+                "actions": {
+                  "type": [
+                    "null",
+                    "array"
+                  ],
+                  "items": {
+                    "type": [
+                      "null",
+                      "object"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "async": {
+                        "type": [
+                          "boolean",
+                          "null"
+                        ]
+                      },
+                      "name": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "maxLength": 200,
+                        "minLength": 0
+                      },
+                      "reusable": {
+                        "type": [
+                          "boolean",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "async",
+                      "name",
+                      "reusable"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "actions",
+                "name",
+                "submodule"
+              ]
+            }
+          }
+        },
+        "required": [
+          "actions",
+          "events",
+          "name"
+        ]
+      },
+      "modules": {
+        "type": [
+          "null",
+          "array"
+        ],
+        "items": {
+          "type": [
+            "null",
+            "object"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 100,
+              "minLength": 0
+            },
+            "actions": {
+              "type": [
+                "null",
+                "array"
+              ],
+              "items": {
+                "type": [
+                  "null",
+                  "object"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "async": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 200,
+                    "minLength": 0
+                  },
+                  "reusable": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "async",
+                  "name",
+                  "reusable"
+                ]
+              }
+            },
+            "events": {
+              "type": [
+                "null",
+                "array"
+              ],
+              "items": {
+                "type": [
+                  "null",
+                  "object"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 100,
+                    "minLength": 0
+                  },
+                  "submodule": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 100,
+                    "minLength": 0
+                  },
+                  "actions": {
+                    "type": [
+                      "null",
+                      "array"
+                    ],
+                    "items": {
+                      "type": [
+                        "null",
+                        "object"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "async": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
+                        },
+                        "name": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 200,
+                          "minLength": 0
+                        },
+                        "reusable": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "async",
+                        "name",
+                        "reusable"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "actions",
+                  "name",
+                  "submodule"
+                ]
+              }
+            }
+          },
+          "required": [
+            "actions",
+            "events",
+            "name"
+          ]
+        }
+      },
+      "EngineModule": {
+        "type": "object",
+        "properties": {
+          "displayLabel": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "apiName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "isCustomModule": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "isDeptSpecific": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "i18NLabel": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "apiName",
+          "displayLabel",
+          "i18NLabel",
+          "id",
+          "isCustomModule",
+          "isDeptSpecific"
+        ]
+      },
+      "EngineModulesResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "object",
+              "properties": {
+                "displayLabel": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "apiName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "isCustomModule": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "isDeptSpecific": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "i18NLabel": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "apiName",
+                "displayLabel",
+                "i18NLabel",
+                "id",
+                "isCustomModule",
+                "isDeptSpecific"
+              ]
+            }
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "Module": {
+        "type": "object",
+        "properties": {
+          "displayLabel": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "apiName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "apiName",
+          "displayLabel",
+          "id"
+        ]
+      },
+      "ModuleEvent": {
+        "type": "object",
+        "properties": {
+          "displayLabel": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "module": {
+            "type": "object",
+            "properties": {
+              "displayLabel": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "apiName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "apiName",
+              "displayLabel",
+              "id"
+            ]
+          },
+          "baseEvent": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sysName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "baseEvent",
+          "displayLabel",
+          "module",
+          "sysName"
+        ]
+      },
+      "ModuleEventsResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "object",
+              "properties": {
+                "displayLabel": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "module": {
+                  "type": "object",
+                  "properties": {
+                    "displayLabel": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "apiName": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "id": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "apiName",
+                    "displayLabel",
+                    "id"
+                  ]
+                },
+                "baseEvent": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "sysName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "baseEvent",
+                "displayLabel",
+                "module",
+                "sysName"
+              ]
+            }
+          }
+        },
+        "required": [
+          "data"
+        ]
+      }
+    },
+    "responses": {
+      "supportedActionsResponse": {
+        "description": "supportedActionsResponse template definitions",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": [
+                "null",
+                "object"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "engineName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 100,
+                  "minLength": 0
+                },
+                "actions": {
+                  "type": [
+                    "null",
+                    "array"
+                  ],
+                  "items": {
+                    "type": [
+                      "null",
+                      "object"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "async": {
+                        "type": [
+                          "boolean",
+                          "null"
+                        ]
+                      },
+                      "name": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "maxLength": 200,
+                        "minLength": 0
+                      },
+                      "reusable": {
+                        "type": [
+                          "boolean",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "async",
+                      "name",
+                      "reusable"
+                    ]
+                  }
+                },
+                "modules": {
+                  "type": [
+                    "null",
+                    "array"
+                  ],
+                  "items": {
+                    "type": [
+                      "null",
+                      "object"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "name": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "maxLength": 100,
+                        "minLength": 0
+                      },
+                      "actions": {
+                        "type": [
+                          "null",
+                          "array"
+                        ],
+                        "items": {
+                          "type": [
+                            "null",
+                            "object"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "async": {
+                              "type": [
+                                "boolean",
+                                "null"
+                              ]
+                            },
+                            "name": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 200,
+                              "minLength": 0
+                            },
+                            "reusable": {
+                              "type": [
+                                "boolean",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "async",
+                            "name",
+                            "reusable"
+                          ]
+                        }
+                      },
+                      "events": {
+                        "type": [
+                          "null",
+                          "array"
+                        ],
+                        "items": {
+                          "type": [
+                            "null",
+                            "object"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "name": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 100,
+                              "minLength": 0
+                            },
+                            "submodule": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 100,
+                              "minLength": 0
+                            },
+                            "actions": {
+                              "type": [
+                                "null",
+                                "array"
+                              ],
+                              "items": {
+                                "type": [
+                                  "null",
+                                  "object"
+                                ],
+                                "additionalProperties": false,
+                                "properties": {
+                                  "async": {
+                                    "type": [
+                                      "boolean",
+                                      "null"
+                                    ]
+                                  },
+                                  "name": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "maxLength": 200,
+                                    "minLength": 0
+                                  },
+                                  "reusable": {
+                                    "type": [
+                                      "boolean",
+                                      "null"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "async",
+                                  "name",
+                                  "reusable"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "actions",
+                            "name",
+                            "submodule"
+                          ]
+                        }
+                      }
+                    },
+                    "required": [
+                      "actions",
+                      "events",
+                      "name"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "actions",
+                "engineName",
+                "modules"
+              ]
+            },
+            "examples": {
+              "Valid responses Definitions": {
+                "value": {
+                  "engineName": "WORKFLOWS",
+                  "actions": [
+                    {
+                      "async": true,
+                      "name": "StopEngine",
+                      "reusable": true
+                    },
+                    {
+                      "async": true,
+                      "name": "StartEngine",
+                      "reusable": true
+                    }
+                  ],
+                  "modules": [
+                    {
+                      "name": "TICKETS",
+                      "actions": [
+                        {
+                          "async": true,
+                          "name": "StopEngine",
+                          "reusable": true
+                        },
+                        {
+                          "async": true,
+                          "name": "StartEngine",
+                          "reusable": true
+                        }
+                      ],
+                      "events": [
+                        {
+                          "name": "CREATE",
+                          "submodule": "",
+                          "actions": [
+                            {
+                              "async": true,
+                              "name": "LogCreate",
+                              "reusable": true
+                            },
+                            {
+                              "async": true,
+                              "name": "NotifyCreate",
+                              "reusable": true
+                            }
+                          ]
+                        },
+                        {
+                          "name": "UPDATE",
+                          "submodule": null,
+                          "actions": [
+                            {
+                              "async": true,
+                              "name": "NotifyUpdate",
+                              "reusable": true
+                            },
+                            {
+                              "async": true,
+                              "name": "LogUpdate",
+                              "reusable": true
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "CUSTOM_MODULE",
+                      "actions": [
+                        {
+                          "async": true,
+                          "name": "StartEngine",
+                          "reusable": true
+                        },
+                        {
+                          "async": true,
+                          "name": "StopEngine",
+                          "reusable": true
+                        }
+                      ],
+                      "events": [
+                        {
+                          "name": "CREATE",
+                          "submodule": "",
+                          "actions": [
+                            {
+                              "async": true,
+                              "name": "LogCreate",
+                              "reusable": true
+                            },
+                            {
+                              "async": true,
+                              "name": "NotifyCreate",
+                              "reusable": true
+                            }
+                          ]
+                        },
+                        {
+                          "name": "UPDATE",
+                          "submodule": null,
+                          "actions": [
+                            {
+                              "async": true,
+                              "name": "LogUpdate",
+                              "reusable": true
+                            },
+                            {
+                              "async": true,
+                              "name": "NotifyUpdate",
+                              "reusable": true
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "engineModulesJson": {
+        "description": "Supported modules of the engine",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "data": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "displayLabel": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "apiName": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "id": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "isCustomModule": {
+                        "type": [
+                          "boolean",
+                          "null"
+                        ]
+                      },
+                      "isDeptSpecific": {
+                        "type": [
+                          "boolean",
+                          "null"
+                        ]
+                      },
+                      "i18NLabel": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "apiName",
+                      "displayLabel",
+                      "i18NLabel",
+                      "id",
+                      "isCustomModule",
+                      "isDeptSpecific"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "data"
+              ]
+            },
+            "examples": {
+              "default": {
+                "value": {
+                  "data": [
+                    {
+                      "displayLabel": "Tickets",
+                      "apiName": "tickets",
+                      "id": "1000000000585",
+                      "isCustomModule": false,
+                      "isDeptSpecific": true,
+                      "i18NLabel": "Tickets"
+                    },
+                    {
+                      "displayLabel": "Contacts",
+                      "apiName": "contacts",
+                      "id": "1000000000587",
+                      "isCustomModule": false,
+                      "isDeptSpecific": false,
+                      "i18NLabel": "Contacts"
+                    },
+                    {
+                      "displayLabel": "Accounts",
+                      "apiName": "accounts",
+                      "id": "1000000000589",
+                      "isCustomModule": false,
+                      "isDeptSpecific": true,
+                      "i18NLabel": "Accounts"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "moduleEventsJson": {
+        "description": "Supported events in a module of a specific engine",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "data": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "displayLabel": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "module": {
+                        "type": "object",
+                        "properties": {
+                          "displayLabel": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "apiName": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "id": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "apiName",
+                          "displayLabel",
+                          "id"
+                        ]
+                      },
+                      "baseEvent": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "sysName": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "baseEvent",
+                      "displayLabel",
+                      "module",
+                      "sysName"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "data"
+              ]
+            },
+            "examples": {
+              "default": {
+                "value": {
+                  "data": [
+                    {
+                      "displayLabel": "Ticket Created",
+                      "module": {
+                        "displayLabel": "Tickets",
+                        "apiName": "tickets",
+                        "id": "1000000000585"
+                      },
+                      "baseEvent": "CREATE",
+                      "sysName": "tickets_create"
+                    },
+                    {
+                      "displayLabel": "Ticket Updated",
+                      "module": {
+                        "displayLabel": "Tickets",
+                        "apiName": "tickets",
+                        "id": "1000000000585"
+                      },
+                      "baseEvent": "UPDATE",
+                      "sysName": "tickets_update"
+                    },
+                    {
+                      "displayLabel": "Ticket Deleted",
+                      "module": {
+                        "displayLabel": "Tickets",
+                        "apiName": "tickets",
+                        "id": "1000000000585"
+                      },
+                      "baseEvent": "DELETE",
+                      "sysName": "tickets_delete"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "cookie-auth": {
+        "type": "apiKey",
+        "name": "X-CSRF-TOKEN",
+        "in": "cookie"
+      },
+      "org-oauth": {
+        "type": "oauth2",
+        "description": "Org OAuth description",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "/oauth/v2/org/auth",
+            "tokenUrl": "/oauth/v2/token",
+            "scopes": {
+              "Desk.accessAll.ALL": "All Operations on data generated by Zoho Desk"
+            }
+          }
+        }
+      },
+      "iam-oauth2-schema": {
+        "type": "oauth2",
+        "description": "Oauth description",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "/oauth/v2/auth",
+            "tokenUrl": "/oauth/v2/token",
+            "scopes": {
+              "Desk.zia.create": "CREATE Operations on data generated by ZIA",
+              "Desk.zia.update": "UPDATE Operations on data generated by ZIA",
+              "Desk.zia.read": "READ Operations on data generated by ZIA",
+              "Desk.zia.delete": "DELETE Operations on data generated by ZIA",
+              "Desk.calls.create": "CREATE operations on calls module",
+              "Desk.calls.update": "UPDATE operations on calls module",
+              "Desk.calls.read": "READ operations on calls module",
+              "Desk.calls.delete": "DELETE operations on calls module",
+              "Desk.extensions.create": "To create stored data, extension logs, and configuration params",
+              "Desk.extensions.read": "To read stored data, extension logs, and configuration params",
+              "Desk.extensions.update": "To update stored data, extension logs, and configuration params",
+              "Desk.extensions.delete": "To delete stored data, extension logs, and configuration params",
+              "Desk.search.read": "READ Search across data in your desk account.",
+              "Desk.events.create": "CREATE Desk events",
+              "Desk.events.update": "UPDATE Desk events",
+              "Desk.events.read": "READ Desk events",
+              "Desk.events.delete": "DELETE Desk events",
+              "Desk.articles.create": "CREATE Articles and its sub resources",
+              "Desk.articles.update": "UPDATE Articles and its sub resources",
+              "Desk.articles.read": "READ Articles and its sub resources",
+              "Desk.articles.delete": "DELETE Articles and its sub resources",
+              "Desk.basic.create": "CREATE Basic desk data such as organizations,agents,departments,role,profile,group",
+              "Desk.basic.update": "UPDATE Basic desk data such as organizations,agents,departments,role,profile,group",
+              "Desk.basic.read": "READ Basic desk data such as organizations,agents,departments,role,profile,group",
+              "Desk.basic.delete": "DELETE Basic desk data such as organizations,agents,departments,role,profile,group",
+              "Desk.tasks.create": "CREATE Tasks and its sub resources",
+              "Desk.tasks.read": "READ Tasks and its sub resources",
+              "Desk.tasks.update": "UPDATE Tasks and its sub resources",
+              "Desk.tasks.delete": "DELETE Tasks and its sub resources",
+              "Desk.settings.create": "CREATE All settings data such as customizations,automations,permissions,organization,license",
+              "Desk.settings.update": "UPDATE All settings data such as customizations,automations,permissions,organization,license",
+              "Desk.settings.read": "READ All settings data such as customizations,automations,permissions,organization,license",
+              "Desk.settings.delete": "DELETE All settings data such as customizations,automations,permissions,organization,license",
+              "Desk.contacts.create": "CREATE Contacts and its sub resources",
+              "Desk.contacts.update": "UPDATE Contacts and its sub resources",
+              "Desk.contacts.read": "READ Contacts and its sub resources",
+              "Desk.contacts.delete": "DELETE Contacts and its sub resources",
+              "Desk.feeds.create": "CREATE Feeds resource",
+              "Desk.feeds.update": "UPDATE Feeds resource",
+              "Desk.feeds.read": "READ Feeds resource",
+              "Desk.feeds.delete": "DELETE Feeds resource",
+              "Desk.tickets.create": "CREATE Tickets and its sub resources",
+              "Desk.tickets.update": "UPDATE Tickets and its sub resources",
+              "Desk.tickets.read": "READ Tickets and its sub resources",
+              "Desk.tickets.delete": "DELETE Tickets and its sub resources",
+              "Desk.phonebridge.read": "READ phonebridge",
+              "Desk.phonebridge.create": "CREATE phonebridge",
+              "Desk.community.create": "CREATE Operations on community topics, comments and categories",
+              "Desk.community.update": "UPDATE Operations on community topics, comments and categories",
+              "Desk.community.read": "READ Operations on community topics, comments and categories",
+              "Desk.community.delete": "DELETE Operations on community topics, comments and categories",
+              "Desk.imports": "CUSTOM Grants access to import data into Zoho Desk modules",
+              "Desk.exports": "CUSTOM Scope for Zoho Desk Export API's for ZohoDesk Modules",
+              "Desk.products.create": "CREATE Allow operations on products",
+              "Desk.products.update": "UPDATE Allow operations on products",
+              "Desk.products.read": "READ Allow operations on products",
+              "Desk.products.delete": "DELETE Allow operations on products",
+              "Desk.settings.extension.create": "CREATE Allow access to all extension related data",
+              "Desk.settings.extension.update": "UPDATE Allow access to all extension related data",
+              "Desk.settings.extension.read": "READ Allow access to all extension related data",
+              "Desk.settings.extension.delete": "DELETE Allow access to all extension related data",
+              "Desk.activities.create": "CREATE To manage activities such as tasks, calls, events and its sub resources",
+              "Desk.activities.read": "READ To manage activities such as tasks, calls, events and its sub resources",
+              "Desk.activities.update": "UPDATE To manage activities such as tasks, calls, events and its sub resources",
+              "Desk.activities.delete": "DELETE To manage activities such as tasks, calls, events and its sub resources",
+              "Desk.deskOembed.read": "null",
+              "Desk.integrations.create": "Grants access to create integration related data",
+              "Desk.integrations.update": "Grants access to update integration related data",
+              "Desk.integrations.read": "Grants access to read integration related data",
+              "Desk.integrations.delete": "Grants access to delete integration related data"
+            }
+          }
+        }
+      }
+    },
+    "parameters": {
+      "orgId": {
+        "name": "orgId",
+        "in": "query",
+        "description": "Unique ID of the organization",
+        "required": true,
+        "style": "form",
+        "explode": true,
+        "schema": {
+          "type": "string",
+          "format": "int32",
+          "pattern": "([0-9]+)",
+          "x-custom-parameters-attributes": {}
+        }
+      }
+    }
+  },
+  "x-entity": "AutomationEngine"
+}

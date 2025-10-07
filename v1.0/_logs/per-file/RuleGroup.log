@@ -1,0 +1,4 @@
+bundling RuleGroup.json...
+Detected circular reference which can't be converted to JSON.
+Try to use yaml output or remove --dereferenced.
+

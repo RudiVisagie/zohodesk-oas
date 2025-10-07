@@ -1,0 +1,5107 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "CommunityUser",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/communityUsers/{userId}": {
+      "get": {
+        "tags": [
+          "CommunityUser"
+        ],
+        "summary": "Get community user details",
+        "description": "This API fetches the details of an user from the community.",
+        "operationId": "getCommunityUserInfo",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "style": "simple",
+            "explode": false,
+            "schema": {
+              "type": [
+                "string",
+                "null",
+                "integer"
+              ],
+              "format": "int64",
+              "pattern": "([0-9]+)"
+            }
+          },
+          {
+            "name": "orgId",
+            "in": "query",
+            "description": "Unique ID of the organization",
+            "required": true,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "string",
+              "format": "int32",
+              "pattern": "([0-9]+)",
+              "x-custom-parameters-attributes": {}
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "userInfo template definitions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": [
+                    "null",
+                    "object"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "photoUrl": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 400,
+                      "minLength": 0,
+                      "pattern": "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
+                    },
+                    "name": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 200,
+                      "minLength": 0,
+                      "pattern": "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
+                    },
+                    "isModerated": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "id": {
+                      "type": [
+                        "string",
+                        "null",
+                        "integer"
+                      ],
+                      "format": "int64",
+                      "pattern": "([0-9]+)"
+                    },
+                    "label": {
+                      "type": [
+                        "null",
+                        "object"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "preferences": {
+                          "type": [
+                            "null",
+                            "object"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "bgColor": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "description": "background color of the label",
+                              "maxLength": 100,
+                              "minLength": 0,
+                              "pattern": "^#?(([a-fA-F0-9]){3}){1,2}$"
+                            },
+                            "shape": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "description": "shape of the label",
+                              "enum": [
+                                "ROUNDED",
+                                "RECTANGLE"
+                              ],
+                              "maxLength": 100,
+                              "minLength": 0
+                            },
+                            "textColor": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "description": "text color of the label",
+                              "maxLength": 100,
+                              "minLength": 0,
+                              "pattern": "^#?(([a-fA-F0-9]){3}){1,2}$"
+                            }
+                          },
+                          "required": [
+                            "bgColor",
+                            "shape",
+                            "textColor"
+                          ]
+                        },
+                        "name": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 100,
+                          "minLength": 0,
+                          "pattern": "[0-9a-zA-Z_\\-\\&\\.\\$\\@\\^\\(\\)\\{\\}\\~\\=\\-\\|\\*\\+\\?\\[\\]\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s]+"
+                        },
+                        "id": {
+                          "type": [
+                            "string",
+                            "null",
+                            "integer"
+                          ],
+                          "format": "int64",
+                          "pattern": "([0-9]+)"
+                        },
+                        "logoUrl": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 200,
+                          "minLength": 0,
+                          "pattern": "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "logoUrl",
+                        "name",
+                        "preferences"
+                      ]
+                    },
+                    "type": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "enum": [
+                        "END_USER",
+                        "AGENT"
+                      ],
+                      "maxLength": 100,
+                      "minLength": 0
+                    },
+                    "email": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 100,
+                      "minLength": 0,
+                      "pattern": "^[a-zA-Z0-9\\_]([a-zA-Z0-9\\_\\+\\-\\.\\'&]*)@(?=.{4,256}$)(([a-zA-Z0-9]+)(([\\-\\_]*[a-zA-Z0-9])*)[\\.])+[a-zA-Z]{2,22}$"
+                    },
+                    "status": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "enum": [
+                        "ACTIVE",
+                        "DISABLED",
+                        "DELETED",
+                        "ANONYMIZED",
+                        "CLOSED_SUPPORT_REP",
+                        "LICENSE_DOWNGRADED_SUPPORT_REP"
+                      ],
+                      "maxLength": 100,
+                      "minLength": 0
+                    }
+                  },
+                  "required": [
+                    "email",
+                    "id",
+                    "isModerated",
+                    "label",
+                    "name",
+                    "photoUrl",
+                    "status",
+                    "type"
+                  ]
+                },
+                "examples": {
+                  "Valid responses Definitions": {
+                    "value": {
+                      "photoUrl": "https://desk.zoho.com/api/v1/agents/7000000015971/photo?orgId=123456",
+                      "stats": {
+                        "postCount": "35",
+                        "topicTypeWiseCount": {
+                          "ANNOUNCEMENT": "3",
+                          "IDEA": "10",
+                          "DISCUSSION": "0",
+                          "PROBLEM": "2",
+                          "QUESTION": "20"
+                        },
+                        "followersCount": "1",
+                        "commentCount": "24"
+                      },
+                      "name": "user 1",
+                      "isModerated": true,
+                      "id": "7000000015971",
+                      "type": "AGENT",
+                      "status": "ACTIVE"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "This errorCode value appears if the user does not have all the permissions required to access the resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "errorCode": {
+                      "type": "string",
+                      "enum": [
+                        "BAD_REQUEST",
+                        "UNAUTHORIZED",
+                        "INVALID_OAUTH",
+                        "SCOPE_MISMATCH",
+                        "OAUTH_ORG_MISMATCH",
+                        "FORBIDDEN",
+                        "LICENSE_ACCESS_LIMITED",
+                        "URL_NOT_FOUND",
+                        "METHOD_NOT_ALLOWED",
+                        "RESOURCE_SIZE_EXCEEDED",
+                        "UNSUPPORTED_MEDIA_TYPE",
+                        "INVALID_DATA",
+                        "EMPTY_PAYLOAD",
+                        "UNPROCESSABLE_ENTITY",
+                        "ONLY_LIVECHAT_USER",
+                        "DUPLICATE_CONTRACT",
+                        "INTEGRATION_ADMIN_ERROR",
+                        "THRESHOLD_EXCEEDED",
+                        "TOO_MANY_REQUESTS",
+                        "INTERNAL_SERVER_ERROR"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "errorCode",
+                    "message"
+                  ]
+                },
+                "examples": {
+                  "Forbidden Error Response": {
+                    "value": {
+                      "errorCode": "FORBIDDEN",
+                      "message": "You are not authorized to access this resource."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "This errorCode value appears if the URL provided is invalid or does not exist.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "errorCode": {
+                      "type": "string",
+                      "enum": [
+                        "BAD_REQUEST",
+                        "UNAUTHORIZED",
+                        "INVALID_OAUTH",
+                        "SCOPE_MISMATCH",
+                        "OAUTH_ORG_MISMATCH",
+                        "FORBIDDEN",
+                        "LICENSE_ACCESS_LIMITED",
+                        "URL_NOT_FOUND",
+                        "METHOD_NOT_ALLOWED",
+                        "RESOURCE_SIZE_EXCEEDED",
+                        "UNSUPPORTED_MEDIA_TYPE",
+                        "INVALID_DATA",
+                        "EMPTY_PAYLOAD",
+                        "UNPROCESSABLE_ENTITY",
+                        "ONLY_LIVECHAT_USER",
+                        "DUPLICATE_CONTRACT",
+                        "INTEGRATION_ADMIN_ERROR",
+                        "THRESHOLD_EXCEEDED",
+                        "TOO_MANY_REQUESTS",
+                        "INTERNAL_SERVER_ERROR"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "errorCode",
+                    "message"
+                  ]
+                },
+                "examples": {
+                  "Url Not Found Error Response": {
+                    "value": {
+                      "errorCode": "URL_NOT_FOUND",
+                      "message": "The URL you requested could not be found."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "This errorCode value appears if the server encounters an unexpected condition that prevents it from fulfilling the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "errorCode": {
+                      "type": "string",
+                      "enum": [
+                        "BAD_REQUEST",
+                        "UNAUTHORIZED",
+                        "INVALID_OAUTH",
+                        "SCOPE_MISMATCH",
+                        "OAUTH_ORG_MISMATCH",
+                        "FORBIDDEN",
+                        "LICENSE_ACCESS_LIMITED",
+                        "URL_NOT_FOUND",
+                        "METHOD_NOT_ALLOWED",
+                        "RESOURCE_SIZE_EXCEEDED",
+                        "UNSUPPORTED_MEDIA_TYPE",
+                        "INVALID_DATA",
+                        "EMPTY_PAYLOAD",
+                        "UNPROCESSABLE_ENTITY",
+                        "ONLY_LIVECHAT_USER",
+                        "DUPLICATE_CONTRACT",
+                        "INTEGRATION_ADMIN_ERROR",
+                        "THRESHOLD_EXCEEDED",
+                        "TOO_MANY_REQUESTS",
+                        "INTERNAL_SERVER_ERROR"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "errorCode",
+                    "message"
+                  ]
+                },
+                "examples": {
+                  "Internal Server Error Response": {
+                    "value": {
+                      "errorCode": "INTERNAL_SERVER_ERROR",
+                      "message": "An internal server error occurred while performing this operation."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "Desk.forums.READ",
+              "Desk.community.READ"
+            ]
+          }
+        ],
+        "x-audience": [
+          "external-public"
+        ]
+      },
+      "patch": {
+        "tags": [
+          "CommunityUser"
+        ],
+        "summary": "Update user status in community",
+        "description": "This API updates the moderation status of end-users in the user community.",
+        "operationId": "updateCommunityUserInfo",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "style": "simple",
+            "explode": false,
+            "schema": {
+              "type": [
+                "string",
+                "null",
+                "integer"
+              ],
+              "format": "int64",
+              "pattern": "([0-9]+)"
+            }
+          },
+          {
+            "name": "orgId",
+            "in": "query",
+            "description": "Unique ID of the organization",
+            "required": true,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "string",
+              "format": "int32",
+              "pattern": "([0-9]+)",
+              "x-custom-parameters-attributes": {}
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": [
+                  "null",
+                  "object"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "isModerated": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ],
+                    "description": "Key that defines whether the user is moderated or not"
+                  }
+                },
+                "required": [
+                  "isModerated"
+                ]
+              },
+              "examples": {
+                "Valid requestBody Definitions": {
+                  "value": {
+                    "isModerated": "true"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "No content"
+          },
+          "403": {
+            "description": "This errorCode value appears if the user does not have all the permissions required to access the resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "errorCode": {
+                      "type": "string",
+                      "enum": [
+                        "BAD_REQUEST",
+                        "UNAUTHORIZED",
+                        "INVALID_OAUTH",
+                        "SCOPE_MISMATCH",
+                        "OAUTH_ORG_MISMATCH",
+                        "FORBIDDEN",
+                        "LICENSE_ACCESS_LIMITED",
+                        "URL_NOT_FOUND",
+                        "METHOD_NOT_ALLOWED",
+                        "RESOURCE_SIZE_EXCEEDED",
+                        "UNSUPPORTED_MEDIA_TYPE",
+                        "INVALID_DATA",
+                        "EMPTY_PAYLOAD",
+                        "UNPROCESSABLE_ENTITY",
+                        "ONLY_LIVECHAT_USER",
+                        "DUPLICATE_CONTRACT",
+                        "INTEGRATION_ADMIN_ERROR",
+                        "THRESHOLD_EXCEEDED",
+                        "TOO_MANY_REQUESTS",
+                        "INTERNAL_SERVER_ERROR"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "errorCode",
+                    "message"
+                  ]
+                },
+                "examples": {
+                  "Forbidden Error Response": {
+                    "value": {
+                      "errorCode": "FORBIDDEN",
+                      "message": "You are not authorized to access this resource."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "This errorCode value appears if the URL provided is invalid or does not exist.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "errorCode": {
+                      "type": "string",
+                      "enum": [
+                        "BAD_REQUEST",
+                        "UNAUTHORIZED",
+                        "INVALID_OAUTH",
+                        "SCOPE_MISMATCH",
+                        "OAUTH_ORG_MISMATCH",
+                        "FORBIDDEN",
+                        "LICENSE_ACCESS_LIMITED",
+                        "URL_NOT_FOUND",
+                        "METHOD_NOT_ALLOWED",
+                        "RESOURCE_SIZE_EXCEEDED",
+                        "UNSUPPORTED_MEDIA_TYPE",
+                        "INVALID_DATA",
+                        "EMPTY_PAYLOAD",
+                        "UNPROCESSABLE_ENTITY",
+                        "ONLY_LIVECHAT_USER",
+                        "DUPLICATE_CONTRACT",
+                        "INTEGRATION_ADMIN_ERROR",
+                        "THRESHOLD_EXCEEDED",
+                        "TOO_MANY_REQUESTS",
+                        "INTERNAL_SERVER_ERROR"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "errorCode",
+                    "message"
+                  ]
+                },
+                "examples": {
+                  "Url Not Found Error Response": {
+                    "value": {
+                      "errorCode": "URL_NOT_FOUND",
+                      "message": "The URL you requested could not be found."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "This errorCode value appears if the input does not fulfil the conditions necessary for successfully executing the API.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "message": {
+                          "type": "string"
+                        },
+                        "errorCode": {
+                          "type": "string",
+                          "enum": [
+                            "BAD_REQUEST",
+                            "UNAUTHORIZED",
+                            "INVALID_OAUTH",
+                            "SCOPE_MISMATCH",
+                            "OAUTH_ORG_MISMATCH",
+                            "FORBIDDEN",
+                            "LICENSE_ACCESS_LIMITED",
+                            "URL_NOT_FOUND",
+                            "METHOD_NOT_ALLOWED",
+                            "RESOURCE_SIZE_EXCEEDED",
+                            "UNSUPPORTED_MEDIA_TYPE",
+                            "INVALID_DATA",
+                            "EMPTY_PAYLOAD",
+                            "UNPROCESSABLE_ENTITY",
+                            "ONLY_LIVECHAT_USER",
+                            "DUPLICATE_CONTRACT",
+                            "INTEGRATION_ADMIN_ERROR",
+                            "THRESHOLD_EXCEEDED",
+                            "TOO_MANY_REQUESTS",
+                            "INTERNAL_SERVER_ERROR"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "errorCode",
+                        "message"
+                      ]
+                    },
+                    {
+                      "additionalProperties": false,
+                      "allOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "message": {
+                              "type": "string"
+                            },
+                            "errorCode": {
+                              "type": "string",
+                              "enum": [
+                                "BAD_REQUEST",
+                                "UNAUTHORIZED",
+                                "INVALID_OAUTH",
+                                "SCOPE_MISMATCH",
+                                "OAUTH_ORG_MISMATCH",
+                                "FORBIDDEN",
+                                "LICENSE_ACCESS_LIMITED",
+                                "URL_NOT_FOUND",
+                                "METHOD_NOT_ALLOWED",
+                                "RESOURCE_SIZE_EXCEEDED",
+                                "UNSUPPORTED_MEDIA_TYPE",
+                                "INVALID_DATA",
+                                "EMPTY_PAYLOAD",
+                                "UNPROCESSABLE_ENTITY",
+                                "ONLY_LIVECHAT_USER",
+                                "DUPLICATE_CONTRACT",
+                                "INTEGRATION_ADMIN_ERROR",
+                                "THRESHOLD_EXCEEDED",
+                                "TOO_MANY_REQUESTS",
+                                "INTERNAL_SERVER_ERROR"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "errorCode",
+                            "message"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "errors": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "fieldName": {
+                                    "type": "string"
+                                  },
+                                  "errorType": {
+                                    "type": "string",
+                                    "enum": [
+                                      "invalid",
+                                      "duplicate",
+                                      "missing"
+                                    ]
+                                  },
+                                  "errorMessage": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "errorMessage",
+                                  "errorType",
+                                  "fieldName"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "errors"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "This errorCode value appears if the server encounters an unexpected condition that prevents it from fulfilling the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "errorCode": {
+                      "type": "string",
+                      "enum": [
+                        "BAD_REQUEST",
+                        "UNAUTHORIZED",
+                        "INVALID_OAUTH",
+                        "SCOPE_MISMATCH",
+                        "OAUTH_ORG_MISMATCH",
+                        "FORBIDDEN",
+                        "LICENSE_ACCESS_LIMITED",
+                        "URL_NOT_FOUND",
+                        "METHOD_NOT_ALLOWED",
+                        "RESOURCE_SIZE_EXCEEDED",
+                        "UNSUPPORTED_MEDIA_TYPE",
+                        "INVALID_DATA",
+                        "EMPTY_PAYLOAD",
+                        "UNPROCESSABLE_ENTITY",
+                        "ONLY_LIVECHAT_USER",
+                        "DUPLICATE_CONTRACT",
+                        "INTEGRATION_ADMIN_ERROR",
+                        "THRESHOLD_EXCEEDED",
+                        "TOO_MANY_REQUESTS",
+                        "INTERNAL_SERVER_ERROR"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "errorCode",
+                    "message"
+                  ]
+                },
+                "examples": {
+                  "Internal Server Error Response": {
+                    "value": {
+                      "errorCode": "INTERNAL_SERVER_ERROR",
+                      "message": "An internal server error occurred while performing this operation."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "Desk.forums.UPDATE",
+              "Desk.community.UPDATE"
+            ]
+          }
+        ],
+        "x-audience": [
+          "external-public"
+        ]
+      }
+    },
+    "/api/v1/communityUsers/{userId}/followers": {
+      "get": {
+        "tags": [
+          "CommunityUser"
+        ],
+        "summary": "List followers of community user",
+        "description": "This API lists followers of a user, based on the limit defined.",
+        "operationId": "getAllCommunityUserFollowers",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Number of followers to list",
+            "required": false,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": [
+                "string",
+                "null",
+                "integer"
+              ],
+              "format": "int32",
+              "description": "Number of followers to list",
+              "maximum": 100,
+              "minimum": 1,
+              "pattern": "([0-9]+)"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "description": "Index number, starting from which the followers must be listed",
+            "required": false,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": [
+                "string",
+                "null",
+                "integer"
+              ],
+              "format": "int32",
+              "description": "Index number, starting from which the followers must be listed",
+              "minimum": 0,
+              "pattern": "([0-9]+)"
+            }
+          },
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "style": "simple",
+            "explode": false,
+            "schema": {
+              "type": [
+                "string",
+                "null",
+                "integer"
+              ],
+              "format": "int64",
+              "pattern": "([0-9]+)"
+            }
+          },
+          {
+            "name": "orgId",
+            "in": "query",
+            "description": "Unique ID of the organization",
+            "required": true,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "string",
+              "format": "int32",
+              "pattern": "([0-9]+)",
+              "x-custom-parameters-attributes": {}
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "listAllCommunityUserFollowers template definitions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": [
+                    "null",
+                    "object"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "data": {
+                      "type": [
+                        "null",
+                        "array"
+                      ],
+                      "items": {
+                        "type": [
+                          "null",
+                          "object"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "photoUrl": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "maxLength": 400,
+                            "minLength": 0,
+                            "pattern": "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
+                          },
+                          "contactId": {
+                            "type": [
+                              "string",
+                              "null",
+                              "integer"
+                            ],
+                            "format": "int64",
+                            "pattern": "([0-9]+)"
+                          },
+                          "name": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "maxLength": 200,
+                            "minLength": 0,
+                            "pattern": "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
+                          },
+                          "id": {
+                            "type": [
+                              "string",
+                              "null",
+                              "integer"
+                            ],
+                            "format": "int64",
+                            "pattern": "([0-9]+)"
+                          },
+                          "label": {
+                            "type": [
+                              "null",
+                              "object"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                              "preferences": {
+                                "type": [
+                                  "null",
+                                  "object"
+                                ],
+                                "additionalProperties": false,
+                                "properties": {
+                                  "bgColor": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "description": "background color of the label",
+                                    "maxLength": 100,
+                                    "minLength": 0,
+                                    "pattern": "^#?(([a-fA-F0-9]){3}){1,2}$"
+                                  },
+                                  "shape": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "description": "shape of the label",
+                                    "enum": [
+                                      "ROUNDED",
+                                      "RECTANGLE"
+                                    ],
+                                    "maxLength": 100,
+                                    "minLength": 0
+                                  },
+                                  "textColor": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "description": "text color of the label",
+                                    "maxLength": 100,
+                                    "minLength": 0,
+                                    "pattern": "^#?(([a-fA-F0-9]){3}){1,2}$"
+                                  }
+                                },
+                                "required": [
+                                  "bgColor",
+                                  "shape",
+                                  "textColor"
+                                ]
+                              },
+                              "name": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "maxLength": 100,
+                                "minLength": 0,
+                                "pattern": "[0-9a-zA-Z_\\-\\&\\.\\$\\@\\^\\(\\)\\{\\}\\~\\=\\-\\|\\*\\+\\?\\[\\]\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s]+"
+                              },
+                              "id": {
+                                "type": [
+                                  "string",
+                                  "null",
+                                  "integer"
+                                ],
+                                "format": "int64",
+                                "pattern": "([0-9]+)"
+                              },
+                              "logoUrl": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "maxLength": 200,
+                                "minLength": 0,
+                                "pattern": "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "logoUrl",
+                              "name",
+                              "preferences"
+                            ]
+                          },
+                          "type": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "enum": [
+                              "END_USER",
+                              "AGENT"
+                            ],
+                            "maxLength": 100,
+                            "minLength": 0
+                          }
+                        },
+                        "required": [
+                          "contactId",
+                          "id",
+                          "label",
+                          "name",
+                          "photoUrl",
+                          "type"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                },
+                "examples": {
+                  "Valid responses Definitions": {
+                    "value": {
+                      "data": [
+                        {
+                          "photoUrl": "https://desk.zoho.com/api/v1/agents/7000000015971/photo?orgId=123456",
+                          "name": "user 1",
+                          "id": "7000000015971",
+                          "label": {
+                            "preferences": {
+                              "shape": "RECTANGLE",
+                              "bgColor": "#23F123",
+                              "textColor": "#2CA123"
+                            },
+                            "name": "Admin",
+                            "id": "6000000158001",
+                            "logoUrl": "https://desk.zoho.com/portal/api/publicImages/6000000158231?orgId=14132"
+                          },
+                          "type": "AGENT",
+                          "status": "ACTIVE"
+                        },
+                        {
+                          "photoUrl": "https://desk.zoho.com/api/v1/agents/7000000015972/photo?orgId=123456",
+                          "name": "user 3",
+                          "id": "7000000015972",
+                          "label": {
+                            "preferences": {
+                              "shape": "RECTANGLE",
+                              "bgColor": "#23F123",
+                              "textColor": "#2CA123"
+                            },
+                            "name": "Admin",
+                            "id": "6000000158001",
+                            "logoUrl": "https://desk.zoho.com/portal/api/publicImages/6000000158231?orgId=14132"
+                          },
+                          "type": "AGENT",
+                          "status": "DISABLED"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "This errorCode value appears if there are inaccuracies, such as duplicate entries or invalid IDs, in the data given by the user. The type of inaccuracy is identified by the errorType param.\nThe possible values for the errorType key are:\n*invalid* - the field contains an invalid value *duplicate* - the field contains a value that already exists *missing* - the field does not contain a value\nThe field that contains the inaccurate value is returned in the fieldName param, which is represented in the JSON Pointer convention",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "message": {
+                          "type": "string"
+                        },
+                        "errorCode": {
+                          "type": "string",
+                          "enum": [
+                            "BAD_REQUEST",
+                            "UNAUTHORIZED",
+                            "INVALID_OAUTH",
+                            "SCOPE_MISMATCH",
+                            "OAUTH_ORG_MISMATCH",
+                            "FORBIDDEN",
+                            "LICENSE_ACCESS_LIMITED",
+                            "URL_NOT_FOUND",
+                            "METHOD_NOT_ALLOWED",
+                            "RESOURCE_SIZE_EXCEEDED",
+                            "UNSUPPORTED_MEDIA_TYPE",
+                            "INVALID_DATA",
+                            "EMPTY_PAYLOAD",
+                            "UNPROCESSABLE_ENTITY",
+                            "ONLY_LIVECHAT_USER",
+                            "DUPLICATE_CONTRACT",
+                            "INTEGRATION_ADMIN_ERROR",
+                            "THRESHOLD_EXCEEDED",
+                            "TOO_MANY_REQUESTS",
+                            "INTERNAL_SERVER_ERROR"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "errorCode",
+                        "message"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "errors": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "fieldName": {
+                                "type": "string"
+                              },
+                              "errorType": {
+                                "type": "string",
+                                "enum": [
+                                  "invalid",
+                                  "duplicate",
+                                  "missing"
+                                ]
+                              },
+                              "errorMessage": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "errorMessage",
+                              "errorType",
+                              "fieldName"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "errors"
+                      ]
+                    }
+                  ]
+                },
+                "examples": {
+                  "Invalid Data Error Response": {
+                    "value": {
+                      "errorCode": "INVALID_DATA",
+                      "message": "The data does not comply to the validation restrictions defined.",
+                      "errors": [
+                        {
+                          "fieldName": "/contactId",
+                          "errorType": "invalid"
+                        },
+                        {
+                          "fieldName": "/departmentId",
+                          "errorType": "invalid"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "Desk.forums.READ",
+              "Desk.community.READ"
+            ]
+          }
+        ],
+        "x-audience": [
+          "external-public"
+        ]
+      }
+    },
+    "/api/v1/communityUsers/unmoderate": {
+      "post": {
+        "tags": [
+          "CommunityUser"
+        ],
+        "summary": "Unmoderate community users",
+        "description": "This API disables moderation for end-users in the user community. ",
+        "operationId": "unmoderateCommunityUsers",
+        "parameters": [
+          {
+            "name": "orgId",
+            "in": "query",
+            "description": "Unique ID of the organization",
+            "required": true,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "string",
+              "format": "int32",
+              "pattern": "([0-9]+)",
+              "x-custom-parameters-attributes": {}
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": [
+                  "null",
+                  "object"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "userIds": {
+                    "type": [
+                      "null",
+                      "array"
+                    ],
+                    "items": {
+                      "type": [
+                        "string",
+                        "null",
+                        "integer"
+                      ],
+                      "format": "int64",
+                      "pattern": "([0-9]+)"
+                    },
+                    "uniqueItems": false
+                  }
+                },
+                "required": [
+                  "userIds"
+                ]
+              },
+              "examples": {
+                "Valid requestBody Definitions": {
+                  "value": {
+                    "userIds": [
+                      "103417000000528003",
+                      "103417000000528006",
+                      "103417000000528008"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "massActionListView template definitions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "results": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "success": {
+                            "type": "boolean"
+                          },
+                          "id": {
+                            "type": [
+                              "string",
+                              "integer"
+                            ],
+                            "format": "int64",
+                            "pattern": "([0-9]+)"
+                          },
+                          "errors": {
+                            "type": [
+                              "object",
+                              "null"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                              "errorCode": {
+                                "type": "string",
+                                "enum": [
+                                  "UNPROCESSABLE_ENTITY",
+                                  "UNAUTHORIZED",
+                                  "FORBIDDEN",
+                                  "INVALID_DATA",
+                                  "SCHEDULED",
+                                  "SUCCESS"
+                                ]
+                              },
+                              "httpCode": {
+                                "type": [
+                                  "string",
+                                  "integer"
+                                ],
+                                "enum": [
+                                  "401",
+                                  "403",
+                                  "422",
+                                  "202",
+                                  "200",
+                                  401,
+                                  403,
+                                  422,
+                                  202,
+                                  200
+                                ]
+                              },
+                              "errorMessage": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "maxLength": 100,
+                                "minLength": 0,
+                                "pattern": "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
+                              },
+                              "errorJson": {
+                                "type": [
+                                  "null",
+                                  "object"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "error": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "maxLength": 250,
+                                "minLength": 0
+                              }
+                            },
+                            "required": [
+                              "errorCode",
+                              "httpCode"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "errors",
+                          "id",
+                          "success"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "results"
+                  ]
+                },
+                "examples": {
+                  "Valid responses Definitions": {
+                    "value": {
+                      "results": [
+                        {
+                          "success": true,
+                          "id": "7000000027223",
+                          "errors": null
+                        },
+                        {
+                          "success": false,
+                          "id": "7000000043968",
+                          "errors": {
+                            "errorCode": "UNPROCESSABLE_ENTITY",
+                            "httpCode": "422"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "This errorCode value appears if there are inaccuracies, such as duplicate entries or invalid IDs, in the data given by the user. The type of inaccuracy is identified by the errorType param.\nThe possible values for the errorType key are:\n*invalid* - the field contains an invalid value *duplicate* - the field contains a value that already exists *missing* - the field does not contain a value\nThe field that contains the inaccurate value is returned in the fieldName param, which is represented in the JSON Pointer convention",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "message": {
+                          "type": "string"
+                        },
+                        "errorCode": {
+                          "type": "string",
+                          "enum": [
+                            "BAD_REQUEST",
+                            "UNAUTHORIZED",
+                            "INVALID_OAUTH",
+                            "SCOPE_MISMATCH",
+                            "OAUTH_ORG_MISMATCH",
+                            "FORBIDDEN",
+                            "LICENSE_ACCESS_LIMITED",
+                            "URL_NOT_FOUND",
+                            "METHOD_NOT_ALLOWED",
+                            "RESOURCE_SIZE_EXCEEDED",
+                            "UNSUPPORTED_MEDIA_TYPE",
+                            "INVALID_DATA",
+                            "EMPTY_PAYLOAD",
+                            "UNPROCESSABLE_ENTITY",
+                            "ONLY_LIVECHAT_USER",
+                            "DUPLICATE_CONTRACT",
+                            "INTEGRATION_ADMIN_ERROR",
+                            "THRESHOLD_EXCEEDED",
+                            "TOO_MANY_REQUESTS",
+                            "INTERNAL_SERVER_ERROR"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "errorCode",
+                        "message"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "errors": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "fieldName": {
+                                "type": "string"
+                              },
+                              "errorType": {
+                                "type": "string",
+                                "enum": [
+                                  "invalid",
+                                  "duplicate",
+                                  "missing"
+                                ]
+                              },
+                              "errorMessage": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "errorMessage",
+                              "errorType",
+                              "fieldName"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "errors"
+                      ]
+                    }
+                  ]
+                },
+                "examples": {
+                  "Invalid Data Error Response": {
+                    "value": {
+                      "errorCode": "INVALID_DATA",
+                      "message": "The data does not comply to the validation restrictions defined.",
+                      "errors": [
+                        {
+                          "fieldName": "/contactId",
+                          "errorType": "invalid"
+                        },
+                        {
+                          "fieldName": "/departmentId",
+                          "errorType": "invalid"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "Desk.forums.UPDATE",
+              "Desk.community.UPDATE"
+            ]
+          }
+        ],
+        "x-audience": [
+          "external-public"
+        ]
+      }
+    },
+    "/api/v1/communityModeratedUsers": {
+      "get": {
+        "tags": [
+          "CommunityUser"
+        ],
+        "summary": "List moderated community users",
+        "description": "This API lists a particular number of moderated end-users, based on the limit defined. ",
+        "operationId": "getAllCommunityModeratedUsers",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Number of followers to list",
+            "required": false,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": [
+                "string",
+                "null",
+                "integer"
+              ],
+              "format": "int32",
+              "description": "Number of followers to list",
+              "maximum": 100,
+              "minimum": 1,
+              "pattern": "([0-9]+)"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "description": "Index number, starting from which the followers must be listed",
+            "required": false,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": [
+                "string",
+                "null",
+                "integer"
+              ],
+              "format": "int32",
+              "description": "Index number, starting from which the followers must be listed",
+              "minimum": 0,
+              "pattern": "([0-9]+)"
+            }
+          },
+          {
+            "name": "orgId",
+            "in": "query",
+            "description": "Unique ID of the organization",
+            "required": true,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "string",
+              "format": "int32",
+              "pattern": "([0-9]+)",
+              "x-custom-parameters-attributes": {}
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "listAllModeratedUserDetails template definitions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": [
+                    "null",
+                    "object"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "data": {
+                      "type": [
+                        "null",
+                        "array"
+                      ],
+                      "items": {
+                        "type": [
+                          "null",
+                          "object"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "moderatedBy": {
+                            "type": [
+                              "null",
+                              "object"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                              "photoUrl": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "maxLength": 400,
+                                "minLength": 0,
+                                "pattern": "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
+                              },
+                              "contactId": {
+                                "type": [
+                                  "string",
+                                  "null",
+                                  "integer"
+                                ],
+                                "format": "int64",
+                                "pattern": "([0-9]+)"
+                              },
+                              "name": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "maxLength": 200,
+                                "minLength": 0,
+                                "pattern": "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
+                              },
+                              "id": {
+                                "type": [
+                                  "string",
+                                  "null",
+                                  "integer"
+                                ],
+                                "format": "int64",
+                                "pattern": "([0-9]+)"
+                              },
+                              "label": {
+                                "type": [
+                                  "null",
+                                  "object"
+                                ],
+                                "additionalProperties": false,
+                                "properties": {
+                                  "preferences": {
+                                    "type": [
+                                      "null",
+                                      "object"
+                                    ],
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "bgColor": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ],
+                                        "description": "background color of the label",
+                                        "maxLength": 100,
+                                        "minLength": 0,
+                                        "pattern": "^#?(([a-fA-F0-9]){3}){1,2}$"
+                                      },
+                                      "shape": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ],
+                                        "description": "shape of the label",
+                                        "enum": [
+                                          "ROUNDED",
+                                          "RECTANGLE"
+                                        ],
+                                        "maxLength": 100,
+                                        "minLength": 0
+                                      },
+                                      "textColor": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ],
+                                        "description": "text color of the label",
+                                        "maxLength": 100,
+                                        "minLength": 0,
+                                        "pattern": "^#?(([a-fA-F0-9]){3}){1,2}$"
+                                      }
+                                    },
+                                    "required": [
+                                      "bgColor",
+                                      "shape",
+                                      "textColor"
+                                    ]
+                                  },
+                                  "name": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "maxLength": 100,
+                                    "minLength": 0,
+                                    "pattern": "[0-9a-zA-Z_\\-\\&\\.\\$\\@\\^\\(\\)\\{\\}\\~\\=\\-\\|\\*\\+\\?\\[\\]\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s]+"
+                                  },
+                                  "id": {
+                                    "type": [
+                                      "string",
+                                      "null",
+                                      "integer"
+                                    ],
+                                    "format": "int64",
+                                    "pattern": "([0-9]+)"
+                                  },
+                                  "logoUrl": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "maxLength": 200,
+                                    "minLength": 0,
+                                    "pattern": "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "logoUrl",
+                                  "name",
+                                  "preferences"
+                                ]
+                              },
+                              "type": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "enum": [
+                                  "END_USER",
+                                  "AGENT"
+                                ],
+                                "maxLength": 100,
+                                "minLength": 0
+                              }
+                            },
+                            "required": [
+                              "contactId",
+                              "id",
+                              "label",
+                              "name",
+                              "photoUrl",
+                              "type"
+                            ]
+                          },
+                          "photoUrl": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "maxLength": 400,
+                            "minLength": 0,
+                            "pattern": "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
+                          },
+                          "contactId": {
+                            "type": [
+                              "string",
+                              "null",
+                              "integer"
+                            ],
+                            "format": "int64",
+                            "pattern": "([0-9]+)"
+                          },
+                          "name": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "maxLength": 200,
+                            "minLength": 0,
+                            "pattern": "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
+                          },
+                          "moderatedOn": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "maxLength": 100,
+                            "minLength": 0,
+                            "pattern": "(((19|20)\\d\\d)[-/.]{1}(0?[1-9]|1[012])[-/.]{1}(0?[1-9]|[12][0-9]|3[01])(T)([01]?[0-9]|2[0-3]):[0-5]?[0-9]:[0-5]?[0-9]([/.][\\d]{0,3})?(Z))"
+                          },
+                          "id": {
+                            "type": [
+                              "string",
+                              "null",
+                              "integer"
+                            ],
+                            "format": "int64",
+                            "pattern": "([0-9]+)"
+                          },
+                          "type": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "enum": [
+                              "END_USER",
+                              "AGENT"
+                            ],
+                            "maxLength": 100,
+                            "minLength": 0
+                          },
+                          "status": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "enum": [
+                              "ACTIVE",
+                              "DISABLED",
+                              "DELETED",
+                              "ANONYMIZED",
+                              "CLOSED_SUPPORT_REP",
+                              "LICENSE_DOWNGRADED_SUPPORT_REP"
+                            ],
+                            "maxLength": 100,
+                            "minLength": 0
+                          }
+                        },
+                        "required": [
+                          "contactId",
+                          "id",
+                          "moderatedBy",
+                          "moderatedOn",
+                          "name",
+                          "photoUrl",
+                          "status",
+                          "type"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                },
+                "examples": {
+                  "Valid responses Definitions": {
+                    "value": {
+                      "data": [
+                        {
+                          "moderatedBy": {
+                            "photoUrl": "https://desk.zoho.com/api/v1/agents/7000000015972/photo?orgId=123456",
+                            "name": "user 2",
+                            "id": "7000000015972",
+                            "type": "AGENT",
+                            "status": "ACTIVE"
+                          },
+                          "photoUrl": "https://desk.zoho.com/api/v1/agents/7000000015971/photo?orgId=123456",
+                          "name": "user 1",
+                          "moderatedOn": 1539682932716,
+                          "id": "7000000015971",
+                          "type": "AGENT",
+                          "status": "ACTIVE"
+                        },
+                        {
+                          "moderatedBy": {
+                            "photoUrl": "https://desk.zoho.com/api/v1/agents/7000000015974/photo?orgId=123456",
+                            "name": "user 4",
+                            "id": "7000000015974",
+                            "type": "AGENT"
+                          },
+                          "photoUrl": "https://desk.zoho.com/api/v1/agents/7000000015972/photo?orgId=123456",
+                          "name": "user 3",
+                          "moderatedOn": 1539682932716,
+                          "id": "7000000015972",
+                          "type": "AGENT"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "This errorCode value appears if there are inaccuracies, such as duplicate entries or invalid IDs, in the data given by the user. The type of inaccuracy is identified by the errorType param.\nThe possible values for the errorType key are:\n*invalid* - the field contains an invalid value *duplicate* - the field contains a value that already exists *missing* - the field does not contain a value\nThe field that contains the inaccurate value is returned in the fieldName param, which is represented in the JSON Pointer convention",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "message": {
+                          "type": "string"
+                        },
+                        "errorCode": {
+                          "type": "string",
+                          "enum": [
+                            "BAD_REQUEST",
+                            "UNAUTHORIZED",
+                            "INVALID_OAUTH",
+                            "SCOPE_MISMATCH",
+                            "OAUTH_ORG_MISMATCH",
+                            "FORBIDDEN",
+                            "LICENSE_ACCESS_LIMITED",
+                            "URL_NOT_FOUND",
+                            "METHOD_NOT_ALLOWED",
+                            "RESOURCE_SIZE_EXCEEDED",
+                            "UNSUPPORTED_MEDIA_TYPE",
+                            "INVALID_DATA",
+                            "EMPTY_PAYLOAD",
+                            "UNPROCESSABLE_ENTITY",
+                            "ONLY_LIVECHAT_USER",
+                            "DUPLICATE_CONTRACT",
+                            "INTEGRATION_ADMIN_ERROR",
+                            "THRESHOLD_EXCEEDED",
+                            "TOO_MANY_REQUESTS",
+                            "INTERNAL_SERVER_ERROR"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "errorCode",
+                        "message"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "errors": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "fieldName": {
+                                "type": "string"
+                              },
+                              "errorType": {
+                                "type": "string",
+                                "enum": [
+                                  "invalid",
+                                  "duplicate",
+                                  "missing"
+                                ]
+                              },
+                              "errorMessage": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "errorMessage",
+                              "errorType",
+                              "fieldName"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "errors"
+                      ]
+                    }
+                  ]
+                },
+                "examples": {
+                  "Invalid Data Error Response": {
+                    "value": {
+                      "errorCode": "INVALID_DATA",
+                      "message": "The data does not comply to the validation restrictions defined.",
+                      "errors": [
+                        {
+                          "fieldName": "/contactId",
+                          "errorType": "invalid"
+                        },
+                        {
+                          "fieldName": "/departmentId",
+                          "errorType": "invalid"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "Desk.forums.READ",
+              "Desk.community.READ"
+            ]
+          }
+        ],
+        "x-audience": [
+          "external-public"
+        ]
+      }
+    },
+    "/api/v1/communityUsers/{userId}/follow": {
+      "post": {
+        "tags": [
+          "CommunityUser"
+        ],
+        "summary": "Follow community user",
+        "description": "This API helps to follow users.",
+        "operationId": "updateFollowersToCommunityUser",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "style": "simple",
+            "explode": false,
+            "schema": {
+              "type": [
+                "string",
+                "null",
+                "integer"
+              ],
+              "format": "int64",
+              "pattern": "([0-9]+)"
+            }
+          },
+          {
+            "name": "orgId",
+            "in": "query",
+            "description": "Unique ID of the organization",
+            "required": true,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "string",
+              "format": "int32",
+              "pattern": "([0-9]+)",
+              "x-custom-parameters-attributes": {}
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content"
+          },
+          "403": {
+            "description": "This errorCode value appears if the user does not have all the permissions required to access the resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "errorCode": {
+                      "type": "string",
+                      "enum": [
+                        "BAD_REQUEST",
+                        "UNAUTHORIZED",
+                        "INVALID_OAUTH",
+                        "SCOPE_MISMATCH",
+                        "OAUTH_ORG_MISMATCH",
+                        "FORBIDDEN",
+                        "LICENSE_ACCESS_LIMITED",
+                        "URL_NOT_FOUND",
+                        "METHOD_NOT_ALLOWED",
+                        "RESOURCE_SIZE_EXCEEDED",
+                        "UNSUPPORTED_MEDIA_TYPE",
+                        "INVALID_DATA",
+                        "EMPTY_PAYLOAD",
+                        "UNPROCESSABLE_ENTITY",
+                        "ONLY_LIVECHAT_USER",
+                        "DUPLICATE_CONTRACT",
+                        "INTEGRATION_ADMIN_ERROR",
+                        "THRESHOLD_EXCEEDED",
+                        "TOO_MANY_REQUESTS",
+                        "INTERNAL_SERVER_ERROR"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "errorCode",
+                    "message"
+                  ]
+                },
+                "examples": {
+                  "Forbidden Error Response": {
+                    "value": {
+                      "errorCode": "FORBIDDEN",
+                      "message": "You are not authorized to access this resource."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "This errorCode value appears if the server encounters an unexpected condition that prevents it from fulfilling the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "errorCode": {
+                      "type": "string",
+                      "enum": [
+                        "BAD_REQUEST",
+                        "UNAUTHORIZED",
+                        "INVALID_OAUTH",
+                        "SCOPE_MISMATCH",
+                        "OAUTH_ORG_MISMATCH",
+                        "FORBIDDEN",
+                        "LICENSE_ACCESS_LIMITED",
+                        "URL_NOT_FOUND",
+                        "METHOD_NOT_ALLOWED",
+                        "RESOURCE_SIZE_EXCEEDED",
+                        "UNSUPPORTED_MEDIA_TYPE",
+                        "INVALID_DATA",
+                        "EMPTY_PAYLOAD",
+                        "UNPROCESSABLE_ENTITY",
+                        "ONLY_LIVECHAT_USER",
+                        "DUPLICATE_CONTRACT",
+                        "INTEGRATION_ADMIN_ERROR",
+                        "THRESHOLD_EXCEEDED",
+                        "TOO_MANY_REQUESTS",
+                        "INTERNAL_SERVER_ERROR"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "errorCode",
+                    "message"
+                  ]
+                },
+                "examples": {
+                  "Internal Server Error Response": {
+                    "value": {
+                      "errorCode": "INTERNAL_SERVER_ERROR",
+                      "message": "An internal server error occurred while performing this operation."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "Desk.forums.UPDATE",
+              "Desk.community.UPDATE"
+            ]
+          }
+        ],
+        "x-audience": [
+          "external-public"
+        ]
+      }
+    },
+    "/api/v1/communityUsers/{userId}/unfollow": {
+      "post": {
+        "tags": [
+          "CommunityUser"
+        ],
+        "summary": "Unfollow community user",
+        "description": "This API helps to unfollow users.",
+        "operationId": "updateUnFollowersToCommunityUser",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "style": "simple",
+            "explode": false,
+            "schema": {
+              "type": [
+                "string",
+                "null",
+                "integer"
+              ],
+              "format": "int64",
+              "pattern": "([0-9]+)"
+            }
+          },
+          {
+            "name": "orgId",
+            "in": "query",
+            "description": "Unique ID of the organization",
+            "required": true,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "string",
+              "format": "int32",
+              "pattern": "([0-9]+)",
+              "x-custom-parameters-attributes": {}
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content"
+          },
+          "403": {
+            "description": "This errorCode value appears if the user does not have all the permissions required to access the resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "errorCode": {
+                      "type": "string",
+                      "enum": [
+                        "BAD_REQUEST",
+                        "UNAUTHORIZED",
+                        "INVALID_OAUTH",
+                        "SCOPE_MISMATCH",
+                        "OAUTH_ORG_MISMATCH",
+                        "FORBIDDEN",
+                        "LICENSE_ACCESS_LIMITED",
+                        "URL_NOT_FOUND",
+                        "METHOD_NOT_ALLOWED",
+                        "RESOURCE_SIZE_EXCEEDED",
+                        "UNSUPPORTED_MEDIA_TYPE",
+                        "INVALID_DATA",
+                        "EMPTY_PAYLOAD",
+                        "UNPROCESSABLE_ENTITY",
+                        "ONLY_LIVECHAT_USER",
+                        "DUPLICATE_CONTRACT",
+                        "INTEGRATION_ADMIN_ERROR",
+                        "THRESHOLD_EXCEEDED",
+                        "TOO_MANY_REQUESTS",
+                        "INTERNAL_SERVER_ERROR"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "errorCode",
+                    "message"
+                  ]
+                },
+                "examples": {
+                  "Forbidden Error Response": {
+                    "value": {
+                      "errorCode": "FORBIDDEN",
+                      "message": "You are not authorized to access this resource."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "This errorCode value appears if the server encounters an unexpected condition that prevents it from fulfilling the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "errorCode": {
+                      "type": "string",
+                      "enum": [
+                        "BAD_REQUEST",
+                        "UNAUTHORIZED",
+                        "INVALID_OAUTH",
+                        "SCOPE_MISMATCH",
+                        "OAUTH_ORG_MISMATCH",
+                        "FORBIDDEN",
+                        "LICENSE_ACCESS_LIMITED",
+                        "URL_NOT_FOUND",
+                        "METHOD_NOT_ALLOWED",
+                        "RESOURCE_SIZE_EXCEEDED",
+                        "UNSUPPORTED_MEDIA_TYPE",
+                        "INVALID_DATA",
+                        "EMPTY_PAYLOAD",
+                        "UNPROCESSABLE_ENTITY",
+                        "ONLY_LIVECHAT_USER",
+                        "DUPLICATE_CONTRACT",
+                        "INTEGRATION_ADMIN_ERROR",
+                        "THRESHOLD_EXCEEDED",
+                        "TOO_MANY_REQUESTS",
+                        "INTERNAL_SERVER_ERROR"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "errorCode",
+                    "message"
+                  ]
+                },
+                "examples": {
+                  "Internal Server Error Response": {
+                    "value": {
+                      "errorCode": "INTERNAL_SERVER_ERROR",
+                      "message": "An internal server error occurred while performing this operation."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "Desk.forums.UPDATE",
+              "Desk.community.UPDATE"
+            ]
+          }
+        ],
+        "x-audience": [
+          "external-public"
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "userDetails": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "photoUrl": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 400,
+            "minLength": 0,
+            "pattern": "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
+          },
+          "contactId": {
+            "type": [
+              "string",
+              "null",
+              "integer"
+            ],
+            "format": "int64",
+            "pattern": "([0-9]+)"
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 200,
+            "minLength": 0,
+            "pattern": "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
+          },
+          "id": {
+            "type": [
+              "string",
+              "null",
+              "integer"
+            ],
+            "format": "int64",
+            "pattern": "([0-9]+)"
+          },
+          "label": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "preferences": {
+                "type": [
+                  "null",
+                  "object"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "bgColor": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "background color of the label",
+                    "maxLength": 100,
+                    "minLength": 0,
+                    "pattern": "^#?(([a-fA-F0-9]){3}){1,2}$"
+                  },
+                  "shape": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "shape of the label",
+                    "enum": [
+                      "ROUNDED",
+                      "RECTANGLE"
+                    ],
+                    "maxLength": 100,
+                    "minLength": 0
+                  },
+                  "textColor": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "text color of the label",
+                    "maxLength": 100,
+                    "minLength": 0,
+                    "pattern": "^#?(([a-fA-F0-9]){3}){1,2}$"
+                  }
+                },
+                "required": [
+                  "bgColor",
+                  "shape",
+                  "textColor"
+                ]
+              },
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 100,
+                "minLength": 0,
+                "pattern": "[0-9a-zA-Z_\\-\\&\\.\\$\\@\\^\\(\\)\\{\\}\\~\\=\\-\\|\\*\\+\\?\\[\\]\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s]+"
+              },
+              "id": {
+                "type": [
+                  "string",
+                  "null",
+                  "integer"
+                ],
+                "format": "int64",
+                "pattern": "([0-9]+)"
+              },
+              "logoUrl": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 200,
+                "minLength": 0,
+                "pattern": "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
+              }
+            },
+            "required": [
+              "id",
+              "logoUrl",
+              "name",
+              "preferences"
+            ]
+          },
+          "type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "END_USER",
+              "AGENT"
+            ],
+            "maxLength": 100,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "contactId",
+          "id",
+          "label",
+          "name",
+          "photoUrl",
+          "type"
+        ]
+      },
+      "userFollowersDetailsData": {
+        "type": [
+          "null",
+          "array"
+        ],
+        "items": {
+          "type": [
+            "null",
+            "object"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "photoUrl": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 400,
+              "minLength": 0,
+              "pattern": "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
+            },
+            "contactId": {
+              "type": [
+                "string",
+                "null",
+                "integer"
+              ],
+              "format": "int64",
+              "pattern": "([0-9]+)"
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 200,
+              "minLength": 0,
+              "pattern": "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
+            },
+            "id": {
+              "type": [
+                "string",
+                "null",
+                "integer"
+              ],
+              "format": "int64",
+              "pattern": "([0-9]+)"
+            },
+            "label": {
+              "type": [
+                "null",
+                "object"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "preferences": {
+                  "type": [
+                    "null",
+                    "object"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "bgColor": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "background color of the label",
+                      "maxLength": 100,
+                      "minLength": 0,
+                      "pattern": "^#?(([a-fA-F0-9]){3}){1,2}$"
+                    },
+                    "shape": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "shape of the label",
+                      "enum": [
+                        "ROUNDED",
+                        "RECTANGLE"
+                      ],
+                      "maxLength": 100,
+                      "minLength": 0
+                    },
+                    "textColor": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "text color of the label",
+                      "maxLength": 100,
+                      "minLength": 0,
+                      "pattern": "^#?(([a-fA-F0-9]){3}){1,2}$"
+                    }
+                  },
+                  "required": [
+                    "bgColor",
+                    "shape",
+                    "textColor"
+                  ]
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 100,
+                  "minLength": 0,
+                  "pattern": "[0-9a-zA-Z_\\-\\&\\.\\$\\@\\^\\(\\)\\{\\}\\~\\=\\-\\|\\*\\+\\?\\[\\]\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s]+"
+                },
+                "id": {
+                  "type": [
+                    "string",
+                    "null",
+                    "integer"
+                  ],
+                  "format": "int64",
+                  "pattern": "([0-9]+)"
+                },
+                "logoUrl": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 200,
+                  "minLength": 0,
+                  "pattern": "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
+                }
+              },
+              "required": [
+                "id",
+                "logoUrl",
+                "name",
+                "preferences"
+              ]
+            },
+            "type": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "END_USER",
+                "AGENT"
+              ],
+              "maxLength": 100,
+              "minLength": 0
+            }
+          },
+          "required": [
+            "contactId",
+            "id",
+            "label",
+            "name",
+            "photoUrl",
+            "type"
+          ]
+        }
+      },
+      "moderatedUserDetails": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "moderatedBy": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "photoUrl": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 400,
+                "minLength": 0,
+                "pattern": "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
+              },
+              "contactId": {
+                "type": [
+                  "string",
+                  "null",
+                  "integer"
+                ],
+                "format": "int64",
+                "pattern": "([0-9]+)"
+              },
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 200,
+                "minLength": 0,
+                "pattern": "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
+              },
+              "id": {
+                "type": [
+                  "string",
+                  "null",
+                  "integer"
+                ],
+                "format": "int64",
+                "pattern": "([0-9]+)"
+              },
+              "label": {
+                "type": [
+                  "null",
+                  "object"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "preferences": {
+                    "type": [
+                      "null",
+                      "object"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "bgColor": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "background color of the label",
+                        "maxLength": 100,
+                        "minLength": 0,
+                        "pattern": "^#?(([a-fA-F0-9]){3}){1,2}$"
+                      },
+                      "shape": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "shape of the label",
+                        "enum": [
+                          "ROUNDED",
+                          "RECTANGLE"
+                        ],
+                        "maxLength": 100,
+                        "minLength": 0
+                      },
+                      "textColor": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "text color of the label",
+                        "maxLength": 100,
+                        "minLength": 0,
+                        "pattern": "^#?(([a-fA-F0-9]){3}){1,2}$"
+                      }
+                    },
+                    "required": [
+                      "bgColor",
+                      "shape",
+                      "textColor"
+                    ]
+                  },
+                  "name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 100,
+                    "minLength": 0,
+                    "pattern": "[0-9a-zA-Z_\\-\\&\\.\\$\\@\\^\\(\\)\\{\\}\\~\\=\\-\\|\\*\\+\\?\\[\\]\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s]+"
+                  },
+                  "id": {
+                    "type": [
+                      "string",
+                      "null",
+                      "integer"
+                    ],
+                    "format": "int64",
+                    "pattern": "([0-9]+)"
+                  },
+                  "logoUrl": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 200,
+                    "minLength": 0,
+                    "pattern": "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
+                  }
+                },
+                "required": [
+                  "id",
+                  "logoUrl",
+                  "name",
+                  "preferences"
+                ]
+              },
+              "type": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  "END_USER",
+                  "AGENT"
+                ],
+                "maxLength": 100,
+                "minLength": 0
+              }
+            },
+            "required": [
+              "contactId",
+              "id",
+              "label",
+              "name",
+              "photoUrl",
+              "type"
+            ]
+          },
+          "photoUrl": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 400,
+            "minLength": 0,
+            "pattern": "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
+          },
+          "contactId": {
+            "type": [
+              "string",
+              "null",
+              "integer"
+            ],
+            "format": "int64",
+            "pattern": "([0-9]+)"
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 200,
+            "minLength": 0,
+            "pattern": "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
+          },
+          "moderatedOn": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 100,
+            "minLength": 0,
+            "pattern": "(((19|20)\\d\\d)[-/.]{1}(0?[1-9]|1[012])[-/.]{1}(0?[1-9]|[12][0-9]|3[01])(T)([01]?[0-9]|2[0-3]):[0-5]?[0-9]:[0-5]?[0-9]([/.][\\d]{0,3})?(Z))"
+          },
+          "id": {
+            "type": [
+              "string",
+              "null",
+              "integer"
+            ],
+            "format": "int64",
+            "pattern": "([0-9]+)"
+          },
+          "type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "END_USER",
+              "AGENT"
+            ],
+            "maxLength": 100,
+            "minLength": 0
+          },
+          "status": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "ACTIVE",
+              "DISABLED",
+              "DELETED",
+              "ANONYMIZED",
+              "CLOSED_SUPPORT_REP",
+              "LICENSE_DOWNGRADED_SUPPORT_REP"
+            ],
+            "maxLength": 100,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "contactId",
+          "id",
+          "moderatedBy",
+          "moderatedOn",
+          "name",
+          "photoUrl",
+          "status",
+          "type"
+        ]
+      },
+      "moderatedUserDetailsData": {
+        "type": [
+          "null",
+          "array"
+        ],
+        "items": {
+          "type": [
+            "null",
+            "object"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "moderatedBy": {
+              "type": [
+                "null",
+                "object"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "photoUrl": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 400,
+                  "minLength": 0,
+                  "pattern": "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
+                },
+                "contactId": {
+                  "type": [
+                    "string",
+                    "null",
+                    "integer"
+                  ],
+                  "format": "int64",
+                  "pattern": "([0-9]+)"
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 200,
+                  "minLength": 0,
+                  "pattern": "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
+                },
+                "id": {
+                  "type": [
+                    "string",
+                    "null",
+                    "integer"
+                  ],
+                  "format": "int64",
+                  "pattern": "([0-9]+)"
+                },
+                "label": {
+                  "type": [
+                    "null",
+                    "object"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "preferences": {
+                      "type": [
+                        "null",
+                        "object"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "bgColor": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "description": "background color of the label",
+                          "maxLength": 100,
+                          "minLength": 0,
+                          "pattern": "^#?(([a-fA-F0-9]){3}){1,2}$"
+                        },
+                        "shape": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "description": "shape of the label",
+                          "enum": [
+                            "ROUNDED",
+                            "RECTANGLE"
+                          ],
+                          "maxLength": 100,
+                          "minLength": 0
+                        },
+                        "textColor": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "description": "text color of the label",
+                          "maxLength": 100,
+                          "minLength": 0,
+                          "pattern": "^#?(([a-fA-F0-9]){3}){1,2}$"
+                        }
+                      },
+                      "required": [
+                        "bgColor",
+                        "shape",
+                        "textColor"
+                      ]
+                    },
+                    "name": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 100,
+                      "minLength": 0,
+                      "pattern": "[0-9a-zA-Z_\\-\\&\\.\\$\\@\\^\\(\\)\\{\\}\\~\\=\\-\\|\\*\\+\\?\\[\\]\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s]+"
+                    },
+                    "id": {
+                      "type": [
+                        "string",
+                        "null",
+                        "integer"
+                      ],
+                      "format": "int64",
+                      "pattern": "([0-9]+)"
+                    },
+                    "logoUrl": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 200,
+                      "minLength": 0,
+                      "pattern": "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "logoUrl",
+                    "name",
+                    "preferences"
+                  ]
+                },
+                "type": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "END_USER",
+                    "AGENT"
+                  ],
+                  "maxLength": 100,
+                  "minLength": 0
+                }
+              },
+              "required": [
+                "contactId",
+                "id",
+                "label",
+                "name",
+                "photoUrl",
+                "type"
+              ]
+            },
+            "photoUrl": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 400,
+              "minLength": 0,
+              "pattern": "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
+            },
+            "contactId": {
+              "type": [
+                "string",
+                "null",
+                "integer"
+              ],
+              "format": "int64",
+              "pattern": "([0-9]+)"
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 200,
+              "minLength": 0,
+              "pattern": "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
+            },
+            "moderatedOn": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 100,
+              "minLength": 0,
+              "pattern": "(((19|20)\\d\\d)[-/.]{1}(0?[1-9]|1[012])[-/.]{1}(0?[1-9]|[12][0-9]|3[01])(T)([01]?[0-9]|2[0-3]):[0-5]?[0-9]:[0-5]?[0-9]([/.][\\d]{0,3})?(Z))"
+            },
+            "id": {
+              "type": [
+                "string",
+                "null",
+                "integer"
+              ],
+              "format": "int64",
+              "pattern": "([0-9]+)"
+            },
+            "type": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "END_USER",
+                "AGENT"
+              ],
+              "maxLength": 100,
+              "minLength": 0
+            },
+            "status": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "ACTIVE",
+                "DISABLED",
+                "DELETED",
+                "ANONYMIZED",
+                "CLOSED_SUPPORT_REP",
+                "LICENSE_DOWNGRADED_SUPPORT_REP"
+              ],
+              "maxLength": 100,
+              "minLength": 0
+            }
+          },
+          "required": [
+            "contactId",
+            "id",
+            "moderatedBy",
+            "moderatedOn",
+            "name",
+            "photoUrl",
+            "status",
+            "type"
+          ]
+        }
+      },
+      "labelPreferenceResponse": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "bgColor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "background color of the label",
+            "maxLength": 100,
+            "minLength": 0,
+            "pattern": "^#?(([a-fA-F0-9]){3}){1,2}$"
+          },
+          "shape": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "shape of the label",
+            "enum": [
+              "ROUNDED",
+              "RECTANGLE"
+            ],
+            "maxLength": 100,
+            "minLength": 0
+          },
+          "textColor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "text color of the label",
+            "maxLength": 100,
+            "minLength": 0,
+            "pattern": "^#?(([a-fA-F0-9]){3}){1,2}$"
+          }
+        },
+        "required": [
+          "bgColor",
+          "shape",
+          "textColor"
+        ]
+      },
+      "labelMetaResponse": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "preferences": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "bgColor": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "background color of the label",
+                "maxLength": 100,
+                "minLength": 0,
+                "pattern": "^#?(([a-fA-F0-9]){3}){1,2}$"
+              },
+              "shape": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "shape of the label",
+                "enum": [
+                  "ROUNDED",
+                  "RECTANGLE"
+                ],
+                "maxLength": 100,
+                "minLength": 0
+              },
+              "textColor": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "text color of the label",
+                "maxLength": 100,
+                "minLength": 0,
+                "pattern": "^#?(([a-fA-F0-9]){3}){1,2}$"
+              }
+            },
+            "required": [
+              "bgColor",
+              "shape",
+              "textColor"
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 100,
+            "minLength": 0,
+            "pattern": "[0-9a-zA-Z_\\-\\&\\.\\$\\@\\^\\(\\)\\{\\}\\~\\=\\-\\|\\*\\+\\?\\[\\]\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s]+"
+          },
+          "id": {
+            "type": [
+              "string",
+              "null",
+              "integer"
+            ],
+            "format": "int64",
+            "pattern": "([0-9]+)"
+          },
+          "logoUrl": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 200,
+            "minLength": 0,
+            "pattern": "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
+          }
+        },
+        "required": [
+          "id",
+          "logoUrl",
+          "name",
+          "preferences"
+        ]
+      },
+      "errorJson": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "errorCode": {
+            "type": "string",
+            "enum": [
+              "BAD_REQUEST",
+              "UNAUTHORIZED",
+              "INVALID_OAUTH",
+              "SCOPE_MISMATCH",
+              "OAUTH_ORG_MISMATCH",
+              "FORBIDDEN",
+              "LICENSE_ACCESS_LIMITED",
+              "URL_NOT_FOUND",
+              "METHOD_NOT_ALLOWED",
+              "RESOURCE_SIZE_EXCEEDED",
+              "UNSUPPORTED_MEDIA_TYPE",
+              "INVALID_DATA",
+              "EMPTY_PAYLOAD",
+              "UNPROCESSABLE_ENTITY",
+              "ONLY_LIVECHAT_USER",
+              "DUPLICATE_CONTRACT",
+              "INTEGRATION_ADMIN_ERROR",
+              "THRESHOLD_EXCEEDED",
+              "TOO_MANY_REQUESTS",
+              "INTERNAL_SERVER_ERROR"
+            ]
+          }
+        },
+        "required": [
+          "errorCode",
+          "message"
+        ]
+      },
+      "errorDetailArr": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "fieldName": {
+              "type": "string"
+            },
+            "errorType": {
+              "type": "string",
+              "enum": [
+                "invalid",
+                "duplicate",
+                "missing"
+              ]
+            },
+            "errorMessage": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "errorMessage",
+            "errorType",
+            "fieldName"
+          ]
+        }
+      },
+      "massActionErrorResponse": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "errorCode": {
+            "type": "string",
+            "enum": [
+              "UNPROCESSABLE_ENTITY",
+              "UNAUTHORIZED",
+              "FORBIDDEN",
+              "INVALID_DATA",
+              "SCHEDULED",
+              "SUCCESS"
+            ]
+          },
+          "httpCode": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "enum": [
+              "401",
+              "403",
+              "422",
+              "202",
+              "200",
+              401,
+              403,
+              422,
+              202,
+              200
+            ]
+          },
+          "errorMessage": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 100,
+            "minLength": 0,
+            "pattern": "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
+          },
+          "errorJson": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "additionalProperties": false
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 250,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "errorCode",
+          "httpCode"
+        ]
+      },
+      "massActionResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "format": "int64",
+            "pattern": "([0-9]+)"
+          },
+          "errors": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "errorCode": {
+                "type": "string",
+                "enum": [
+                  "UNPROCESSABLE_ENTITY",
+                  "UNAUTHORIZED",
+                  "FORBIDDEN",
+                  "INVALID_DATA",
+                  "SCHEDULED",
+                  "SUCCESS"
+                ]
+              },
+              "httpCode": {
+                "type": [
+                  "string",
+                  "integer"
+                ],
+                "enum": [
+                  "401",
+                  "403",
+                  "422",
+                  "202",
+                  "200",
+                  401,
+                  403,
+                  422,
+                  202,
+                  200
+                ]
+              },
+              "errorMessage": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 100,
+                "minLength": 0,
+                "pattern": "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
+              },
+              "errorJson": {
+                "type": [
+                  "null",
+                  "object"
+                ],
+                "additionalProperties": false
+              },
+              "error": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 250,
+                "minLength": 0
+              }
+            },
+            "required": [
+              "errorCode",
+              "httpCode"
+            ]
+          }
+        },
+        "required": [
+          "errors",
+          "id",
+          "success"
+        ]
+      },
+      "results": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "success": {
+              "type": "boolean"
+            },
+            "id": {
+              "type": [
+                "string",
+                "integer"
+              ],
+              "format": "int64",
+              "pattern": "([0-9]+)"
+            },
+            "errors": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "errorCode": {
+                  "type": "string",
+                  "enum": [
+                    "UNPROCESSABLE_ENTITY",
+                    "UNAUTHORIZED",
+                    "FORBIDDEN",
+                    "INVALID_DATA",
+                    "SCHEDULED",
+                    "SUCCESS"
+                  ]
+                },
+                "httpCode": {
+                  "type": [
+                    "string",
+                    "integer"
+                  ],
+                  "enum": [
+                    "401",
+                    "403",
+                    "422",
+                    "202",
+                    "200",
+                    401,
+                    403,
+                    422,
+                    202,
+                    200
+                  ]
+                },
+                "errorMessage": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 100,
+                  "minLength": 0,
+                  "pattern": "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
+                },
+                "errorJson": {
+                  "type": [
+                    "null",
+                    "object"
+                  ],
+                  "additionalProperties": false
+                },
+                "error": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 250,
+                  "minLength": 0
+                }
+              },
+              "required": [
+                "errorCode",
+                "httpCode"
+              ]
+            }
+          },
+          "required": [
+            "errors",
+            "id",
+            "success"
+          ]
+        }
+      }
+    },
+    "responses": {
+      "listAllCommunityUserFollowers": {
+        "description": "listAllCommunityUserFollowers template definitions",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": [
+                "null",
+                "object"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "data": {
+                  "type": [
+                    "null",
+                    "array"
+                  ],
+                  "items": {
+                    "type": [
+                      "null",
+                      "object"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "photoUrl": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "maxLength": 400,
+                        "minLength": 0,
+                        "pattern": "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
+                      },
+                      "contactId": {
+                        "type": [
+                          "string",
+                          "null",
+                          "integer"
+                        ],
+                        "format": "int64",
+                        "pattern": "([0-9]+)"
+                      },
+                      "name": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "maxLength": 200,
+                        "minLength": 0,
+                        "pattern": "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
+                      },
+                      "id": {
+                        "type": [
+                          "string",
+                          "null",
+                          "integer"
+                        ],
+                        "format": "int64",
+                        "pattern": "([0-9]+)"
+                      },
+                      "label": {
+                        "type": [
+                          "null",
+                          "object"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "preferences": {
+                            "type": [
+                              "null",
+                              "object"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                              "bgColor": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "description": "background color of the label",
+                                "maxLength": 100,
+                                "minLength": 0,
+                                "pattern": "^#?(([a-fA-F0-9]){3}){1,2}$"
+                              },
+                              "shape": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "description": "shape of the label",
+                                "enum": [
+                                  "ROUNDED",
+                                  "RECTANGLE"
+                                ],
+                                "maxLength": 100,
+                                "minLength": 0
+                              },
+                              "textColor": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "description": "text color of the label",
+                                "maxLength": 100,
+                                "minLength": 0,
+                                "pattern": "^#?(([a-fA-F0-9]){3}){1,2}$"
+                              }
+                            },
+                            "required": [
+                              "bgColor",
+                              "shape",
+                              "textColor"
+                            ]
+                          },
+                          "name": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "maxLength": 100,
+                            "minLength": 0,
+                            "pattern": "[0-9a-zA-Z_\\-\\&\\.\\$\\@\\^\\(\\)\\{\\}\\~\\=\\-\\|\\*\\+\\?\\[\\]\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s]+"
+                          },
+                          "id": {
+                            "type": [
+                              "string",
+                              "null",
+                              "integer"
+                            ],
+                            "format": "int64",
+                            "pattern": "([0-9]+)"
+                          },
+                          "logoUrl": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "maxLength": 200,
+                            "minLength": 0,
+                            "pattern": "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "logoUrl",
+                          "name",
+                          "preferences"
+                        ]
+                      },
+                      "type": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "enum": [
+                          "END_USER",
+                          "AGENT"
+                        ],
+                        "maxLength": 100,
+                        "minLength": 0
+                      }
+                    },
+                    "required": [
+                      "contactId",
+                      "id",
+                      "label",
+                      "name",
+                      "photoUrl",
+                      "type"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "data"
+              ]
+            },
+            "examples": {
+              "Valid responses Definitions": {
+                "value": {
+                  "data": [
+                    {
+                      "photoUrl": "https://desk.zoho.com/api/v1/agents/7000000015971/photo?orgId=123456",
+                      "name": "user 1",
+                      "id": "7000000015971",
+                      "label": {
+                        "preferences": {
+                          "shape": "RECTANGLE",
+                          "bgColor": "#23F123",
+                          "textColor": "#2CA123"
+                        },
+                        "name": "Admin",
+                        "id": "6000000158001",
+                        "logoUrl": "https://desk.zoho.com/portal/api/publicImages/6000000158231?orgId=14132"
+                      },
+                      "type": "AGENT",
+                      "status": "ACTIVE"
+                    },
+                    {
+                      "photoUrl": "https://desk.zoho.com/api/v1/agents/7000000015972/photo?orgId=123456",
+                      "name": "user 3",
+                      "id": "7000000015972",
+                      "label": {
+                        "preferences": {
+                          "shape": "RECTANGLE",
+                          "bgColor": "#23F123",
+                          "textColor": "#2CA123"
+                        },
+                        "name": "Admin",
+                        "id": "6000000158001",
+                        "logoUrl": "https://desk.zoho.com/portal/api/publicImages/6000000158231?orgId=14132"
+                      },
+                      "type": "AGENT",
+                      "status": "DISABLED"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "listAllModeratedUserDetails": {
+        "description": "listAllModeratedUserDetails template definitions",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": [
+                "null",
+                "object"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "data": {
+                  "type": [
+                    "null",
+                    "array"
+                  ],
+                  "items": {
+                    "type": [
+                      "null",
+                      "object"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "moderatedBy": {
+                        "type": [
+                          "null",
+                          "object"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "photoUrl": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "maxLength": 400,
+                            "minLength": 0,
+                            "pattern": "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
+                          },
+                          "contactId": {
+                            "type": [
+                              "string",
+                              "null",
+                              "integer"
+                            ],
+                            "format": "int64",
+                            "pattern": "([0-9]+)"
+                          },
+                          "name": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "maxLength": 200,
+                            "minLength": 0,
+                            "pattern": "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
+                          },
+                          "id": {
+                            "type": [
+                              "string",
+                              "null",
+                              "integer"
+                            ],
+                            "format": "int64",
+                            "pattern": "([0-9]+)"
+                          },
+                          "label": {
+                            "type": [
+                              "null",
+                              "object"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                              "preferences": {
+                                "type": [
+                                  "null",
+                                  "object"
+                                ],
+                                "additionalProperties": false,
+                                "properties": {
+                                  "bgColor": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "description": "background color of the label",
+                                    "maxLength": 100,
+                                    "minLength": 0,
+                                    "pattern": "^#?(([a-fA-F0-9]){3}){1,2}$"
+                                  },
+                                  "shape": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "description": "shape of the label",
+                                    "enum": [
+                                      "ROUNDED",
+                                      "RECTANGLE"
+                                    ],
+                                    "maxLength": 100,
+                                    "minLength": 0
+                                  },
+                                  "textColor": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "description": "text color of the label",
+                                    "maxLength": 100,
+                                    "minLength": 0,
+                                    "pattern": "^#?(([a-fA-F0-9]){3}){1,2}$"
+                                  }
+                                },
+                                "required": [
+                                  "bgColor",
+                                  "shape",
+                                  "textColor"
+                                ]
+                              },
+                              "name": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "maxLength": 100,
+                                "minLength": 0,
+                                "pattern": "[0-9a-zA-Z_\\-\\&\\.\\$\\@\\^\\(\\)\\{\\}\\~\\=\\-\\|\\*\\+\\?\\[\\]\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s]+"
+                              },
+                              "id": {
+                                "type": [
+                                  "string",
+                                  "null",
+                                  "integer"
+                                ],
+                                "format": "int64",
+                                "pattern": "([0-9]+)"
+                              },
+                              "logoUrl": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "maxLength": 200,
+                                "minLength": 0,
+                                "pattern": "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "logoUrl",
+                              "name",
+                              "preferences"
+                            ]
+                          },
+                          "type": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "enum": [
+                              "END_USER",
+                              "AGENT"
+                            ],
+                            "maxLength": 100,
+                            "minLength": 0
+                          }
+                        },
+                        "required": [
+                          "contactId",
+                          "id",
+                          "label",
+                          "name",
+                          "photoUrl",
+                          "type"
+                        ]
+                      },
+                      "photoUrl": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "maxLength": 400,
+                        "minLength": 0,
+                        "pattern": "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
+                      },
+                      "contactId": {
+                        "type": [
+                          "string",
+                          "null",
+                          "integer"
+                        ],
+                        "format": "int64",
+                        "pattern": "([0-9]+)"
+                      },
+                      "name": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "maxLength": 200,
+                        "minLength": 0,
+                        "pattern": "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
+                      },
+                      "moderatedOn": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "maxLength": 100,
+                        "minLength": 0,
+                        "pattern": "(((19|20)\\d\\d)[-/.]{1}(0?[1-9]|1[012])[-/.]{1}(0?[1-9]|[12][0-9]|3[01])(T)([01]?[0-9]|2[0-3]):[0-5]?[0-9]:[0-5]?[0-9]([/.][\\d]{0,3})?(Z))"
+                      },
+                      "id": {
+                        "type": [
+                          "string",
+                          "null",
+                          "integer"
+                        ],
+                        "format": "int64",
+                        "pattern": "([0-9]+)"
+                      },
+                      "type": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "enum": [
+                          "END_USER",
+                          "AGENT"
+                        ],
+                        "maxLength": 100,
+                        "minLength": 0
+                      },
+                      "status": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "enum": [
+                          "ACTIVE",
+                          "DISABLED",
+                          "DELETED",
+                          "ANONYMIZED",
+                          "CLOSED_SUPPORT_REP",
+                          "LICENSE_DOWNGRADED_SUPPORT_REP"
+                        ],
+                        "maxLength": 100,
+                        "minLength": 0
+                      }
+                    },
+                    "required": [
+                      "contactId",
+                      "id",
+                      "moderatedBy",
+                      "moderatedOn",
+                      "name",
+                      "photoUrl",
+                      "status",
+                      "type"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "data"
+              ]
+            },
+            "examples": {
+              "Valid responses Definitions": {
+                "value": {
+                  "data": [
+                    {
+                      "moderatedBy": {
+                        "photoUrl": "https://desk.zoho.com/api/v1/agents/7000000015972/photo?orgId=123456",
+                        "name": "user 2",
+                        "id": "7000000015972",
+                        "type": "AGENT",
+                        "status": "ACTIVE"
+                      },
+                      "photoUrl": "https://desk.zoho.com/api/v1/agents/7000000015971/photo?orgId=123456",
+                      "name": "user 1",
+                      "moderatedOn": 1539682932716,
+                      "id": "7000000015971",
+                      "type": "AGENT",
+                      "status": "ACTIVE"
+                    },
+                    {
+                      "moderatedBy": {
+                        "photoUrl": "https://desk.zoho.com/api/v1/agents/7000000015974/photo?orgId=123456",
+                        "name": "user 4",
+                        "id": "7000000015974",
+                        "type": "AGENT"
+                      },
+                      "photoUrl": "https://desk.zoho.com/api/v1/agents/7000000015972/photo?orgId=123456",
+                      "name": "user 3",
+                      "moderatedOn": 1539682932716,
+                      "id": "7000000015972",
+                      "type": "AGENT"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "userInfo": {
+        "description": "userInfo template definitions",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": [
+                "null",
+                "object"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "photoUrl": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 400,
+                  "minLength": 0,
+                  "pattern": "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 200,
+                  "minLength": 0,
+                  "pattern": "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
+                },
+                "isModerated": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "id": {
+                  "type": [
+                    "string",
+                    "null",
+                    "integer"
+                  ],
+                  "format": "int64",
+                  "pattern": "([0-9]+)"
+                },
+                "label": {
+                  "type": [
+                    "null",
+                    "object"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "preferences": {
+                      "type": [
+                        "null",
+                        "object"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "bgColor": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "description": "background color of the label",
+                          "maxLength": 100,
+                          "minLength": 0,
+                          "pattern": "^#?(([a-fA-F0-9]){3}){1,2}$"
+                        },
+                        "shape": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "description": "shape of the label",
+                          "enum": [
+                            "ROUNDED",
+                            "RECTANGLE"
+                          ],
+                          "maxLength": 100,
+                          "minLength": 0
+                        },
+                        "textColor": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "description": "text color of the label",
+                          "maxLength": 100,
+                          "minLength": 0,
+                          "pattern": "^#?(([a-fA-F0-9]){3}){1,2}$"
+                        }
+                      },
+                      "required": [
+                        "bgColor",
+                        "shape",
+                        "textColor"
+                      ]
+                    },
+                    "name": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 100,
+                      "minLength": 0,
+                      "pattern": "[0-9a-zA-Z_\\-\\&\\.\\$\\@\\^\\(\\)\\{\\}\\~\\=\\-\\|\\*\\+\\?\\[\\]\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s]+"
+                    },
+                    "id": {
+                      "type": [
+                        "string",
+                        "null",
+                        "integer"
+                      ],
+                      "format": "int64",
+                      "pattern": "([0-9]+)"
+                    },
+                    "logoUrl": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 200,
+                      "minLength": 0,
+                      "pattern": "(^(ht|f)tp(s?)\\://[-.\\w]*(/?)([a-zA-Z0-9\\-\\.\\?\\,\\:\\'/\\\\+=&amp;%\\$#_@]*)?$)"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "logoUrl",
+                    "name",
+                    "preferences"
+                  ]
+                },
+                "type": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "END_USER",
+                    "AGENT"
+                  ],
+                  "maxLength": 100,
+                  "minLength": 0
+                },
+                "email": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 100,
+                  "minLength": 0,
+                  "pattern": "^[a-zA-Z0-9\\_]([a-zA-Z0-9\\_\\+\\-\\.\\'&]*)@(?=.{4,256}$)(([a-zA-Z0-9]+)(([\\-\\_]*[a-zA-Z0-9])*)[\\.])+[a-zA-Z]{2,22}$"
+                },
+                "status": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "ACTIVE",
+                    "DISABLED",
+                    "DELETED",
+                    "ANONYMIZED",
+                    "CLOSED_SUPPORT_REP",
+                    "LICENSE_DOWNGRADED_SUPPORT_REP"
+                  ],
+                  "maxLength": 100,
+                  "minLength": 0
+                }
+              },
+              "required": [
+                "email",
+                "id",
+                "isModerated",
+                "label",
+                "name",
+                "photoUrl",
+                "status",
+                "type"
+              ]
+            },
+            "examples": {
+              "Valid responses Definitions": {
+                "value": {
+                  "photoUrl": "https://desk.zoho.com/api/v1/agents/7000000015971/photo?orgId=123456",
+                  "stats": {
+                    "postCount": "35",
+                    "topicTypeWiseCount": {
+                      "ANNOUNCEMENT": "3",
+                      "IDEA": "10",
+                      "DISCUSSION": "0",
+                      "PROBLEM": "2",
+                      "QUESTION": "20"
+                    },
+                    "followersCount": "1",
+                    "commentCount": "24"
+                  },
+                  "name": "user 1",
+                  "isModerated": true,
+                  "id": "7000000015971",
+                  "type": "AGENT",
+                  "status": "ACTIVE"
+                }
+              }
+            }
+          }
+        }
+      },
+      "forbiddenErrorResponse": {
+        "description": "This errorCode value appears if the user does not have all the permissions required to access the resource.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "message": {
+                  "type": "string"
+                },
+                "errorCode": {
+                  "type": "string",
+                  "enum": [
+                    "BAD_REQUEST",
+                    "UNAUTHORIZED",
+                    "INVALID_OAUTH",
+                    "SCOPE_MISMATCH",
+                    "OAUTH_ORG_MISMATCH",
+                    "FORBIDDEN",
+                    "LICENSE_ACCESS_LIMITED",
+                    "URL_NOT_FOUND",
+                    "METHOD_NOT_ALLOWED",
+                    "RESOURCE_SIZE_EXCEEDED",
+                    "UNSUPPORTED_MEDIA_TYPE",
+                    "INVALID_DATA",
+                    "EMPTY_PAYLOAD",
+                    "UNPROCESSABLE_ENTITY",
+                    "ONLY_LIVECHAT_USER",
+                    "DUPLICATE_CONTRACT",
+                    "INTEGRATION_ADMIN_ERROR",
+                    "THRESHOLD_EXCEEDED",
+                    "TOO_MANY_REQUESTS",
+                    "INTERNAL_SERVER_ERROR"
+                  ]
+                }
+              },
+              "required": [
+                "errorCode",
+                "message"
+              ]
+            },
+            "examples": {
+              "Forbidden Error Response": {
+                "value": {
+                  "errorCode": "FORBIDDEN",
+                  "message": "You are not authorized to access this resource."
+                }
+              }
+            }
+          }
+        }
+      },
+      "urlNotFoundErrorResponse": {
+        "description": "This errorCode value appears if the URL provided is invalid or does not exist.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "message": {
+                  "type": "string"
+                },
+                "errorCode": {
+                  "type": "string",
+                  "enum": [
+                    "BAD_REQUEST",
+                    "UNAUTHORIZED",
+                    "INVALID_OAUTH",
+                    "SCOPE_MISMATCH",
+                    "OAUTH_ORG_MISMATCH",
+                    "FORBIDDEN",
+                    "LICENSE_ACCESS_LIMITED",
+                    "URL_NOT_FOUND",
+                    "METHOD_NOT_ALLOWED",
+                    "RESOURCE_SIZE_EXCEEDED",
+                    "UNSUPPORTED_MEDIA_TYPE",
+                    "INVALID_DATA",
+                    "EMPTY_PAYLOAD",
+                    "UNPROCESSABLE_ENTITY",
+                    "ONLY_LIVECHAT_USER",
+                    "DUPLICATE_CONTRACT",
+                    "INTEGRATION_ADMIN_ERROR",
+                    "THRESHOLD_EXCEEDED",
+                    "TOO_MANY_REQUESTS",
+                    "INTERNAL_SERVER_ERROR"
+                  ]
+                }
+              },
+              "required": [
+                "errorCode",
+                "message"
+              ]
+            },
+            "examples": {
+              "Url Not Found Error Response": {
+                "value": {
+                  "errorCode": "URL_NOT_FOUND",
+                  "message": "The URL you requested could not be found."
+                }
+              }
+            }
+          }
+        }
+      },
+      "internalErrorResponse": {
+        "description": "This errorCode value appears if the server encounters an unexpected condition that prevents it from fulfilling the request.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "message": {
+                  "type": "string"
+                },
+                "errorCode": {
+                  "type": "string",
+                  "enum": [
+                    "BAD_REQUEST",
+                    "UNAUTHORIZED",
+                    "INVALID_OAUTH",
+                    "SCOPE_MISMATCH",
+                    "OAUTH_ORG_MISMATCH",
+                    "FORBIDDEN",
+                    "LICENSE_ACCESS_LIMITED",
+                    "URL_NOT_FOUND",
+                    "METHOD_NOT_ALLOWED",
+                    "RESOURCE_SIZE_EXCEEDED",
+                    "UNSUPPORTED_MEDIA_TYPE",
+                    "INVALID_DATA",
+                    "EMPTY_PAYLOAD",
+                    "UNPROCESSABLE_ENTITY",
+                    "ONLY_LIVECHAT_USER",
+                    "DUPLICATE_CONTRACT",
+                    "INTEGRATION_ADMIN_ERROR",
+                    "THRESHOLD_EXCEEDED",
+                    "TOO_MANY_REQUESTS",
+                    "INTERNAL_SERVER_ERROR"
+                  ]
+                }
+              },
+              "required": [
+                "errorCode",
+                "message"
+              ]
+            },
+            "examples": {
+              "Internal Server Error Response": {
+                "value": {
+                  "errorCode": "INTERNAL_SERVER_ERROR",
+                  "message": "An internal server error occurred while performing this operation."
+                }
+              }
+            }
+          }
+        }
+      },
+      "emptyResponse": {
+        "description": "No content"
+      },
+      "multipleUnprocessEntityResponse": {
+        "description": "This errorCode value appears if the input does not fulfil the conditions necessary for successfully executing the API.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "errorCode": {
+                      "type": "string",
+                      "enum": [
+                        "BAD_REQUEST",
+                        "UNAUTHORIZED",
+                        "INVALID_OAUTH",
+                        "SCOPE_MISMATCH",
+                        "OAUTH_ORG_MISMATCH",
+                        "FORBIDDEN",
+                        "LICENSE_ACCESS_LIMITED",
+                        "URL_NOT_FOUND",
+                        "METHOD_NOT_ALLOWED",
+                        "RESOURCE_SIZE_EXCEEDED",
+                        "UNSUPPORTED_MEDIA_TYPE",
+                        "INVALID_DATA",
+                        "EMPTY_PAYLOAD",
+                        "UNPROCESSABLE_ENTITY",
+                        "ONLY_LIVECHAT_USER",
+                        "DUPLICATE_CONTRACT",
+                        "INTEGRATION_ADMIN_ERROR",
+                        "THRESHOLD_EXCEEDED",
+                        "TOO_MANY_REQUESTS",
+                        "INTERNAL_SERVER_ERROR"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "errorCode",
+                    "message"
+                  ]
+                },
+                {
+                  "additionalProperties": false,
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "message": {
+                          "type": "string"
+                        },
+                        "errorCode": {
+                          "type": "string",
+                          "enum": [
+                            "BAD_REQUEST",
+                            "UNAUTHORIZED",
+                            "INVALID_OAUTH",
+                            "SCOPE_MISMATCH",
+                            "OAUTH_ORG_MISMATCH",
+                            "FORBIDDEN",
+                            "LICENSE_ACCESS_LIMITED",
+                            "URL_NOT_FOUND",
+                            "METHOD_NOT_ALLOWED",
+                            "RESOURCE_SIZE_EXCEEDED",
+                            "UNSUPPORTED_MEDIA_TYPE",
+                            "INVALID_DATA",
+                            "EMPTY_PAYLOAD",
+                            "UNPROCESSABLE_ENTITY",
+                            "ONLY_LIVECHAT_USER",
+                            "DUPLICATE_CONTRACT",
+                            "INTEGRATION_ADMIN_ERROR",
+                            "THRESHOLD_EXCEEDED",
+                            "TOO_MANY_REQUESTS",
+                            "INTERNAL_SERVER_ERROR"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "errorCode",
+                        "message"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "errors": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "fieldName": {
+                                "type": "string"
+                              },
+                              "errorType": {
+                                "type": "string",
+                                "enum": [
+                                  "invalid",
+                                  "duplicate",
+                                  "missing"
+                                ]
+                              },
+                              "errorMessage": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "errorMessage",
+                              "errorType",
+                              "fieldName"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "errors"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      "invalidDataErrorResponse": {
+        "description": "This errorCode value appears if there are inaccuracies, such as duplicate entries or invalid IDs, in the data given by the user. The type of inaccuracy is identified by the errorType param.\nThe possible values for the errorType key are:\n*invalid* - the field contains an invalid value *duplicate* - the field contains a value that already exists *missing* - the field does not contain a value\nThe field that contains the inaccurate value is returned in the fieldName param, which is represented in the JSON Pointer convention",
+        "content": {
+          "application/json": {
+            "schema": {
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "errorCode": {
+                      "type": "string",
+                      "enum": [
+                        "BAD_REQUEST",
+                        "UNAUTHORIZED",
+                        "INVALID_OAUTH",
+                        "SCOPE_MISMATCH",
+                        "OAUTH_ORG_MISMATCH",
+                        "FORBIDDEN",
+                        "LICENSE_ACCESS_LIMITED",
+                        "URL_NOT_FOUND",
+                        "METHOD_NOT_ALLOWED",
+                        "RESOURCE_SIZE_EXCEEDED",
+                        "UNSUPPORTED_MEDIA_TYPE",
+                        "INVALID_DATA",
+                        "EMPTY_PAYLOAD",
+                        "UNPROCESSABLE_ENTITY",
+                        "ONLY_LIVECHAT_USER",
+                        "DUPLICATE_CONTRACT",
+                        "INTEGRATION_ADMIN_ERROR",
+                        "THRESHOLD_EXCEEDED",
+                        "TOO_MANY_REQUESTS",
+                        "INTERNAL_SERVER_ERROR"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "errorCode",
+                    "message"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "fieldName": {
+                            "type": "string"
+                          },
+                          "errorType": {
+                            "type": "string",
+                            "enum": [
+                              "invalid",
+                              "duplicate",
+                              "missing"
+                            ]
+                          },
+                          "errorMessage": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "errorMessage",
+                          "errorType",
+                          "fieldName"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "errors"
+                  ]
+                }
+              ]
+            },
+            "examples": {
+              "Invalid Data Error Response": {
+                "value": {
+                  "errorCode": "INVALID_DATA",
+                  "message": "The data does not comply to the validation restrictions defined.",
+                  "errors": [
+                    {
+                      "fieldName": "/contactId",
+                      "errorType": "invalid"
+                    },
+                    {
+                      "fieldName": "/departmentId",
+                      "errorType": "invalid"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "massActionListResponse": {
+        "description": "massActionListView template definitions",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "results": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "id": {
+                        "type": [
+                          "string",
+                          "integer"
+                        ],
+                        "format": "int64",
+                        "pattern": "([0-9]+)"
+                      },
+                      "errors": {
+                        "type": [
+                          "object",
+                          "null"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "errorCode": {
+                            "type": "string",
+                            "enum": [
+                              "UNPROCESSABLE_ENTITY",
+                              "UNAUTHORIZED",
+                              "FORBIDDEN",
+                              "INVALID_DATA",
+                              "SCHEDULED",
+                              "SUCCESS"
+                            ]
+                          },
+                          "httpCode": {
+                            "type": [
+                              "string",
+                              "integer"
+                            ],
+                            "enum": [
+                              "401",
+                              "403",
+                              "422",
+                              "202",
+                              "200",
+                              401,
+                              403,
+                              422,
+                              202,
+                              200
+                            ]
+                          },
+                          "errorMessage": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "maxLength": 100,
+                            "minLength": 0,
+                            "pattern": "([0-9a-zA-Z_\\-\\.\\$@\\?\\,\\:\\'\\/\\!\\P{InBasicLatin}\\s])+"
+                          },
+                          "errorJson": {
+                            "type": [
+                              "null",
+                              "object"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "error": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "maxLength": 250,
+                            "minLength": 0
+                          }
+                        },
+                        "required": [
+                          "errorCode",
+                          "httpCode"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "errors",
+                      "id",
+                      "success"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "results"
+              ]
+            },
+            "examples": {
+              "Valid responses Definitions": {
+                "value": {
+                  "results": [
+                    {
+                      "success": true,
+                      "id": "7000000027223",
+                      "errors": null
+                    },
+                    {
+                      "success": false,
+                      "id": "7000000043968",
+                      "errors": {
+                        "errorCode": "UNPROCESSABLE_ENTITY",
+                        "httpCode": "422"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "parameters": {
+      "limit": {
+        "name": "limit",
+        "in": "query",
+        "description": "Number of followers to list",
+        "required": false,
+        "style": "form",
+        "explode": true,
+        "schema": {
+          "type": [
+            "string",
+            "null",
+            "integer"
+          ],
+          "format": "int32",
+          "description": "Number of followers to list",
+          "maximum": 100,
+          "minimum": 1,
+          "pattern": "([0-9]+)"
+        }
+      },
+      "from": {
+        "name": "from",
+        "in": "query",
+        "description": "Index number, starting from which the followers must be listed",
+        "required": false,
+        "style": "form",
+        "explode": true,
+        "schema": {
+          "type": [
+            "string",
+            "null",
+            "integer"
+          ],
+          "format": "int32",
+          "description": "Index number, starting from which the followers must be listed",
+          "minimum": 0,
+          "pattern": "([0-9]+)"
+        }
+      },
+      "userId": {
+        "name": "userId",
+        "in": "path",
+        "required": true,
+        "style": "simple",
+        "explode": false,
+        "schema": {
+          "type": [
+            "string",
+            "null",
+            "integer"
+          ],
+          "format": "int64",
+          "pattern": "([0-9]+)"
+        }
+      },
+      "orgId": {
+        "name": "orgId",
+        "in": "query",
+        "description": "Unique ID of the organization",
+        "required": true,
+        "style": "form",
+        "explode": true,
+        "schema": {
+          "type": "string",
+          "format": "int32",
+          "pattern": "([0-9]+)",
+          "x-custom-parameters-attributes": {}
+        }
+      }
+    },
+    "requestBodies": {
+      "updateCommunityUserInfoRequestJSON": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": [
+                "null",
+                "object"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "isModerated": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "description": "Key that defines whether the user is moderated or not"
+                }
+              },
+              "required": [
+                "isModerated"
+              ]
+            },
+            "examples": {
+              "Valid requestBody Definitions": {
+                "value": {
+                  "isModerated": "true"
+                }
+              }
+            }
+          }
+        }
+      },
+      "unmoderateUsersJSON": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": [
+                "null",
+                "object"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "userIds": {
+                  "type": [
+                    "null",
+                    "array"
+                  ],
+                  "items": {
+                    "type": [
+                      "string",
+                      "null",
+                      "integer"
+                    ],
+                    "format": "int64",
+                    "pattern": "([0-9]+)"
+                  },
+                  "uniqueItems": false
+                }
+              },
+              "required": [
+                "userIds"
+              ]
+            },
+            "examples": {
+              "Valid requestBody Definitions": {
+                "value": {
+                  "userIds": [
+                    "103417000000528003",
+                    "103417000000528006",
+                    "103417000000528008"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "cookie-auth": {
+        "type": "apiKey",
+        "name": "X-CSRF-TOKEN",
+        "in": "cookie"
+      },
+      "org-oauth": {
+        "type": "oauth2",
+        "description": "Org OAuth description",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "/oauth/v2/org/auth",
+            "tokenUrl": "/oauth/v2/token",
+            "scopes": {
+              "Desk.accessAll.ALL": "All Operations on data generated by Zoho Desk"
+            }
+          }
+        }
+      },
+      "iam-oauth2-schema": {
+        "type": "oauth2",
+        "description": "Oauth description",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "/oauth/v2/auth",
+            "tokenUrl": "/oauth/v2/token",
+            "scopes": {
+              "Desk.zia.create": "CREATE Operations on data generated by ZIA",
+              "Desk.zia.update": "UPDATE Operations on data generated by ZIA",
+              "Desk.zia.read": "READ Operations on data generated by ZIA",
+              "Desk.zia.delete": "DELETE Operations on data generated by ZIA",
+              "Desk.calls.create": "CREATE operations on calls module",
+              "Desk.calls.update": "UPDATE operations on calls module",
+              "Desk.calls.read": "READ operations on calls module",
+              "Desk.calls.delete": "DELETE operations on calls module",
+              "Desk.extensions.create": "To create stored data, extension logs, and configuration params",
+              "Desk.extensions.read": "To read stored data, extension logs, and configuration params",
+              "Desk.extensions.update": "To update stored data, extension logs, and configuration params",
+              "Desk.extensions.delete": "To delete stored data, extension logs, and configuration params",
+              "Desk.search.read": "READ Search across data in your desk account.",
+              "Desk.events.create": "CREATE Desk events",
+              "Desk.events.update": "UPDATE Desk events",
+              "Desk.events.read": "READ Desk events",
+              "Desk.events.delete": "DELETE Desk events",
+              "Desk.articles.create": "CREATE Articles and its sub resources",
+              "Desk.articles.update": "UPDATE Articles and its sub resources",
+              "Desk.articles.read": "READ Articles and its sub resources",
+              "Desk.articles.delete": "DELETE Articles and its sub resources",
+              "Desk.basic.create": "CREATE Basic desk data such as organizations,agents,departments,role,profile,group",
+              "Desk.basic.update": "UPDATE Basic desk data such as organizations,agents,departments,role,profile,group",
+              "Desk.basic.read": "READ Basic desk data such as organizations,agents,departments,role,profile,group",
+              "Desk.basic.delete": "DELETE Basic desk data such as organizations,agents,departments,role,profile,group",
+              "Desk.tasks.create": "CREATE Tasks and its sub resources",
+              "Desk.tasks.read": "READ Tasks and its sub resources",
+              "Desk.tasks.update": "UPDATE Tasks and its sub resources",
+              "Desk.tasks.delete": "DELETE Tasks and its sub resources",
+              "Desk.settings.create": "CREATE All settings data such as customizations,automations,permissions,organization,license",
+              "Desk.settings.update": "UPDATE All settings data such as customizations,automations,permissions,organization,license",
+              "Desk.settings.read": "READ All settings data such as customizations,automations,permissions,organization,license",
+              "Desk.settings.delete": "DELETE All settings data such as customizations,automations,permissions,organization,license",
+              "Desk.contacts.create": "CREATE Contacts and its sub resources",
+              "Desk.contacts.update": "UPDATE Contacts and its sub resources",
+              "Desk.contacts.read": "READ Contacts and its sub resources",
+              "Desk.contacts.delete": "DELETE Contacts and its sub resources",
+              "Desk.feeds.create": "CREATE Feeds resource",
+              "Desk.feeds.update": "UPDATE Feeds resource",
+              "Desk.feeds.read": "READ Feeds resource",
+              "Desk.feeds.delete": "DELETE Feeds resource",
+              "Desk.tickets.create": "CREATE Tickets and its sub resources",
+              "Desk.tickets.update": "UPDATE Tickets and its sub resources",
+              "Desk.tickets.read": "READ Tickets and its sub resources",
+              "Desk.tickets.delete": "DELETE Tickets and its sub resources",
+              "Desk.phonebridge.read": "READ phonebridge",
+              "Desk.phonebridge.create": "CREATE phonebridge",
+              "Desk.community.create": "CREATE Operations on community topics, comments and categories",
+              "Desk.community.update": "UPDATE Operations on community topics, comments and categories",
+              "Desk.community.read": "READ Operations on community topics, comments and categories",
+              "Desk.community.delete": "DELETE Operations on community topics, comments and categories",
+              "Desk.imports": "CUSTOM Grants access to import data into Zoho Desk modules",
+              "Desk.exports": "CUSTOM Scope for Zoho Desk Export API's for ZohoDesk Modules",
+              "Desk.products.create": "CREATE Allow operations on products",
+              "Desk.products.update": "UPDATE Allow operations on products",
+              "Desk.products.read": "READ Allow operations on products",
+              "Desk.products.delete": "DELETE Allow operations on products",
+              "Desk.settings.extension.create": "CREATE Allow access to all extension related data",
+              "Desk.settings.extension.update": "UPDATE Allow access to all extension related data",
+              "Desk.settings.extension.read": "READ Allow access to all extension related data",
+              "Desk.settings.extension.delete": "DELETE Allow access to all extension related data",
+              "Desk.activities.create": "CREATE To manage activities such as tasks, calls, events and its sub resources",
+              "Desk.activities.read": "READ To manage activities such as tasks, calls, events and its sub resources",
+              "Desk.activities.update": "UPDATE To manage activities such as tasks, calls, events and its sub resources",
+              "Desk.activities.delete": "DELETE To manage activities such as tasks, calls, events and its sub resources",
+              "Desk.deskOembed.read": "null",
+              "Desk.integrations.create": "Grants access to create integration related data",
+              "Desk.integrations.update": "Grants access to update integration related data",
+              "Desk.integrations.read": "Grants access to read integration related data",
+              "Desk.integrations.delete": "Grants access to delete integration related data"
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-entity": "CommunityUser"
+}
